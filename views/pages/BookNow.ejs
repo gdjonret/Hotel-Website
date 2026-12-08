@@ -141,7 +141,7 @@
                         : roomTypes.length)
                     : 0; %>
                 <div class="results-toolbar">
-                    <h2><%= availableRoomCount %> chambre<%= availableRoomCount === 1 ? '' : 's' %> disponible<%= availableRoomCount === 1 ? '' : 's' %></h2>
+                    <h2><%= availableRoomCount %> type<%= availableRoomCount === 1 ? '' : 's' %> de chambre<%= availableRoomCount === 1 ? '' : 's' %><%= typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData ? ' disponible' + (availableRoomCount === 1 ? '' : 's') : '' %></h2>
                 <div class="sorting-container">
                     <div class="sorting-dropdown">
                         <label for="sortOptions" data-i18n="bookNow.sortBy">Sort by:</label>
