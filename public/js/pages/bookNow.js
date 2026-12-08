@@ -94,7 +94,8 @@
 
         // Update adults display
         if ($adultsDisplay && $ad.value) {
-          $adultsDisplay.textContent = $ad.value;
+          const count = Number($ad.value);
+          $adultsDisplay.textContent = `${count} adulte${count === 1 ? '' : 's'}`;
         }
       }
 
@@ -482,6 +483,12 @@
         const prevBtn = carousel.querySelector('.room-card-prev');
         const nextBtn = carousel.querySelector('.room-card-next');
         let currentImageIndex = 0;
+
+        const updateDots = () => {
+          carousel.querySelectorAll('.carousel-dots span').forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentImageIndex % 4);
+          });
+        };
         
         // Get images from data attribute (actual room images from backend)
         let roomImages = [];
@@ -511,6 +518,7 @@
             e.preventDefault();
             e.stopPropagation();
             currentImageIndex = (currentImageIndex - 1 + roomImages.length) % roomImages.length;
+            updateDots();
             img.style.opacity = '0.7';
             setTimeout(() => {
               img.src = roomImages[currentImageIndex];
@@ -522,6 +530,7 @@
             e.preventDefault();
             e.stopPropagation();
             currentImageIndex = (currentImageIndex + 1) % roomImages.length;
+            updateDots();
             img.style.opacity = '0.7';
             setTimeout(() => {
               img.src = roomImages[currentImageIndex];
