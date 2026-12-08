@@ -66,7 +66,7 @@
       const $adultsDisplay = qs('#adults-display');
       const $checkinCard = qs('.booking-card:nth-child(2)');
       const $checkoutCard = qs('.booking-card:nth-child(3)');
-      const $adultsCard = qs('.booking-card:nth-child(4)');
+      const $adultsCard = qs('.booking-card.adults-card');
 
       // Function to update card displays
       function updateCardDisplays(explicitCheckIn, explicitCheckOut) {
@@ -159,10 +159,28 @@
       }
 
       if ($adultsCard) {
+        $adultsCard.setAttribute('tabindex', '0');
+        $adultsCard.setAttribute('role', 'button');
+        $adultsCard.setAttribute('aria-haspopup', 'listbox');
+        $adultsCard.setAttribute('aria-label', 'Choisir le nombre de voyageurs');
+
+        const openAdultsPicker = () => {
+          $ad.focus({ preventScroll: true });
+          if (typeof $ad.showPicker === 'function') {
+            $ad.showPicker();
+          } else {
+            $ad.click();
+          }
+        };
+
         $adultsCard.addEventListener('click', (e) => {
-          // Don't focus if clicking on stepper buttons
-          if (!e.target.closest('.adults-steppers')) {
-            $ad.focus();
+          if (!e.target.closest('.adults-steppers')) openAdultsPicker();
+        });
+
+        $adultsCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAdultsPicker();
           }
         });
       }
@@ -177,7 +195,7 @@
           e.preventDefault();
           e.stopPropagation();
           const currentValue = parseInt($ad.value) || 1;
-          const maxValue = parseInt($ad.getAttribute('max')) || 6;
+          const maxValue = Math.max(...Array.from($ad.options).map((option) => Number(option.value) || 0));
           if (currentValue < maxValue) {
             $ad.value = currentValue + 1;
             $ad.dispatchEvent(new Event('change', { bubbles: true }));

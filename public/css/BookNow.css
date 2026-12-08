@@ -2285,6 +2285,16 @@ body:has(.booking-page-shell) {
     border-right: 1px solid #e1d6cb;
 }
 
+.booking-hero + .booking-page-shell .booking-card.adults-card {
+    cursor: pointer;
+}
+
+.booking-hero + .booking-page-shell .booking-card.adults-card:focus-visible {
+    outline: 2px solid #7a3516;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
 .booking-hero + .booking-page-shell .booking-card .card-label {
     display: block !important;
     position: relative;
