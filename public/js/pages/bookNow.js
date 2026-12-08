@@ -130,8 +130,9 @@
 
           const details = summary.closest('.room-details');
           const nightlyRate = Number(details?.dataset.price || 0);
+          const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
           const amountFormatter = new Intl.NumberFormat('fr-FR');
-          summary.textContent = `Total pour ${nights} nuit${nights === 1 ? '' : 's'} : ${amountFormatter.format(nightlyRate * nights)} FCFA`;
+          summary.textContent = `Séjour du ${dateFormatter.format(checkInDate)} au ${dateFormatter.format(checkOutDate)} (${nights} nuits) : ${amountFormatter.format(nightlyRate * nights)} FCFA`;
           summary.hidden = false;
         });
       }

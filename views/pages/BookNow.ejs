@@ -7,7 +7,7 @@
   
     <link rel="stylesheet" href="/css/flatpickr.css">
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-preferred-booking-1">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-horizontal-booking-6">
     <link rel="stylesheet" href="/css/progress-bar.css">
 </head>
 
@@ -141,7 +141,7 @@
                         : roomTypes.length)
                     : 0; %>
                 <div class="results-toolbar">
-                    <h2>Nos chambres</h2>
+                    <h2><%= availableRoomCount %> type<%= availableRoomCount === 1 ? '' : 's' %> de chambre<%= availableRoomCount === 1 ? '' : 's' %><%= typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData ? ' disponible' + (availableRoomCount === 1 ? '' : 's') : '' %></h2>
                 <div class="sorting-container">
                     <div class="sorting-dropdown">
                         <label for="sortOptions" data-i18n="bookNow.sortBy">Sort by:</label>
@@ -240,13 +240,9 @@
                         const displayRoomName = normalizedRoomName.includes('deluxe') ? 'Chambre Deluxe' :
                             normalizedRoomName.includes('standard') ? 'Chambre Standard' : roomType.name;
                         const roomDescription = normalizedRoomName.includes('deluxe')
-                            ? 'Plus spacieuse et élégante, la Chambre Deluxe offre un confort supérieur pour un séjour tout en sérénité.'
-                            : 'Une chambre confortable et fonctionnelle, idéale pour un séjour professionnel ou de courte durée.';
-                        const bedLabel = normalizedRoomName.includes('deluxe') ? 'Lit queen size' : 'Lit double';
-                        const cardAmenities = [...quickAmenities, ...quickEquipment]
-                            .filter(Boolean)
-                            .filter(function(item) { return !String(item).toLowerCase().includes('reception'); })
-                            .slice(0, 4);
+                            ? 'Une chambre plus spacieuse pour profiter pleinement de votre séjour.'
+                            : 'Confort et simplicité pour votre séjour.';
+                        const cardAmenities = [...quickAmenities, ...quickEquipment].filter(Boolean).slice(0, 4);
                     %>
                         <article class="room-container" data-available="<%= Number(roomType.available || 0) %>">
                             <div class="room-image room-card-carousel" data-room-id="<%= roomType.id %>" data-images='<%= JSON.stringify(roomImages) %>'>
@@ -274,13 +270,11 @@
                                     <% } %>
                                     <h2><%= displayRoomName %></h2>
                                     <p class="room-description"><%= roomDescription %></p>
-                                    <div class="room-meta">
-                                        <p class="room-capacity"><i class="fas fa-users" aria-hidden="true"></i> <%= roomType.capacity %> personne<%= roomType.capacity > 1 ? 's' : '' %> max.</p>
-                                        <p class="room-bed"><i class="fas fa-bed" aria-hidden="true"></i> <%= bedLabel %></p>
-                                    </div>
+                                    <p class="room-capacity"><i class="fas fa-users" aria-hidden="true"></i> <%= roomType.capacity %> personne<%= roomType.capacity > 1 ? 's' : '' %> max.</p>
                                     <a href="#" class="more-details-link" data-room-type-id="<%= roomType.id %>" data-room-name="<%= roomType.name %>" data-capacity="<%= roomType.capacity %>" data-equipment='<%= JSON.stringify(equipment) %>' data-amenities='<%= JSON.stringify(amenities) %>' data-price="<%= roomType.baseRate %>" data-image-num="<%= imageNum %>">
                                         Voir les détails <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                     </a>
+                                    <p class="room-stay-summary" hidden></p>
                                     <div class="amenity-chips">
                                         <% cardAmenities.forEach(function(item) { %>
                                             <span><i class="fas <%= amenityIcon(item) %>" aria-hidden="true"></i><%= amenityLabel(item) %></span>
@@ -290,10 +284,9 @@
 
                                 <div class="room-price-panel">
                                     <div class="room-price"><span class="price"><%= Number(roomType.baseRate).toLocaleString('fr-FR') %> FCFA</span><small>par nuit</small></div>
-                                    <p class="room-stay-summary" hidden></p>
                                     <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData && roomType.hasAvailability) { %>
                                         <button class="book-now-btn" data-room-type-id="<%= roomType.id %>" data-room-type-name="<%= roomType.name %>" data-has-availability="true">
-                                            Réserver cette chambre <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                            Choisir cette chambre <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                         </button>
                                     <% } else if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %>
                                         <button class="book-now-btn" disabled>Indisponible</button>
