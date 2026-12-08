@@ -7,7 +7,7 @@
   
     <link rel="stylesheet" href="/css/flatpickr.css">
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-horizontal-booking-5">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-horizontal-booking-6">
     <link rel="stylesheet" href="/css/progress-bar.css">
 </head>
 
@@ -24,7 +24,7 @@
     </section>
 
     <div class="container booking-page-shell">
-        <h1 class="visually-hidden">Réserver une chambre à l’Hôtel Le Process</h1>
+        <p class="visually-hidden">Réserver une chambre à l’Hôtel Le Process</p>
         <%- include("../partials/progress-steps.ejs", {currentStep: 1}) %>
         <div id="bookingFlowMessage" class="alert alert-info" role="status" hidden></div>
     
@@ -489,7 +489,7 @@
         window.defaultGuests = '<%= defaultGuests %>';   
     </script>
  
-    <script src="/js/pages/bookNow.js"></script>
+    <script src="/js/pages/bookNow.js?v=20261208-booking-audit-1"></script>
     
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>

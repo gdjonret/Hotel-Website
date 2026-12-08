@@ -139,6 +139,9 @@
 
       // Make cards clickable
       if ($checkinCard) {
+        $checkinCard.setAttribute('tabindex', '0');
+        $checkinCard.setAttribute('role', 'button');
+        $checkinCard.setAttribute('aria-label', 'Choisir la date d’arrivée');
         $checkinCard.addEventListener('click', () => {
           if ($in._flatpickr) {
             $in._flatpickr.open();
@@ -146,14 +149,29 @@
             $in.focus();
           }
         });
+        $checkinCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $in._flatpickr ? $in._flatpickr.open() : $in.focus();
+          }
+        });
       }
 
       if ($checkoutCard) {
+        $checkoutCard.setAttribute('tabindex', '0');
+        $checkoutCard.setAttribute('role', 'button');
+        $checkoutCard.setAttribute('aria-label', 'Choisir la date de départ');
         $checkoutCard.addEventListener('click', () => {
           if ($out._flatpickr) {
             $out._flatpickr.open();
           } else {
             $out.focus();
+          }
+        });
+        $checkoutCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            $out._flatpickr ? $out._flatpickr.open() : $out.focus();
           }
         });
       }

@@ -1871,8 +1871,8 @@ body:has(.booking-page-shell) {
 
 .booking-page-shell .room-card-carousel .carousel-control-prev,
 .booking-page-shell .room-card-carousel .carousel-control-next {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     top: 50%;
     transform: translateY(-50%);
     background: rgba(62, 31, 16, 0.66);
@@ -2169,6 +2169,34 @@ body:has(.booking-page-shell) {
     }
 }
 
+/* Audit fixes: responsive actions, touch targets, and footer rhythm */
+footer .footer-brand h2 {
+    height: auto;
+    overflow: visible;
+    padding-bottom: 2px;
+    line-height: 1.35;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .booking-hero + .booking-page-shell .room-price-panel {
+        align-items: stretch;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 4px 8px 4px 20px;
+        border-top: 0;
+        border-left: 1px solid #eaded2;
+        text-align: center;
+    }
+
+    .booking-hero + .booking-page-shell .room-price-panel button {
+        width: 100%;
+        max-width: none;
+        min-height: 48px;
+        white-space: normal;
+    }
+}
+
 @media (max-width: 480px) {
     .room-price-panel {
         align-items: stretch;
@@ -2335,8 +2363,16 @@ body:has(.booking-page-shell) {
 
 .booking-hero + .booking-page-shell .booking-card:hover .card-content,
 .booking-hero + .booking-page-shell .booking-card:focus-within .card-content {
+    background: #f8efe5;
     border: 0;
-    box-shadow: none;
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px rgba(122, 53, 22, 0.12);
+}
+
+.booking-hero + .booking-page-shell .booking-card:focus-visible {
+    outline: 2px solid #7a3516;
+    outline-offset: 4px;
+    border-radius: 8px;
 }
 
 .booking-hero + .booking-page-shell .booking-field-icon {
