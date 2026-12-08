@@ -2235,7 +2235,7 @@ body:has(.booking-page-shell) {
 .booking-hero + .booking-page-shell {
     position: relative;
     max-width: 1500px;
-    padding-top: 112px;
+    padding-top: 72px;
 }
 
 .booking-hero + .booking-page-shell > .row {
@@ -2246,7 +2246,7 @@ body:has(.booking-page-shell) {
 .booking-hero + .booking-page-shell .booking-search-column {
     position: absolute;
     z-index: 5;
-    top: -80px;
+    top: -64px;
     left: 28px;
     width: calc(100% - 56px);
     max-width: none;
@@ -2255,7 +2255,7 @@ body:has(.booking-page-shell) {
 }
 
 .booking-hero + .booking-page-shell .booking-form-modern {
-    padding: 18px 22px;
+    padding: 12px 18px;
     background: rgba(255, 253, 249, 0.98);
     border: 1px solid #e6d8ca;
     border-radius: 18px;
@@ -2286,15 +2286,17 @@ body:has(.booking-page-shell) {
 }
 
 .booking-hero + .booking-page-shell .booking-card .card-label {
-    margin: 0 0 3px 34px;
+    display: block;
+    position: static;
+    margin: 0 0 1px 32px;
     color: #39261e;
     font-size: 0.83rem;
     font-weight: 700;
 }
 
 .booking-hero + .booking-page-shell .booking-card .card-content {
-    min-height: 48px;
-    padding: 4px 0;
+    min-height: 42px;
+    padding: 2px 0;
     background: transparent;
     border: 0;
     border-radius: 0;
@@ -2317,7 +2319,7 @@ body:has(.booking-page-shell) {
 
 .booking-hero + .booking-page-shell .check-rooms-modern-btn {
     align-self: center;
-    min-height: 62px;
+    min-height: 54px;
     margin: 0 0 0 22px;
     background: #185c2d;
     border-color: #185c2d;
@@ -2338,14 +2340,14 @@ body:has(.booking-page-shell) {
 }
 
 .booking-hero + .booking-page-shell .results-toolbar {
-    margin-bottom: 26px;
-    padding-bottom: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #e2d5c8;
 }
 
 .booking-hero + .booking-page-shell .results-toolbar > h2 {
     position: relative;
-    font-size: clamp(1.8rem, 2.4vw, 2.5rem);
+    font-size: clamp(1.65rem, 2vw, 2.15rem);
 }
 
 .booking-hero + .booking-page-shell .results-toolbar > h2::after {
@@ -2353,27 +2355,27 @@ body:has(.booking-page-shell) {
     display: block;
     width: 76px;
     height: 4px;
-    margin-top: 12px;
+    margin-top: 8px;
     background: #bd5d32;
     border-radius: 999px;
 }
 
 .booking-hero + .booking-page-shell .room-container {
     grid-template-columns: minmax(280px, 30%) minmax(0, 1fr);
-    height: 250px;
-    padding: 10px;
+    height: 210px;
+    padding: 9px;
     border-radius: 16px;
 }
 
 .booking-hero + .booking-page-shell .room-container > .room-image,
 .booking-hero + .booking-page-shell .room-details {
-    height: 228px;
-    min-height: 228px;
+    height: 190px;
+    min-height: 190px;
 }
 
 .booking-hero + .booking-page-shell .room-details {
     grid-template-columns: minmax(0, 1fr) minmax(235px, 25%);
-    padding: 14px 8px 14px 26px;
+    padding: 10px 8px 10px 22px;
 }
 
 .booking-hero + .booking-page-shell .room-copy { justify-content: center; }
@@ -2382,14 +2384,14 @@ body:has(.booking-page-shell) {
 .booking-hero + .booking-page-shell .room-description { display: none; }
 
 .booking-hero + .booking-page-shell .room-details h2 {
-    font-size: clamp(1.55rem, 2vw, 2rem);
+    font-size: clamp(1.4rem, 1.75vw, 1.75rem);
 }
 
 .booking-hero + .booking-page-shell .room-capacity { order: 2; }
 
 .booking-hero + .booking-page-shell .more-details-link {
     order: 4;
-    margin: 8px 0 6px;
+    margin: 5px 0 3px;
     color: #17552b;
     text-decoration-color: #7aa888;
 }
@@ -2397,7 +2399,7 @@ body:has(.booking-page-shell) {
 .booking-hero + .booking-page-shell .amenity-chips {
     order: 3;
     min-height: 0;
-    margin: 3px 0;
+    margin: 2px 0;
     align-content: initial;
 }
 
@@ -2417,7 +2419,7 @@ body:has(.booking-page-shell) {
     margin: 4px 0 0;
     color: #4b2a19;
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     font-style: italic;
     font-weight: 600;
 }
@@ -2432,7 +2434,7 @@ body:has(.booking-page-shell) {
 }
 
 .booking-hero + .booking-page-shell .room-price-panel {
-    gap: 18px;
+    gap: 12px;
     text-align: center;
 }
 
