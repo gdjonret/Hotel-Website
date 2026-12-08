@@ -26,12 +26,10 @@
                 <button type="button" class="language-chip" data-lang="fr">FR</button>
                 <button type="button" class="language-chip" data-lang="en">EN</button>
             </div>
-            <a href="BookNow">
-                <button type="button" class="btn" onclick="sessionStorage.clear()" data-i18n="nav.bookNow">Book Now</button>
-            </a>
+            <a href="/BookNow" class="btn" data-i18n="nav.bookNow">Book Now</a>
         </div>
 
-        <button class="mobile-nav-toggle d-lg-none" id="mobileNavToggle" aria-label="Toggle navigation">
+        <button class="mobile-nav-toggle d-lg-none" id="mobileNavToggle" aria-label="Toggle navigation" aria-controls="mobileNavMenu" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -54,9 +52,7 @@
                 <i class="fab fa-airbnb"></i>
             </a>
         </div>
-        <a href="BookNow" class="mobile-book-link">
-            <button type="button" class="btn mobile-book-btn" onclick="sessionStorage.clear()" data-i18n="nav.bookNow">Book Now</button>
-        </a>
+        <a href="/BookNow" class="mobile-book-link btn mobile-book-btn" data-i18n="nav.bookNow">Book Now</a>
     </div>
 </nav>
 
@@ -69,12 +65,14 @@ document.addEventListener('DOMContentLoaded', function () {
         mobileToggle.addEventListener('click', function () {
             mobileToggle.classList.toggle('is-open');
             mobileMenu.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', mobileMenu.classList.contains('open') ? 'true' : 'false');
         });
 
         mobileMenu.querySelectorAll('a, button').forEach(function (el) {
             el.addEventListener('click', function () {
                 mobileToggle.classList.remove('is-open');
                 mobileMenu.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
             });
         });
     }

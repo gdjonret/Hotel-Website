@@ -33,8 +33,8 @@ function toCurrency(n) {
       window.trackBookingStep('Confirmation Page');
     }
 
-    const bookingDetails = JSON.parse(localStorage.getItem('bookingDetails') || '{}');
-    const guestDetails   = JSON.parse(localStorage.getItem('guestDetails') || '{}');
+    const bookingDetails = JSON.parse(sessionStorage.getItem('bookingDetails') || '{}');
+    const guestDetails   = JSON.parse(sessionStorage.getItem('guestDetails') || '{}');
   
     // Guard
     if (!bookingDetails.checkInDate || !bookingDetails.checkOutDate || !guestDetails.email) {
@@ -107,18 +107,22 @@ function toCurrency(n) {
 
     // Retry logic for API calls
     async function submitBookingWithRetry(payload, maxRetries = 3) {
-      const backendUrl = window.BACKEND_URL || 'http://localhost:8080';
+      let idempotencyKey = sessionStorage.getItem('bookingIdempotencyKey');
+      if (!idempotencyKey) {
+        idempotencyKey = crypto.randomUUID();
+        sessionStorage.setItem('bookingIdempotencyKey', idempotencyKey);
+      }
       
       for (let i = 0; i < maxRetries; i++) {
         try {
-          const res = await fetch(`${backendUrl}/api/public/bookings`, {
+          const res = await fetch('/api/bookings', {
             method: 'POST',
             headers: { 
               'Content-Type': 'application/json',
-              'Accept': 'application/json'
+              'Accept': 'application/json',
+              'Idempotency-Key': idempotencyKey
             },
-            mode: 'cors',
-            credentials: 'include',
+            credentials: 'same-origin',
             body: JSON.stringify(payload)
           });
           
@@ -187,10 +191,11 @@ function toCurrency(n) {
       document.querySelector('.confirmation-header')?.appendChild(emailNotice);
 
       // Clear storage after success
-      localStorage.removeItem('bookingDetails');
-      localStorage.removeItem('guestDetails');
-      localStorage.removeItem('paymentMethod');
-      localStorage.removeItem('paymentStatus');
+      sessionStorage.removeItem('bookingDetails');
+      sessionStorage.removeItem('guestDetails');
+      sessionStorage.removeItem('paymentMethod');
+      sessionStorage.removeItem('paymentStatus');
+      sessionStorage.removeItem('bookingIdempotencyKey');
     } catch (err) {
       console.error('Booking error:', err);
       
@@ -244,10 +249,9 @@ function toCurrency(n) {
   // Buttons
   function printConfirmation(){ window.print(); }
   function returnToHomepage(){
-    localStorage.removeItem('bookingDetails');
-    localStorage.removeItem('guestDetails');
+    sessionStorage.removeItem('bookingDetails');
+    sessionStorage.removeItem('guestDetails');
     window.location.href = '/';
   }
   window.printConfirmation = printConfirmation;
   window.returnToHomepage = returnToHomepage;
-  

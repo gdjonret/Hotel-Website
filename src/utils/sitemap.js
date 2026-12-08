@@ -12,9 +12,8 @@ function generateSitemap() {
     { url: '/', changefreq: 'daily', priority: '1.0' },
     { url: '/BookNow', changefreq: 'daily', priority: '0.9' },
     { url: '/discover-chad', changefreq: 'weekly', priority: '0.8' },
-    { url: '/about-us', changefreq: 'monthly', priority: '0.7' },
     { url: '/contact', changefreq: 'monthly', priority: '0.7' },
-    { url: '/rooms', changefreq: 'weekly', priority: '0.8' },
+    { url: '/restaurant-bar', changefreq: 'weekly', priority: '0.8' },
   ];
 
   let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -24,7 +23,6 @@ function generateSitemap() {
   pages.forEach(page => {
     sitemap += '  <url>\n';
     sitemap += `    <loc>${baseUrl}${page.url}</loc>\n`;
-    sitemap += `    <lastmod>${currentDate}</lastmod>\n`;
     sitemap += `    <changefreq>${page.changefreq}</changefreq>\n`;
     sitemap += `    <priority>${page.priority}</priority>\n`;
     

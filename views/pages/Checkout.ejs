@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="/css/Checkout.css">
     <link rel="stylesheet" href="/css/hotel-checkout.css">
     <link rel="stylesheet" href="/css/progress-bar.css">
-    <title>Checkout - Hotel Le Process</title>
     <style>
         .guest-details-review {
             padding: 20px 0;
@@ -264,7 +263,7 @@
     <script>
         function loadGuestDetails() {
             try {
-                const raw = localStorage.getItem('guestDetails');
+                const raw = sessionStorage.getItem('guestDetails');
                 return raw ? JSON.parse(raw) : null;
             } catch (_) {
                 return null;
@@ -319,8 +318,8 @@
             }
             
             // FIXED: Set payment method as "Pay on Arrival" instead of fake "completed"
-            localStorage.setItem('paymentMethod', 'PAY_ON_ARRIVAL');
-            localStorage.setItem('paymentStatus', 'PENDING');
+            sessionStorage.setItem('paymentMethod', 'PAY_ON_ARRIVAL');
+            sessionStorage.setItem('paymentStatus', 'PENDING');
             window.location.href = '/confirmation';
         }
     </script>

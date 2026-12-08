@@ -119,6 +119,9 @@ const errorHandler = (err, req, res, next) => {
 
 // 404 handler for unmatched routes
 const notFoundHandler = (req, res) => {
+  if (req.accepts('html') && !req.path.startsWith('/api/')) {
+    return res.status(404).render('pages/not-found');
+  }
   res.status(404).json({
     error: 'Not Found',
     message: `Route ${req.method} ${req.url} not found`,

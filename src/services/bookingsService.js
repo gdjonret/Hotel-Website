@@ -2,15 +2,14 @@ const backendClient = require('./backendClient');
 
 const bookingsService = {
   // Create a new booking
-  async createBooking(bookingData) {
+  async createBooking(bookingData, idempotencyKey) {
     try {
       // Add default status if not provided
-      const bookingPayload = {
-        ...bookingData,
-        status: bookingData.status || 'PENDING'
-      };
+      const bookingPayload = { ...bookingData };
 
-      const response = await backendClient.post('/bookings', bookingPayload);
+      const response = await backendClient.post('/api/public/bookings', bookingPayload, {
+        headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined
+      });
       return response.data;
     } catch (error) {
       throw {

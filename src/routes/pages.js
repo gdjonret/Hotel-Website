@@ -2,6 +2,25 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 const { generateSitemap } = require('../utils/sitemap');
+const env = require('../utils/env');
+
+function requireAdmin(req, res, next) {
+    if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD) {
+        return res.status(404).render('pages/not-found');
+    }
+    const header = req.get('authorization') || '';
+    const encoded = header.startsWith('Basic ') ? header.slice(6) : '';
+    let credentials = '';
+    try { credentials = Buffer.from(encoded, 'base64').toString('utf8'); } catch (_) {}
+    const separator = credentials.indexOf(':');
+    const username = separator >= 0 ? credentials.slice(0, separator) : '';
+    const password = separator >= 0 ? credentials.slice(separator + 1) : '';
+    if (username !== env.ADMIN_USERNAME || password !== env.ADMIN_PASSWORD) {
+        res.set('WWW-Authenticate', 'Basic realm="Hotel administration", charset="UTF-8"');
+        return res.status(401).send('Authentication required');
+    }
+    next();
+}
 
 // Index page route
 router.get("/", (req, res) => {
@@ -238,7 +257,7 @@ router.post("/contact", async (req, res) => {
 });
 
 // Admin Room Types page route
-router.get("/admin/room-types", (req, res) => {
+router.get("/admin/room-types", requireAdmin, (req, res) => {
     res.render("pages/admin-room-types");
 });
 

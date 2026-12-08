@@ -34,6 +34,14 @@ const env = {
     return process.env.SESSION_SECRET || 'your-secret-key-change-in-production';
   },
 
+  get ADMIN_USERNAME() {
+    return process.env.ADMIN_USERNAME || '';
+  },
+
+  get ADMIN_PASSWORD() {
+    return process.env.ADMIN_PASSWORD || '';
+  },
+
   get CORS_ORIGINS() {
     if (process.env.CORS_ORIGINS) {
       return process.env.CORS_ORIGINS.split(',').map(origin => origin.trim());

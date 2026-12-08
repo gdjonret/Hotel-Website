@@ -7,10 +7,10 @@
       const dates = JSON.stringify({ checkInDate: checkIn, checkOutDate: checkOut });
       try {
         if (checkIn || checkOut) {
-          localStorage.setItem('bookingDates', dates);
+          sessionStorage.setItem('bookingDates', dates);
         }
         if (adults != null) {
-          localStorage.setItem('adults', String(adults));
+          sessionStorage.setItem('adults', String(adults));
         }
       } catch (_) {}
     };
@@ -18,8 +18,8 @@
     window.loadBookingState = function loadBookingState() {
       let dates = null, adults = null;
       try {
-        dates = JSON.parse(localStorage.getItem('bookingDates') || 'null');
-        adults = localStorage.getItem('adults');
+        dates = JSON.parse(sessionStorage.getItem('bookingDates') || 'null');
+        adults = sessionStorage.getItem('adults');
       } catch (_) {}
       return {
         checkIn: dates?.checkInDate || dates?.checkIn || null,
@@ -31,7 +31,7 @@
     // ----- Safe getters from storage -----
     function getBookingDetails() {
       try {
-        const raw = localStorage.getItem('bookingDetails');
+        const raw = sessionStorage.getItem('bookingDetails');
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
@@ -65,7 +65,7 @@
           return bookingDetails.guests;
         }
         // Fallback to separate storage
-        return sessionStorage.getItem('adults') ?? localStorage.getItem('adults') ?? null;
+        return sessionStorage.getItem('adults') ?? null;
       } catch (_) { return null; }
     }
   
@@ -192,4 +192,3 @@
     }
   };
   })();
-  

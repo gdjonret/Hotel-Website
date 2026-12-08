@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="/css/hotel-guestdetails.css">
     <link rel="stylesheet" href="/css/progress-bar.css">
     <link rel="stylesheet" href="/css/navbar.css">
-    <title>Guest Details - Hotel Le Process</title>
 </head>
 <body>
     <%- include("../partials/navbar.ejs") %>
@@ -154,7 +153,7 @@
     <script>
         function loadGuestDetails() {
             try {
-                const raw = localStorage.getItem('guestDetails');
+                const raw = sessionStorage.getItem('guestDetails');
                 return raw ? JSON.parse(raw) : null;
             } catch (_) {
                 return null;
@@ -163,7 +162,7 @@
 
         function saveGuestDetails(details) {
             try {
-                localStorage.setItem('guestDetails', JSON.stringify(details));
+                sessionStorage.setItem('guestDetails', JSON.stringify(details));
             } catch (_) {
                 console.error('Failed to save guest details');
             }

@@ -1,138 +1,35 @@
-const { body, validationResult } = require('express-validator');
+const { body, header, validationResult } = require('express-validator');
 
-// Validation rules for booking creation
 const createBookingValidation = [
-  body('roomNumber')
-    .notEmpty()
-    .withMessage('Room number is required')
-    .isInt({ min: 1 })
-    .withMessage('Room number must be a positive integer'),
-  
-  body('checkin')
-    .notEmpty()
-    .withMessage('Check-in date is required')
-    .isISO8601()
-    .withMessage('Check-in date must be in ISO 8601 format (YYYY-MM-DD)')
-    .custom((value) => {
-      const checkinDate = new Date(value);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      if (checkinDate < today) {
-        throw new Error('Check-in date cannot be in the past');
-      }
-      return true;
-    }),
-  
-  body('checkout')
-    .notEmpty()
-    .withMessage('Check-out date is required')
-    .isISO8601()
-    .withMessage('Check-out date must be in ISO 8601 format (YYYY-MM-DD)')
+  header('Idempotency-Key').isUUID().withMessage('A valid Idempotency-Key header is required'),
+  body('checkInDate').isISO8601({ strict: true }).withMessage('Valid check-in date is required'),
+  body('checkOutDate').isISO8601({ strict: true }).withMessage('Valid check-out date is required')
     .custom((value, { req }) => {
-      const checkinDate = new Date(req.body.checkin);
-      const checkoutDate = new Date(value);
-      if (checkoutDate <= checkinDate) {
-        throw new Error('Check-out date must be after check-in date');
-      }
+      if (value <= req.body.checkInDate) throw new Error('Check-out must be after check-in');
       return true;
     }),
-  
-  body('guestName')
-    .notEmpty()
-    .withMessage('Guest name is required')
-    .isLength({ min: 2, max: 100 })
-    .withMessage('Guest name must be between 2 and 100 characters')
-    .matches(/^[a-zA-Z\s'-]+$/)
-    .withMessage('Guest name can only contain letters, spaces, hyphens, and apostrophes'),
-  
-  body('guestEmail')
-    .notEmpty()
-    .withMessage('Guest email is required')
-    .isEmail()
-    .withMessage('Please provide a valid email address')
-    .normalizeEmail(),
-  
-  body('guestPhone')
-    .notEmpty()
-    .withMessage('Guest phone is required')
-    .isMobilePhone()
-    .withMessage('Please provide a valid phone number'),
-  
-  body('status')
-    .optional()
-    .isIn(['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'])
-    .withMessage('Status must be one of: PENDING, CONFIRMED, CANCELLED, COMPLETED')
+  body('adults').isInt({ min: 1, max: 10 }).withMessage('Adults must be between 1 and 10'),
+  body('roomType').trim().isLength({ min: 1, max: 100 }).withMessage('Room type is required'),
+  body('roomTypeId').optional({ nullable: true }).isInt({ min: 1 }),
+  body('guestName').trim().isLength({ min: 2, max: 120 }).withMessage('Guest name is required'),
+  body('guestEmail').isEmail().normalizeEmail().withMessage('Valid email is required'),
+  body('guestPhone').trim().isLength({ min: 6, max: 30 }).withMessage('Valid phone is required'),
+  body('specialRequests').optional().trim().isLength({ max: 2000 }),
+  body('city').optional().trim().isLength({ max: 100 }),
+  body('zipCode').optional().trim().isLength({ max: 30 }),
+  body('country').optional().trim().isLength({ max: 100 }),
+  body('currency').equals('XAF').withMessage('Currency must be XAF')
 ];
 
-// Validation rules for booking update
-const updateBookingValidation = [
-  body('roomNumber')
-    .optional()
-    .isInt({ min: 1 })
-    .withMessage('Room number must be a positive integer'),
-  
-  body('checkin')
-    .optional()
-    .isISO8601()
-    .withMessage('Check-in date must be in ISO 8601 format (YYYY-MM-DD)'),
-  
-  body('checkout')
-    .optional()
-    .isISO8601()
-    .withMessage('Check-out date must be in ISO 8601 format (YYYY-MM-DD)')
-    .custom((value, { req }) => {
-      if (req.body.checkin && value) {
-        const checkinDate = new Date(req.body.checkin);
-        const checkoutDate = new Date(value);
-        if (checkoutDate <= checkinDate) {
-          throw new Error('Check-out date must be after check-in date');
-        }
-      }
-      return true;
-    }),
-  
-  body('guestName')
-    .optional()
-    .isLength({ min: 2, max: 100 })
-    .withMessage('Guest name must be between 2 and 100 characters')
-    .matches(/^[a-zA-Z\s'-]+$/)
-    .withMessage('Guest name can only contain letters, spaces, hyphens, and apostrophes'),
-  
-  body('guestEmail')
-    .optional()
-    .isEmail()
-    .withMessage('Please provide a valid email address')
-    .normalizeEmail(),
-  
-  body('guestPhone')
-    .optional()
-    .isMobilePhone()
-    .withMessage('Please provide a valid phone number'),
-  
-  body('status')
-    .optional()
-    .isIn(['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED'])
-    .withMessage('Status must be one of: PENDING, CONFIRMED, CANCELLED, COMPLETED')
-];
-
-// Middleware to handle validation errors
 const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({
       error: 'Validation failed',
-      details: errors.array().map(error => ({
-        field: error.path,
-        message: error.msg,
-        value: error.value
-      }))
+      details: errors.array().map(({ path, msg }) => ({ field: path, message: msg }))
     });
   }
   next();
 };
 
-module.exports = {
-  createBookingValidation,
-  updateBookingValidation,
-  handleValidationErrors
-};
+module.exports = { createBookingValidation, handleValidationErrors };

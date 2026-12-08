@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Load saved guest details on page load
     function loadSavedGuestDetails() {
-        const saved = localStorage.getItem('guestDetails');
+        const saved = sessionStorage.getItem('guestDetails');
         if (saved) {
             try {
                 const guestDetails = JSON.parse(saved);
@@ -42,10 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
   
-      localStorage.setItem('guestDetails', JSON.stringify({
+      sessionStorage.setItem('guestDetails', JSON.stringify({
         firstName, lastName, email, phone, specialRequest, city, zip, country
       }));
       window.location.href = '/Confirmation';
     });
   });
-  

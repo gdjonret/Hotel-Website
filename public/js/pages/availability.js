@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded', function () {
   
       // FIXED: persist for BookNow using ONLY localStorage
       const bookingDates = JSON.stringify({ checkIn: inStr, checkOut: outStr });
-      localStorage.setItem('bookingDates', bookingDates);
-      localStorage.setItem('adults', adults);
+      sessionStorage.setItem('bookingDates', bookingDates);
+      sessionStorage.setItem('adults', adults);
   
       const params = new URLSearchParams({
         checkIn: inStr,
@@ -119,4 +119,3 @@ document.addEventListener('DOMContentLoaded', function () {
       window.location.href = `/BookNow?${params.toString()}`;
     });
   });
-  

@@ -24,7 +24,7 @@ A modern hotel reservation experience that blends an EJS-powered Node.js fronten
 
 ## Tech Stack
 
-- **Frontend:** Node.js (v14+), Express, EJS, vanilla JS/CSS.
+- **Frontend:** Node.js 24, Express, EJS, vanilla JS/CSS.
 - **Backend:** Java 17+, Spring Boot, PostgreSQL.
 - **Tooling:** npm scripts, Maven wrapper, shell utilities in `check_backend.sh`.
 
@@ -32,7 +32,7 @@ A modern hotel reservation experience that blends an EJS-powered Node.js fronten
 
 ### Prerequisites
 
-- Node.js v14 or newer
+- Node.js 24
 - Java 17 or newer
 - PostgreSQL (local instance or container)
 
@@ -78,7 +78,7 @@ It pings the service, attempts a restart if needed, and provides manual remediat
 
 1. Start both frontend and backend services.
 2. Navigate to `http://localhost:3000/BookNow`.
-3. Pick dates and a room type (Standard Single – 20,000 FCFA/night, Premium Single – 25,000 FCFA/night).
+3. Pick dates and a room type (Standard Single – 20,000 FCFA/night, Deluxe Room – 25,000 FCFA/night).
 4. Complete the guest form and submit the reservation.
 5. Confirm the booking summary and verify the backend records the entry.
 
@@ -86,7 +86,7 @@ It pings the service, attempts a restart if needed, and provides manual remediat
 
 - **Entry point:** `http://localhost:3000/admin/room-types`
 - **Purpose:** Manage room-type inventory, pricing, and amenity metadata surfaced to the guest site.
-- **Authentication:** Protect these routes behind your preferred middleware (basic auth, session, etc.). Wire up credentials before deploying publicly.
+- **Authentication:** HTTP Basic authentication using `ADMIN_USERNAME` and `ADMIN_PASSWORD`. The route returns 404 when either variable is missing.
 - **Data source:** Pages call the same backend APIs (`/api/admin/bookings`, `/api/room-types`, etc.) via the Express layer.
 
 Quick smoke test:

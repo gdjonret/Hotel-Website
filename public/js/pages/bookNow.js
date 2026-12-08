@@ -370,7 +370,7 @@
           };
           // Save booking details to localStorage for other pages to access
           try {
-            localStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
+            sessionStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
           } catch (e) {
             console.error('Failed to save booking details', e);
           }
@@ -599,7 +599,12 @@
             uniqueImages.forEach((img, index) => {
               const carouselItem = document.createElement('div');
               carouselItem.className = `carousel-item ${index === 0 ? 'active' : ''}`;
-              carouselItem.innerHTML = `<img src="${img}" class="d-block w-100" alt="${roomName}">`;
+              const image = document.createElement('img');
+              const candidate = String(img);
+              image.src = candidate.startsWith('/') || candidate.startsWith('https://') ? candidate : '/images/rooms/Standard/room2.jpg';
+              image.className = 'd-block w-100';
+              image.alt = roomName;
+              carouselItem.appendChild(image);
               carouselInner.appendChild(carouselItem);
             });
 
@@ -607,17 +612,27 @@
             // Populate equipment list (Chambre)
             const equipmentList = document.getElementById('modalEquipmentList');
             if (equipmentList) {
-              equipmentList.innerHTML = equipment.length > 0
-                ? equipment.map(item => `<li>${item}</li>`).join('')
-                : '<li class="text-muted" style="font-style: italic;">No equipment listed</li>';
+              equipmentList.replaceChildren();
+              const entries = equipment.length > 0 ? equipment : ['No equipment listed'];
+              entries.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                if (!equipment.length) li.className = 'text-muted fst-italic';
+                equipmentList.appendChild(li);
+              });
             }
 
             // Populate amenities list (Toilettes)
             const amenitiesList = document.getElementById('modalAmenitiesList');
             if (amenitiesList) {
-              amenitiesList.innerHTML = amenities.length > 0
-                ? amenities.map(item => `<li>${item}</li>`).join('')
-                : '<li class="text-muted" style="font-style: italic;">No amenities listed</li>';
+              amenitiesList.replaceChildren();
+              const entries = amenities.length > 0 ? amenities : ['No amenities listed'];
+              entries.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                if (!amenities.length) li.className = 'text-muted fst-italic';
+                amenitiesList.appendChild(li);
+              });
             }
 
             // Show the modal
@@ -632,4 +647,3 @@
       }
     });
   })();
-  

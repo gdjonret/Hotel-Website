@@ -4,7 +4,7 @@ const publicBookingsController = {
   // Create a new booking
   async createBooking(req, res) {
     try {
-      const booking = await bookingsService.createBooking(req.body);
+      const booking = await bookingsService.createBooking(req.body, req.get('Idempotency-Key'));
       res.status(201).json(booking);
     } catch (error) {
       console.error('Controller Error:', error);

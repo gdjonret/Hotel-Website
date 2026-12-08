@@ -3,7 +3,6 @@
 <head>
     <%- include("../partials/head") %>
     <link rel="stylesheet" href="/css/admin.css">
-    <title>Admin - Room Types - Hotel Le Process</title>
     <style>
         .admin-container {
             max-width: 1200px;
@@ -127,6 +126,9 @@
                 return;
             }
 
+            const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            })[char]);
             container.innerHTML = roomTypes.map(rt => {
                 let amenities = { equipment: [], amenities: [] };
                 try {
@@ -139,7 +141,7 @@
                     <div class="room-type-card">
                         <div class="room-type-header">
                             <div>
-                                <h3>${rt.name}</h3>
+                                <h3>${escapeHtml(rt.name)}</h3>
                                 <span class="badge ${rt.active ? 'badge-active' : 'badge-inactive'}">
                                     ${rt.active ? 'Active' : 'Inactive'}
                                 </span>
@@ -149,19 +151,19 @@
                         <div class="room-type-info">
                             <div class="info-item">
                                 <label>Code</label>
-                                <div class="value">${rt.code}</div>
+                                <div class="value">${escapeHtml(rt.code)}</div>
                             </div>
                             <div class="info-item">
                                 <label>Max Capacity</label>
-                                <div class="value"><i class="fas fa-users"></i> ${rt.capacity} Guest${rt.capacity > 1 ? 's' : ''}</div>
+                                <div class="value"><i class="fas fa-users"></i> ${Number(rt.capacity) || 0} Guest${Number(rt.capacity) > 1 ? 's' : ''}</div>
                             </div>
                             <div class="info-item">
                                 <label>Price per Night</label>
-                                <div class="value"><i class="fas fa-money-bill"></i> ${rt.baseRate.toLocaleString()} FCFA</div>
+                                <div class="value"><i class="fas fa-money-bill"></i> ${(Number(rt.baseRate) || 0).toLocaleString()} FCFA</div>
                             </div>
                             <div class="info-item">
                                 <label>Sort Order</label>
-                                <div class="value">${rt.sortOrder || 'N/A'}</div>
+                                <div class="value">${Number.isFinite(Number(rt.sortOrder)) ? Number(rt.sortOrder) : 'N/A'}</div>
                             </div>
                         </div>
 
@@ -169,7 +171,7 @@
                             <div class="mt-3">
                                 <label><i class="fas fa-snowflake"></i> Equipment</label>
                                 <ul class="amenities-list">
-                                    ${amenities.equipment.map(item => `<li>${item}</li>`).join('')}
+                                    ${amenities.equipment.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}
@@ -178,7 +180,7 @@
                             <div class="mt-3">
                                 <label><i class="fas fa-wifi"></i> Amenities</label>
                                 <ul class="amenities-list">
-                                    ${amenities.amenities.map(item => `<li>${item}</li>`).join('')}
+                                    ${amenities.amenities.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}

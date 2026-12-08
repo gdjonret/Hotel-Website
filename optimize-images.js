@@ -1,63 +1,40 @@
 const sharp = require('sharp');
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 
-async function optimizeImage(imagePath) {
-    try {
-        const stats = fs.statSync(imagePath);
-        const originalSize = stats.size;
-        
-        console.log(`Optimizing ${path.basename(imagePath)}...`);
-        
-        // Create backup
-        fs.copyFileSync(imagePath, `${imagePath}.backup`);
-        
-        // Optimize: resize to max 1200px width, convert to JPEG with 85% quality
-        await sharp(imagePath)
-            .resize(1200, null, {
-                withoutEnlargement: true,
-                fit: 'inside'
-            })
-            .jpeg({ quality: 85, progressive: true })
-            .toFile(imagePath.replace('.png', '.jpg'));
-        
-        // Remove original PNG
-        fs.unlinkSync(imagePath);
-        
-        // Rename optimized JPG to original name (but keep .jpg extension)
-        const newPath = imagePath.replace('.png', '.jpg');
-        
-        const newStats = fs.statSync(newPath);
-        const newSize = newStats.size;
-        const reduction = Math.round((1 - newSize / originalSize) * 100);
-        
-        console.log(`  ✓ Reduced by ${reduction}% (${(originalSize / 1024 / 1024).toFixed(2)}MB → ${(newSize / 1024 / 1024).toFixed(2)}MB)`);
-        
-        return newPath;
-    } catch (error) {
-        console.error(`  ✗ Error optimizing ${imagePath}:`, error.message);
-    }
+const imageRoot = path.join(__dirname, 'public', 'images');
+const supported = new Set(['.jpg', '.jpeg', '.png']);
+
+async function walk(directory) {
+  const entries = await fs.readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map(entry => {
+    const target = path.join(directory, entry.name);
+    return entry.isDirectory() ? walk(target) : [target];
+  }));
+  return nested.flat();
 }
 
-async function optimizeDirectory(dirPath) {
-    console.log(`\nProcessing ${dirPath}...`);
-    const files = fs.readdirSync(dirPath);
-    
-    for (const file of files) {
-        if (file.endsWith('.png') && !file.includes('.backup')) {
-            await optimizeImage(path.join(dirPath, file));
-        }
-    }
+async function optimize(file) {
+  if (!supported.has(path.extname(file).toLowerCase()) || file.endsWith('.backup')) return null;
+  const before = (await fs.stat(file)).size;
+  if (before < 300 * 1024) return null;
+  const temporary = `${file}.optimized`;
+  let pipeline = sharp(file).rotate().resize({ width: 1920, height: 1920, fit: 'inside', withoutEnlargement: true });
+  if (path.extname(file).toLowerCase() === '.png') pipeline = pipeline.png({ compressionLevel: 9, palette: true, quality: 85 });
+  else pipeline = pipeline.jpeg({ quality: 82, progressive: true, mozjpeg: true });
+  await pipeline.toFile(temporary);
+  const after = (await fs.stat(temporary)).size;
+  if (after < before) await fs.rename(temporary, file);
+  else await fs.unlink(temporary);
+  return { file: path.relative(__dirname, file), before, after: Math.min(before, after) };
 }
 
-async function main() {
-    console.log('Starting image optimization...\n');
-    
-    await optimizeDirectory('public/images/rooms/Deluxe');
-    await optimizeDirectory('public/images/rooms/Standard');
-    
-    console.log('\n✓ Done! Backups saved with .backup extension');
-    console.log('If images look good, remove backups with: find public/images/rooms -name "*.backup" -delete');
-}
-
-main().catch(console.error);
+(async () => {
+  const results = (await Promise.all((await walk(imageRoot)).map(optimize))).filter(Boolean);
+  const before = results.reduce((sum, item) => sum + item.before, 0);
+  const after = results.reduce((sum, item) => sum + item.after, 0);
+  console.log(`Optimized ${results.length} images: ${(before / 1048576).toFixed(1)} MB -> ${(after / 1048576).toFixed(1)} MB`);
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

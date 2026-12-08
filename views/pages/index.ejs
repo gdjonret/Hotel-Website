@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <link rel="canonical" href="<%= seo.canonical %>">
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Hôtel Le Process à N'Djamena, Tchad - Réservez votre séjour dans le meilleur hôtel de N'Djamena. Chambres luxueuses, service exceptionnel, restaurant, WiFi gratuit. Meilleurs tarifs garantis!">
     <meta name="keywords" content="hôtel Tchad, hôtel N'Djamena, Hotel Le Process, meilleur hôtel Tchad, réservation hôtel N'Djamena, hébergement Tchad, hôtel luxe N'Djamena, hôtel affaires Tchad, tourisme Tchad, hotel Chad, N'Djamena hotel, luxury hotel Chad, Chad accommodation, business hotel N'Djamena">
     <meta name="author" content="Hotel Le Process">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -46,13 +48,11 @@
     <link rel="stylesheet" href="/css/flatpickr.css">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://hotelleprocess.com/">
     
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/home.css">
     <link rel="stylesheet" href="/css/navbar.css">
     <link rel="stylesheet" href="/css/availability.css">
-    <title>Hôtel Le Process N'Djamena | Meilleur Hôtel au Tchad | Réservation en Ligne</title>
     
     <!-- Additional SEO Tags -->
     <meta name="language" content="French">
@@ -70,8 +70,8 @@
       "name": "Hotel Le Process",
       "image": [
         "https://hotelleprocess.com/images/hotel1.png",
-        "https://hotelleprocess.com/images/rooms/Deluxe/room5.png",
-        "https://hotelleprocess.com/images/rooms/Standard/room2.png"
+        "https://hotelleprocess.com/images/rooms/Deluxe/room5.jpg",
+        "https://hotelleprocess.com/images/rooms/Standard/room2.jpg"
       ],
       "description": "Luxury hotel in N'Djamena, Chad with modern amenities, comfortable rooms, and exceptional service. Perfect for business and leisure travelers.",
       "@id": "https://hotelleprocess.com",
@@ -201,7 +201,7 @@
             <div class="image-container">
                 <img src="/images/Hotel.png" alt="Hotel Le Process building" loading="lazy">
                 <div class="text">
-                    <h1 data-i18n="hero.slide2.title">Book Your Stay Today</h1>
+                    <h2 data-i18n="hero.slide2.title">Book Your Stay Today</h2>
                     <p data-i18n="hero.slide2.subtitle">Experience luxury at its finest</p>
                     <div class="flex">
                         <a href="/BookNow">
@@ -238,7 +238,7 @@
       <div class="container flex_space">
         <div class="form">
           <form class="grid" id="availabilityForm">
-            <h1><span data-i18n="booking.title">Book Your Rooms</span></h1>
+            <h2><span data-i18n="booking.title">Book Your Rooms</span></h2>
     
             <div class="field">
               <label class="field-label" for="arrivalDate" data-i18n="booking.checkIn">Check-in</label>
@@ -266,7 +266,7 @@
         <div class="container flex">
           <div class="left">
             <div class ="heading">
-              <h1 data-i18n="about.title">Hotel Le Process</h1>
+              <h2 data-i18n="about.title">Hotel Le Process</h2>
             </div>
             <div class="content">
               <p data-i18n="about.description">
@@ -286,22 +286,22 @@
     <section class="counter top">
         <div class="container">
           <div class="box">
-            <h1>2000+</h1>
+            <div class="stat-value">2000+</div>
             <hr>
             <span data-i18n="stats.guestsServed">Guests Served</span>
           </div>
           <div class="box">
-            <h1>95%</h1>
+            <div class="stat-value">95%</div>
             <hr>
             <span data-i18n="stats.satisfaction">Guest Satisfaction</span>
           </div>
           <div class="box">
-            <h1>12+</h1>
+            <div class="stat-value">12+</div>
             <hr>
             <span data-i18n="stats.rooms">Comfortable Rooms</span>
           </div>
           <div class="box">
-            <h1>15+</h1>
+            <div class="stat-value">15+</div>
             <hr>
             <span data-i18n="stats.excellence">Years of Excellence</span>
           </div>
@@ -311,7 +311,7 @@
     <section class="rooms">
         <div class="container top">
           <div class="heading">
-            <h1 data-i18n="rooms.explore">EXPLORE</h1>
+            <p class="section-kicker" data-i18n="rooms.explore">EXPLORE</p>
             <h2 data-i18n="rooms.title">Our Rooms</h2>
             <p data-i18n="rooms.description">Our spacious Deluxe Room offers a comfortable retreat with modern amenities. It features a king-size bed, a private balcony with stunning views, a work desk, and a luxurious bathroom. Perfect for relaxation and rejuvenation.</p>
           </div>
@@ -445,7 +445,7 @@
 <section class="services top">
   <div class="container">
     <div class="heading">
-      <h1 data-i18n="services.title">SERVICES</h1>
+      <p class="section-kicker" data-i18n="services.title">SERVICES</p>
       <h2 data-i18n="services.subtitle">Our Services</h2>
       <p data-i18n="services.description">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore</p>
     </div>
