@@ -2477,7 +2477,7 @@ body:has(.booking-page-shell) {
 }
 
 .booking-hero + .booking-page-shell .room-price .price {
-    font-size: clamp(1.65rem, 2.2vw, 2.25rem);
+    font-size: clamp(1.3rem, 1.55vw, 1.65rem);
 }
 
 .booking-hero + .booking-page-shell .room-price small {
