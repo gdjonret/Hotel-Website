@@ -7,7 +7,7 @@
   
     <link rel="stylesheet" href="/css/flatpickr.css">
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-booking-redesign">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-booking-redesign-2">
     <link rel="stylesheet" href="/css/progress-bar.css">
 </head>
 
@@ -48,6 +48,16 @@
     if (value.includes('tv') || value.includes('tele')) return 'fa-tv';
     if (value.includes('desk') || value.includes('bureau')) return 'fa-chair';
     return 'fa-check';
+  }
+  function amenityLabel(text) {
+    const value = String(text || '').trim();
+    const normalized = value.toLowerCase();
+    if (normalized.includes('wi')) return 'Wi-Fi gratuit';
+    if (normalized.includes('24-hour') || normalized.includes('24 hour') || normalized.includes('reception')) return 'Réception 24 h/24';
+    if (normalized.includes('air conditioning') || normalized.includes('clim')) return 'Climatisation';
+    if (normalized === 'tv' || normalized.includes('television') || normalized.includes('télévision')) return 'Télévision';
+    if (normalized.includes('work desk') || normalized.includes('bureau')) return 'Bureau';
+    return value;
   }
 %>
                         <div class="booking-card">
@@ -257,7 +267,7 @@
                                     </a>
                                     <div class="amenity-chips">
                                         <% cardAmenities.forEach(function(item) { %>
-                                            <span><i class="fas <%= amenityIcon(item) %>" aria-hidden="true"></i><%= item %></span>
+                                            <span><i class="fas <%= amenityIcon(item) %>" aria-hidden="true"></i><%= amenityLabel(item) %></span>
                                         <% }); %>
                                     </div>
                                 </div>
