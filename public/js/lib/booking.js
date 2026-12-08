@@ -2,7 +2,7 @@
 
 (function () {
     // ----- State Management -----
-    // FIXED: Use ONLY localStorage for consistency (sessionStorage cleared)
+    // Keep personal booking state scoped to the current browser tab.
     window.saveBookingState = function saveBookingState({ checkIn, checkOut, adults }) {
       const dates = JSON.stringify({ checkInDate: checkIn, checkOutDate: checkOut });
       try {
@@ -35,6 +35,30 @@
         return raw ? JSON.parse(raw) : null;
       } catch (_) { return null; }
     }
+    window.getBookingDetails = getBookingDetails;
+
+    window.hasValidBookingState = function hasValidBookingState() {
+      const booking = getBookingDetails();
+      if (!booking) return false;
+      const adults = Number(booking.guests);
+      const price = Number(booking.price);
+      return Boolean(
+        booking.roomType &&
+        booking.roomTypeId &&
+        /^\d{4}-\d{2}-\d{2}$/.test(booking.checkInDate || '') &&
+        /^\d{4}-\d{2}-\d{2}$/.test(booking.checkOutDate || '') &&
+        booking.checkOutDate > booking.checkInDate &&
+        Number.isInteger(adults) && adults > 0 &&
+        Number.isFinite(price) && price > 0
+      );
+    };
+
+    window.requireBookingState = function requireBookingState(destination = '/BookNow') {
+      if (window.hasValidBookingState()) return true;
+      sessionStorage.setItem('bookingFlowMessage', 'Please select dates and an available room before continuing.');
+      window.location.replace(destination);
+      return false;
+    };
   
     function getBookingDates() {
       try {
@@ -71,7 +95,7 @@
   
     // ----- Core calculations -----
     function nightsBetween(ci, co) {
-      if (!ci || !co) return 1;
+      if (!ci || !co) return 0;
       // Parse dates without timezone issues
       const [inYear, inMonth, inDay] = ci.split('-').map(Number);
       const [outYear, outMonth, outDay] = co.split('-').map(Number);
@@ -79,9 +103,9 @@
       const a = new Date(inYear, inMonth - 1, inDay);
       const b = new Date(outYear, outMonth - 1, outDay);
       
-      if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 1;
+      if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return 0;
       const diff = (b - a) / (1000 * 60 * 60 * 24);
-      return Math.max(1, Math.floor(diff));
+      return diff > 0 ? Math.floor(diff) : 0;
     }
   
     function fmtDate(d) {
@@ -121,6 +145,7 @@
     // ----- Public: call this on any page that shows the summary -----
   window.loadBookingSummary = function loadBookingSummary() {
     try {
+      if (!window.hasValidBookingState()) return false;
       const bookingDetails = getBookingDetails() || {};
       const dates = getBookingDates() || {};
       const adults = getAdults();
@@ -136,14 +161,6 @@
       const nights = nightsBetween(checkInDate, checkOutDate);
       const total = pricePerNight * nights;
     
-    console.log('Booking Summary:', {
-      checkInDate,
-      checkOutDate,
-      nights,
-      pricePerNight,
-      total
-    });
-
     // Update DOM elements that exist in booking-summary.ejs (use local time for display)
     if (checkInDate) {
       try {
@@ -151,7 +168,7 @@
         const checkInDateObj = new Date(y, m - 1, d);
         if (!isNaN(checkInDateObj.getTime())) {
           setText('checkInDay', checkInDateObj.getDate());
-          setText('checkInMonthYear', checkInDateObj.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+          setText('checkInMonthYear', checkInDateObj.toLocaleDateString(document.documentElement.lang || 'fr', { month: 'long', year: 'numeric' }));
         }
       } catch (e) {
         console.error('Error parsing check-in date:', e);
@@ -163,16 +180,18 @@
         const checkOutDateObj = new Date(y, m - 1, d);
         if (!isNaN(checkOutDateObj.getTime())) {
           setText('checkOutDay', checkOutDateObj.getDate());
-          setText('checkOutMonthYear', checkOutDateObj.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+          setText('checkOutMonthYear', checkOutDateObj.toLocaleDateString(document.documentElement.lang || 'fr', { month: 'long', year: 'numeric' }));
         }
       } catch (e) {
         console.error('Error parsing check-out date:', e);
       }
     }  
       
-      setText('numberOfGuests', adults ? String(adults) : '1');
-      setText('numberOfNights', String(nights || 1));
+      setText('numberOfGuests', String(adults));
+      setText('numberOfNights', String(nights));
       setText('totalAmount', fmtMoney(total));
+      setText('summaryRoomType', roomType);
+      setText('summaryRoomRate', `${fmtMoney(pricePerNight)} / nuit`);
 
       // Legacy DOM updates for other pages
       setText('roomType', roomType);
@@ -186,9 +205,10 @@
       if (document.getElementById('roomRate')) {
         setText('roomRate', `${fmtMoney(pricePerNight)}/night`);
       }
+      return true;
     } catch (error) {
       console.error('Error loading booking summary:', error);
-      // Fail gracefully - don't break the page
+      return false;
     }
   };
   })();

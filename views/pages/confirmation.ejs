@@ -58,13 +58,8 @@
         <%- include("../partials/progress-steps.ejs", {currentStep: 4}) %>
         
         <div class="row">
-            <!-- Left Column: Booking Summary -->
-            <div class="col-md-4">
-                <%- include("../partials/booking-summary.ejs") %>
-            </div>
-
             <!-- Right Column: Confirmation Details -->
-            <div class="col-md-8">
+            <div class="col-12">
                 <div class="hotel-confirmation">
                     
                     <div class="confirmation-header">
@@ -74,7 +69,7 @@
                     
                     <div class="confirmation-body">
                         <div class="confirmation-reference">
-                            <h3><span data-i18n="confirmation.bookingReference">Booking Reference:</span> <span id="bookingReference">Loading...</span></h3>
+                            <h3><span data-i18n="confirmation.bookingReference">Booking Reference:</span> <span id="bookingReference">—</span></h3>
                         </div>
                         
                         <div class="confirmation-section">
@@ -82,17 +77,17 @@
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.roomType">Room Type:</div>
-                                <div class="detail-value" id="confirmRoomType">Loading...</div>
+                                <div class="detail-value" id="confirmRoomType">—</div>
                             </div>
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.checkIn">Check-in:</div>
-                                <div class="detail-value" id="checkIn">Loading...</div>
+                                <div class="detail-value" id="checkIn">—</div>
                             </div>
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.checkOut">Check-out:</div>
-                                <div class="detail-value" id="checkOut">Loading...</div>
+                                <div class="detail-value" id="checkOut">—</div>
                             </div>
                         </div>
                         
@@ -101,17 +96,17 @@
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.guestName">Guest Name:</div>
-                                <div class="detail-value" id="guestName">Loading...</div>
+                                <div class="detail-value" id="guestName">—</div>
                             </div>
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.email">Email:</div>
-                                <div class="detail-value" id="guestEmail">Loading...</div>
+                                <div class="detail-value" id="guestEmail">—</div>
                             </div>
                             
                             <div class="detail-row">
                                 <div class="detail-label" data-i18n="confirmation.phone">Phone:</div>
-                                <div class="detail-value" id="guestPhone">Loading...</div>
+                                <div class="detail-value" id="guestPhone">—</div>
                             </div>
                         </div>
                         
@@ -120,7 +115,7 @@
                             
                             <div class="detail-row" style="font-weight: bold;">
                                 <div class="detail-label" data-i18n="confirmation.totalAmount">Total Amount:</div>
-                                <div class="detail-value" id="confirmTotalAmount">Loading...</div>
+                                <div class="detail-value" id="confirmTotalAmount">—</div>
                             </div>
                             
                             <div class="detail-row" style="margin-top: 10px;">
@@ -153,7 +148,7 @@
                             </div>
                         </div>
                         
-                                            </div>
+                    </div>
                     
                     <div class="hotel-footer">
                         <p><strong data-i18n="confirmation.checkInTime">Check-in time: 12:00 PM (noon) on your arrival date</strong></p>

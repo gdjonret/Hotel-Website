@@ -43,7 +43,7 @@
                                         <label for="firstName" class="required-field">
                                             <i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">First Name</span>
                                         </label>
-                                        <input type="text" id="firstName" class="form-control" required data-i18n="[placeholder]guestDetails.firstName" placeholder="Enter your first name">
+                                        <input type="text" id="firstName" class="form-control" autocomplete="given-name" required data-i18n="[placeholder]guestDetails.firstName" placeholder="Enter your first name">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -51,7 +51,7 @@
                                         <label for="lastName" class="required-field">
                                             <i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Last Name</span>
                                         </label>
-                                        <input type="text" id="lastName" class="form-control" required data-i18n="[placeholder]guestDetails.lastName" placeholder="Enter your last name">
+                                        <input type="text" id="lastName" class="form-control" autocomplete="family-name" required data-i18n="[placeholder]guestDetails.lastName" placeholder="Enter your last name">
                                     </div>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
                                         <label for="email" class="required-field">
                                             <i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Email Address</span>
                                         </label>
-                                        <input type="email" id="email" class="form-control" required placeholder="your.email@example.com">
+                                        <input type="email" id="email" class="form-control" autocomplete="email" required placeholder="your.email@example.com">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -74,7 +74,7 @@
                                         <label for="phone" class="required-field">
                                             <i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Phone Number</span>
                                         </label>
-                                        <input type="tel" id="phone" class="form-control" required placeholder="+1 (555) 123-4567">
+                                        <input type="tel" id="phone" class="form-control" autocomplete="tel" required placeholder="+235 66 42 51 69">
                                     </div>
                                 </div>
                             </div>
@@ -90,7 +90,7 @@
                                         <label for="country">
                                             <i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Country</span>
                                         </label>
-                                        <select id="country" class="form-control" data-country-select>
+                                        <select id="country" class="form-control" autocomplete="country-name" data-country-select>
                                             <option value="" selected disabled data-i18n="guestDetails.selectCountry">Select your country</option>
                                         </select>
                                     </div>
@@ -100,7 +100,7 @@
                                         <label for="city">
                                             <i class="fas fa-city"></i> <span data-i18n="guestDetails.city">City</span>
                                         </label>
-                                        <input type="text" id="city" class="form-control" data-i18n="[placeholder]guestDetails.city" placeholder="Enter your city">
+                                        <input type="text" id="city" class="form-control" autocomplete="address-level2" data-i18n="[placeholder]guestDetails.city" placeholder="Enter your city">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
@@ -108,7 +108,7 @@
                                         <label for="zip">
                                             <i class="fas fa-map-pin"></i> <span data-i18n="guestDetails.zip">ZIP/Postal Code</span>
                                         </label>
-                                        <input type="text" id="zip" class="form-control" data-i18n="[placeholder]guestDetails.zip" placeholder="12345">
+                                        <input type="text" id="zip" class="form-control" autocomplete="postal-code" data-i18n="[placeholder]guestDetails.zip" placeholder="12345">
                                     </div>
                                 </div>
                             </div>
@@ -169,6 +169,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            if (!window.requireBookingState()) return;
             // Track page view
             if (window.trackPageView) {
                 window.trackPageView('Guest Details');
@@ -265,15 +266,19 @@
             };
 
             // Additional validation
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            emailInput.setCustomValidity('');
+            phoneInput.setCustomValidity('');
             if (window.isValidEmail && !window.isValidEmail(guestDetails.email)) {
-                alert('Please enter a valid email address');
-                document.getElementById('email').focus();
+                emailInput.setCustomValidity('Veuillez saisir une adresse e-mail valide.');
+                emailInput.reportValidity();
                 return;
             }
 
             if (window.isValidPhone && !window.isValidPhone(guestDetails.phone)) {
-                alert('Please enter a valid phone number');
-                document.getElementById('phone').focus();
+                phoneInput.setCustomValidity('Veuillez saisir un numéro de téléphone valide.');
+                phoneInput.reportValidity();
                 return;
             }
 

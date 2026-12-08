@@ -105,6 +105,58 @@
     display: none;
 }
 
+.summary-text-value {
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+}
+
+.tax-note {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 6px;
+    font-style: italic;
+}
+
+@media (min-width: 768px) {
+    .col-md-4 .booking-form {
+        position: sticky;
+        top: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+    .booking-form {
+        padding: 16px;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .booking-form h2 {
+        font-size: 1.3rem;
+        margin-bottom: 6px;
+    }
+
+    .summary-item {
+        padding: 8px 10px;
+        margin-bottom: 4px;
+    }
+
+    .date-display .day {
+        font-size: 1.8rem;
+    }
+
+    .summary-item .value,
+    .summary-item.summary-total .value {
+        font-size: 1.3rem;
+    }
+
+    .summary-item.summary-total {
+        margin-top: 8px;
+        padding-top: 12px;
+    }
+}
+
 .booking-form .checkout-btn {
     background: #2d1208;
     color: white;

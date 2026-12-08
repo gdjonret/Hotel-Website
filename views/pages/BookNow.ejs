@@ -20,27 +20,8 @@
 
     <div class="container">
         <h1 class="visually-hidden">Réserver une chambre à l’Hôtel Le Process</h1>
-        <div class="steps">
-            <div class="step">
-                <span class="circle active">1</span>
-                <p data-i18n="progress.selectRoom">SELECT ROOM</p>
-            </div>
-            <div class="step">
-                <span class="circle">2</span>
-                <p data-i18n="progress.guestDetails">BOOKING</p>
-            </div>
-            <div class="step">
-                <span class="circle">3</span>
-                <p data-i18n="progress.checkout">CHECKOUT</p>
-            </div>
-            <div class="step">
-                <span class="circle">4</span>
-                <p data-i18n="progress.confirmation">THANK YOU</p>
-            </div>
-            <div class="progress-bar">
-                <span class="indicator"></span>
-            </div>
-        </div>
+        <%- include("../partials/progress-steps.ejs", {currentStep: 1}) %>
+        <div id="bookingFlowMessage" class="alert alert-info" role="status" hidden></div>
     
         <div class="row">
             <!-- Left Column: Date Picker -->
@@ -135,7 +116,7 @@
                             <option value="default" data-i18n="bookNow.default">Default</option>
                             <option value="price-asc" data-i18n="bookNow.priceLowToHigh">Price: Low to High</option>
                             <option value="price-desc" data-i18n="bookNow.priceHighToLow">Price: High to Low</option>
-                            <option value="availability" data-i18n="bookNow.availability">Availability</option>
+                            <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %><option value="availability" data-i18n="bookNow.availability">Availability</option><% } %>
                         </select>
                     </div>
                 </div>
@@ -220,20 +201,20 @@
                                            (imageNum === 1 ? '/images/rooms/Standard/room2.jpg' : '/images/rooms/Deluxe/room.jpg');
                         
                         // Count of images for badge
-                        const imageCount = roomImages.length || Math.floor(Math.random() * 10) + 15;
+                        const imageCount = roomImages.length;
                     %>
-                        <div class="room-container">
+                        <div class="room-container" data-available="<%= Number(roomType.available || 0) %>">
                             <div class="room-image room-card-carousel" data-room-id="<%= roomType.id %>" data-images='<%= JSON.stringify(roomImages) %>'>
                                 <img src="<%= displayImage %>" alt="<%= roomType.name %>" class="img-fluid rounded" loading="lazy" onerror="this.onerror=null; this.src='/images/rooms/Standard/room2.jpg';">
                                 <div class="price-overlay"><%= Number(roomType.baseRate).toLocaleString() %> FCFA/night</div>
-                                <div class="photo-count-badge">
+                                <% if (imageCount > 0) { %><div class="photo-count-badge">
                                     <i class="fas fa-camera"></i> <%= imageCount %>
-                                </div>
-                                <button class="carousel-control-prev room-card-prev" type="button">
+                                </div><% } %>
+                                <button class="carousel-control-prev room-card-prev" type="button" aria-label="Image précédente de <%= roomType.name %>">
                                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                     <span class="visually-hidden">Previous</span>
                                 </button>
-                                <button class="carousel-control-next room-card-next" type="button">
+                                <button class="carousel-control-next room-card-next" type="button" aria-label="Image suivante de <%= roomType.name %>">
                                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                     <span class="visually-hidden">Next</span>
                                 </button>
@@ -272,7 +253,7 @@
                                 <% } else { %>
                                     <p><i class="fas fa-bed icon"></i><strong data-i18n="bookNow.totalRooms">Total Rooms:</strong> <%= roomType.totalRooms %> <span data-i18n="bookNow.<%= roomType.totalRooms !== 1 ? 'rooms' : 'room' %>">room<%= roomType.totalRooms !== 1 ? 's' : '' %></span></p>
                                 <% } %>
-                                                                <div class="room-buttons mt-4">
+                                <div class="room-buttons mt-4">
                                     <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %>
                                         <% if (roomType.hasAvailability) { %>
                                             <button class="btn btn-primary book-now-btn" data-room-type-id="<%= roomType.id %>" data-room-type-name="<%= roomType.name %>" data-has-availability="true">
@@ -286,9 +267,9 @@
                                             </button>
                                         <% } %>
                                     <% } else { %>
-                                        <button class="btn btn-primary book-now-btn" data-room-type-id="<%= roomType.id %>" data-room-type-name="<%= roomType.name %>" data-has-availability="false">
-                                            <span data-i18n="nav.bookNow">Book Now</span>
-                                            <i class="fas fa-arrow-right"></i>
+                                        <button class="btn btn-outline-primary check-availability-room-btn" type="button">
+                                            <span>Vérifier la disponibilité</span>
+                                            <i class="fas fa-calendar-check"></i>
                                         </button>
                                         <!-- Warning message (hidden by default, shown when button is clicked) -->
                                         <div class="availability-warning-message" style="display: none; margin-top: 10px; padding: 10px; background-color: #fff3cd; border: 1px solid #ffc107; border-radius: 5px;">

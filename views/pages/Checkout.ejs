@@ -158,13 +158,13 @@
                                 <div class="col-md-6">
                                     <div class="detail-item">
                                         <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">First Name</span></label>
-                                        <p id="reviewFirstName">Loading...</p>
+                                        <p id="reviewFirstName">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="detail-item">
                                         <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Last Name</span></label>
-                                        <p id="reviewLastName">Loading...</p>
+                                        <p id="reviewLastName">—</p>
                                     </div>
                                 </div>
                             </div>
@@ -173,13 +173,13 @@
                                 <div class="col-md-6">
                                     <div class="detail-item">
                                         <label><i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Email</span></label>
-                                        <p id="reviewEmail">Loading...</p>
+                                        <p id="reviewEmail">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="detail-item">
                                         <label><i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Phone</span></label>
-                                        <p id="reviewPhone">Loading...</p>
+                                        <p id="reviewPhone">—</p>
                                     </div>
                                 </div>
                             </div>
@@ -192,19 +192,19 @@
                                 <div class="col-md-4">
                                     <div class="detail-item">
                                         <label><i class="fas fa-city"></i> <span data-i18n="guestDetails.city">City</span></label>
-                                        <p id="reviewCity">Loading...</p>
+                                        <p id="reviewCity">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="detail-item">
                                         <label><i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Country</span></label>
-                                        <p id="reviewCountry">Loading...</p>
+                                        <p id="reviewCountry">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="detail-item">
                                         <label><i class="fas fa-mail-bulk"></i> <span data-i18n="guestDetails.zip">ZIP</span></label>
-                                        <p id="reviewZip">Loading...</p>
+                                        <p id="reviewZip">—</p>
                                     </div>
                                 </div>
                             </div>
@@ -217,7 +217,7 @@
                                 <div class="col-md-12">
                                     <div class="detail-item">
                                         <label><i class="fas fa-comment"></i> <span data-i18n="guestDetails.specialRequests">Special Requests</span></label>
-                                        <p id="reviewSpecialRequests">Loading...</p>
+                                        <p id="reviewSpecialRequests">—</p>
                                     </div>
                                 </div>
                             </div>
@@ -240,10 +240,11 @@
                             <button type="button" onclick="goBackToGuestDetails()">
                                 <i class="fas fa-arrow-left"></i> <span data-i18n="checkout.back">Back</span>
                             </button>
-                            <button type="button" onclick="proceedToConfirmation()">
-                                <span data-i18n="checkout.submit">Submit</span> <i class="fas fa-arrow-right"></i>
+                            <button type="button" id="confirmReservationButton" class="btn btn-primary">
+                                <span>Confirmer la réservation</span> <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
+                        <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
@@ -260,6 +261,7 @@
     <script src="/js/lib/dates.js"></script>
     <script src="/js/lib/booking.js"></script>
     <script src="/js/lib/flatpickr-helpers.js"></script>
+    <script src="/js/pages/checkout.js"></script>
     <script>
         function loadGuestDetails() {
             try {
@@ -271,6 +273,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            if (!window.requireBookingState()) return;
+            if (!loadGuestDetails()) {
+                sessionStorage.setItem('bookingFlowMessage', 'Please enter your guest details before reviewing the reservation.');
+                window.location.replace('/GuestDetails');
+                return;
+            }
             // Track page view
             if (window.trackPageView) {
                 window.trackPageView('Checkout');
@@ -311,17 +319,6 @@
             window.location.href = '/GuestDetails';
         }
 
-        function proceedToConfirmation() {
-            // Track checkout completion
-            if (window.trackBookingStep) {
-                window.trackBookingStep('Proceed to Confirmation');
-            }
-            
-            // FIXED: Set payment method as "Pay on Arrival" instead of fake "completed"
-            sessionStorage.setItem('paymentMethod', 'PAY_ON_ARRIVAL');
-            sessionStorage.setItem('paymentStatus', 'PENDING');
-            window.location.href = '/confirmation';
-        }
     </script>
     
     <!-- i18next for translations -->

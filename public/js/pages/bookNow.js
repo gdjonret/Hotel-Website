@@ -39,6 +39,13 @@
     }
   
     document.addEventListener('DOMContentLoaded', function () {
+      const flowMessage = sessionStorage.getItem('bookingFlowMessage');
+      const flowMessageElement = document.getElementById('bookingFlowMessage');
+      if (flowMessage && flowMessageElement) {
+        flowMessageElement.textContent = flowMessage;
+        flowMessageElement.hidden = false;
+        sessionStorage.removeItem('bookingFlowMessage');
+      }
       // Track page view
       if (window.trackPageView) {
         window.trackPageView('Book Now');
@@ -387,6 +394,13 @@
           window.location.href = '/GuestDetails';
         });
       });
+      document.querySelectorAll('.check-availability-room-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const searchForm = document.getElementById('searchForm');
+          searchForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          $in?._flatpickr?.open();
+        });
+      });
       window.handleSortChange = function(sortValue) {
         const roomContainers = Array.from(document.querySelectorAll('.room-container'));
         const parent = roomContainers[0]?.parentNode;
@@ -410,8 +424,7 @@
               return priceB2 - priceA2;
               
             case 'availability':
-              // Both room types have same availability (6 rooms), so maintain original order
-              return 0;
+              return Number(b.dataset.available || 0) - Number(a.dataset.available || 0);
               
             default: // 'default'
               // Keep original order - could use data-original-index if needed
