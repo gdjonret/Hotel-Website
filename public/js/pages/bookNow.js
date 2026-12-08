@@ -69,25 +69,27 @@
       const $adultsCard = qs('.booking-card:nth-child(4)');
 
       // Function to update card displays
-      function updateCardDisplays() {
+      function updateCardDisplays(explicitCheckIn, explicitCheckOut) {
         // Update check-in display
-        if ($checkinDisplay && $in.value) {
-          const date = parseYmd($in.value);
+        const checkInDisplayValue = toYmd($in.value || $in._flatpickr?.altInput?.value);
+        if ($checkinDisplay && checkInDisplayValue) {
+          const date = parseYmd(checkInDisplayValue);
           if (date) {
             $checkinDisplay.textContent = date.getDate();
             if ($checkinMonth) {
-              $checkinMonth.textContent = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+              $checkinMonth.textContent = date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
             }
           }
         }
 
         // Update check-out display
-        if ($checkoutDisplay && $out.value) {
-          const date = parseYmd($out.value);
+        const checkOutDisplayValue = toYmd($out.value || $out._flatpickr?.altInput?.value);
+        if ($checkoutDisplay && checkOutDisplayValue) {
+          const date = parseYmd(checkOutDisplayValue);
           if (date) {
             $checkoutDisplay.textContent = date.getDate();
             if ($checkoutMonth) {
-              $checkoutMonth.textContent = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+              $checkoutMonth.textContent = date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
             }
           }
         }
@@ -97,6 +99,42 @@
           const count = Number($ad.value);
           $adultsDisplay.textContent = `${count} adulte${count === 1 ? '' : 's'}`;
         }
+
+        const selectedCheckIn = $in._flatpickr?.selectedDates?.[0] || null;
+        const selectedCheckOut = $out._flatpickr?.selectedDates?.[0] || null;
+        const checkInValue = toYmd(explicitCheckIn || $in.value || $in._flatpickr?.altInput?.value || $in._flatpickr?.input?.value);
+        const checkOutValue = toYmd(explicitCheckOut || $out.value || $out._flatpickr?.altInput?.value || $out._flatpickr?.input?.value);
+        const parseDisplayedDate = (dayElement, monthElement) => {
+          const day = Number(dayElement?.textContent);
+          const monthYear = monthElement?.textContent?.trim();
+          if (!day || !monthYear) return null;
+          const parsed = new Date(`${day} ${monthYear}`);
+          return Number.isNaN(parsed.getTime()) ? null : parsed;
+        };
+        const checkInDate = selectedCheckIn ||
+          (checkInValue ? parseYmd(checkInValue) : null) ||
+          parseDisplayedDate($checkinDisplay, $checkinMonth);
+        const checkOutDate = selectedCheckOut ||
+          (checkOutValue ? parseYmd(checkOutValue) : null) ||
+          parseDisplayedDate($checkoutDisplay, $checkoutMonth);
+        const nights = checkInDate && checkOutDate
+          ? Math.round((checkOutDate - checkInDate) / 86400000)
+          : 0;
+
+        document.querySelectorAll('.room-stay-summary').forEach((summary) => {
+          if (nights <= 1) {
+            summary.hidden = true;
+            summary.textContent = '';
+            return;
+          }
+
+          const details = summary.closest('.room-details');
+          const nightlyRate = Number(details?.dataset.price || 0);
+          const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+          const amountFormatter = new Intl.NumberFormat('fr-FR');
+          summary.textContent = `Séjour du ${dateFormatter.format(checkInDate)} au ${dateFormatter.format(checkOutDate)} (${nights} nuits) : ${amountFormatter.format(nightlyRate * nights)} FCFA`;
+          summary.hidden = false;
+        });
       }
 
       // Make cards clickable
@@ -221,7 +259,13 @@
       saveState({ checkIn, checkOut, adults });
 
       // 5.5) Update card displays after setting initial values
-      updateCardDisplays();
+      updateCardDisplays(checkIn, checkOut);
+      const refreshInitialStaySummary = () => updateCardDisplays(checkIn, checkOut);
+      if (document.readyState === 'complete') {
+        window.setTimeout(refreshInitialStaySummary, 0);
+      } else {
+        window.addEventListener('load', refreshInitialStaySummary, { once: true });
+      }
 
       // 6) Keep URL clean
       if (qp.checkIn || qp.checkOut || qp.adults != null) stripQuery();

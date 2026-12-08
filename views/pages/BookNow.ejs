@@ -7,12 +7,21 @@
   
     <link rel="stylesheet" href="/css/flatpickr.css">
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-booking-redesign-2">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261208-horizontal-booking-1">
     <link rel="stylesheet" href="/css/progress-bar.css">
 </head>
 
 <body>
     <%- include("../partials/navbar.ejs") %>
+
+    <section class="booking-hero" aria-labelledby="bookingHeroTitle">
+        <div class="booking-hero-overlay"></div>
+        <div class="booking-hero-content">
+            <h1 id="bookingHeroTitle">Réservez votre séjour</h1>
+            <p>Trouvez la chambre qui vous convient</p>
+            <span aria-hidden="true"></span>
+        </div>
+    </section>
 
     <div class="container booking-page-shell">
         <h1 class="visually-hidden">Réserver une chambre à l’Hôtel Le Process</h1>
@@ -118,7 +127,7 @@
                         <!-- Check Rooms Button -->
                         <button type="submit" class="check-rooms-modern-btn">
                             <i class="fas fa-search"></i>
-                            <span>Rechercher</span>
+                            <span>Vérifier les disponibilités</span>
                         </button>
                     </form>
                 </div>
@@ -132,7 +141,7 @@
                         : roomTypes.length)
                     : 0; %>
                 <div class="results-toolbar">
-                    <h2><%= availableRoomCount %> type<%= availableRoomCount === 1 ? '' : 's' %> de chambre<%= availableRoomCount === 1 ? '' : 's' %><%= typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData ? ' disponible' + (availableRoomCount === 1 ? '' : 's') : '' %></h2>
+                    <h2><%= availableRoomCount %> chambre<%= availableRoomCount === 1 ? '' : 's' %><%= typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData ? ' disponible' + (availableRoomCount === 1 ? '' : 's') : '' %></h2>
                 <div class="sorting-container">
                     <div class="sorting-dropdown">
                         <label for="sortOptions" data-i18n="bookNow.sortBy">Sort by:</label>
@@ -265,6 +274,7 @@
                                     <a href="#" class="more-details-link" data-room-type-id="<%= roomType.id %>" data-room-name="<%= roomType.name %>" data-capacity="<%= roomType.capacity %>" data-equipment='<%= JSON.stringify(equipment) %>' data-amenities='<%= JSON.stringify(amenities) %>' data-price="<%= roomType.baseRate %>" data-image-num="<%= imageNum %>">
                                         Voir les détails <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                     </a>
+                                    <p class="room-stay-summary" hidden></p>
                                     <div class="amenity-chips">
                                         <% cardAmenities.forEach(function(item) { %>
                                             <span><i class="fas <%= amenityIcon(item) %>" aria-hidden="true"></i><%= amenityLabel(item) %></span>
