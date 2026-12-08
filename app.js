@@ -29,12 +29,12 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.googletagmanager.com', 'https://www.google.com', 'https://www.gstatic.com'],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.googletagmanager.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://va.vercel-scripts.com'],
       scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'data:', 'https://cdnjs.cloudflare.com', 'https://fonts.gstatic.com'],
       imgSrc: ["'self'", 'data:', 'https:'],
-      connectSrc: ["'self'", env.BACKEND_URL, 'https://www.google-analytics.com', 'https://region1.google-analytics.com'],
+      connectSrc: ["'self'", env.BACKEND_URL, 'https://www.google-analytics.com', 'https://region1.google-analytics.com', 'https://va.vercel-scripts.com', 'https://vitals.vercel-insights.com'],
       frameSrc: ["'self'", 'https://www.google.com'],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: env.isProduction() ? [] : null
