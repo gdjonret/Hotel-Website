@@ -181,8 +181,6 @@
         "description": "Un lieu tranquille pour savourer un plat délicieux, un dessert ou un verre en toute détente."
       }
     },
-    "menuTitle": "Nos grillades, nos plats chauds, nos garnitures et nos entrées",
-    "menuSubtitle": "Savourez notre sélection de spécialités, d'accompagnements et de salades maison.",
     "menu": {
       "mains": {
         "title": "La carte salée",
@@ -196,7 +194,7 @@
             "price": "10 000 F"
           },
           {
-            "name": "Demi-Poulet",
+            "name": "Demi-poulet",
             "price": "5 000 F"
           },
           {
@@ -208,7 +206,7 @@
             "price": "5 000 F"
           },
           {
-            "name": "Pavé de Capitaine",
+            "name": "Pavé de capitaine",
             "price": "5 000 F"
           },
           {
@@ -220,15 +218,15 @@
             "price": "5 000 F"
           },
           {
-            "name": "Steak de Bœuf à la provinciale",
+            "name": "Steak de bœuf à la provinciale",
             "price": "5 000 F"
           },
           {
-            "name": "Brochette de filet de Bœuf",
+            "name": "Brochette de filet de bœuf",
             "price": "5 000 F"
           },
           {
-            "name": "Steak de filet de Bœuf",
+            "name": "Steak de filet de bœuf",
             "price": "5 000 F"
           },
           {
@@ -236,7 +234,7 @@
             "price": "5 500 F"
           },
           {
-            "name": "Côtelette de Mouton",
+            "name": "Côtelette de mouton",
             "price": "5 000 F"
           },
           {
@@ -264,7 +262,7 @@
             "price": "1 500 F"
           },
           {
-            "name": "Salade au Thon",
+            "name": "Salade au thon",
             "price": "3 000 F"
           },
           {
@@ -276,19 +274,22 @@
             "price": "2 500 F"
           },
           {
-            "name": "Salade simple (salade à la tchadienne)",
+            "name": "Salade simple, à la tchadienne",
             "price": "1 500 F"
           },
           {
-            "name": "Salade de Maïs doux",
+            "name": "Salade de maïs doux",
             "price": "3 000 F"
           }
         ]
       },
       "desserts": {
-        "title": "Nos desserts",
-        "noteLabel": "NB : Selon saison, etc.",
-        "notePrice": "2 000 F"
+        "items": [
+          {
+            "name": "Dessert, selon la saison",
+            "price": "2 000 F"
+          }
+        ]
       },
       "wines": {
         "title": "Vins",
@@ -315,8 +316,6 @@
       "cocktail": "Cocktails signature inspirés des saveurs locales",
       "rooftop": "Espace chaleureux pour déguster en toute tranquillité"
     },
-    "hoursTitle": "Heures d'ouverture",
-    "hoursBody": "Petit-déjeuner 6h30 - 10h30 · Déjeuner 12h00 - 15h00 · Dîner 18h30 - 22h30 · Bar jusqu'à tard",
     "privateEventsTitle": "Événements privés",
     "privateEventsBody": "Réservez des espaces exclusifs pour vos célébrations, réceptions professionnelles et dégustations sur mesure avec notre équipe dédiée.",
     "ctaTitle": "Réservez votre table",
@@ -325,8 +324,32 @@
     "categories": {
       "grills": "Grillades & Viandes",
       "fish": "Poissons",
-      "sides": "Garnitures & Accompagnements",
-      "salads": "Salades & Plats Légers"
+      "sides": "Garnitures",
+      "salads": "Salades & Plats légers",
+      "desserts": "Desserts",
+      "wines": "Vins"
+    },
+    "viewMenu": "Voir la carte",
+    "callToBook": "Réserver au",
+    "hours": {
+      "titleStart": "Du petit-déjeuner",
+      "titleEnd": "au dernier verre",
+      "breakfast": {
+        "name": "Petit-déjeuner",
+        "time": "6h30 – 10h30"
+      },
+      "lunch": {
+        "name": "Déjeuner",
+        "time": "12h00 – 15h00"
+      },
+      "dinner": {
+        "name": "Dîner",
+        "time": "18h30 – 22h30"
+      },
+      "bar": {
+        "name": "Bar",
+        "time": "jusqu’à tard"
+      }
     }
   },
   "testimonials": {

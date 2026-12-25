@@ -181,8 +181,6 @@
         "description": "A warm space to enjoy a dish, dessert, or drink in complete comfort."
       }
     },
-    "menuTitle": "Our grills, hot dishes, garnishes and starters",
-    "menuSubtitle": "Enjoy our selection of house specialties, side dishes, and salads.",
     "menu": {
       "mains": {
         "title": "Savory selection",
@@ -286,9 +284,12 @@
         ]
       },
       "desserts": {
-        "title": "Our desserts",
-        "noteLabel": "NB: Depending on season, etc.",
-        "notePrice": "2,000 F"
+        "items": [
+          {
+            "name": "Dessert, depending on the season",
+            "price": "2,000 F"
+          }
+        ]
       },
       "wines": {
         "title": "Wines",
@@ -315,8 +316,6 @@
       "cocktail": "Signature beverages showcasing local flavours",
       "rooftop": "Cosy lounge for quiet, relaxed tasting"
     },
-    "hoursTitle": "Opening Hours",
-    "hoursBody": "Breakfast 6:30 - 10:30 · Lunch 12:00 - 15:00 · Dinner 18:30 - 22:30 · Bar until late",
     "privateEventsTitle": "Private Events",
     "privateEventsBody": "Reserve exclusive spaces for celebrations, corporate receptions, and bespoke tastings with our dedicated events team.",
     "ctaTitle": "Reserve Your Table",
@@ -326,7 +325,31 @@
       "grills": "Grills & Meats",
       "fish": "Fish",
       "sides": "Sides",
-      "salads": "Salads & Light Dishes"
+      "salads": "Salads & Light Dishes",
+      "desserts": "Desserts",
+      "wines": "Wines"
+    },
+    "viewMenu": "View the menu",
+    "callToBook": "Book on",
+    "hours": {
+      "titleStart": "From breakfast",
+      "titleEnd": "to the last drink",
+      "breakfast": {
+        "name": "Breakfast",
+        "time": "6:30 – 10:30"
+      },
+      "lunch": {
+        "name": "Lunch",
+        "time": "12:00 – 15:00"
+      },
+      "dinner": {
+        "name": "Dinner",
+        "time": "18:30 – 22:30"
+      },
+      "bar": {
+        "name": "Bar",
+        "time": "until late"
+      }
     }
   },
   "testimonials": {

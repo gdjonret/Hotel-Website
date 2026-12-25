@@ -113,3 +113,17 @@ test('every page renders with files that exist', async () => {
     }
   }
 });
+
+test('restaurant page texts match the French translations and exist in English', async () => {
+  const fr = require('../public/locales/fr/translation.json');
+  const en = require('../public/locales/en/translation.json');
+  const lookup = (texts, key) => key.split('.').reduce((node, part) => node?.[part], texts);
+  const normalise = (text) => text.replace(/&amp;/g, '&').replace(/&#39;/g, "'").trim();
+  const { text } = await request(app).get('/restaurant-bar').expect(200);
+  const elements = [...text.matchAll(/data-i18n="(restaurant\.[^"]+)">([^<]*)</g)];
+  assert.ok(elements.length > 70);
+  for (const [, key, shown] of elements) {
+    assert.equal(normalise(shown), lookup(fr, key), key);
+    assert.equal(typeof lookup(en, key), 'string', `${key} is missing in English`);
+  }
+});
