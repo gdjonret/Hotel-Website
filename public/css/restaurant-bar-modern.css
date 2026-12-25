@@ -407,7 +407,7 @@ section:nth-child(even) {
     color: var(--rb-primary);
     font-weight: 400;
     transition: color 0.2s ease;
-    flex-shrink: 0;
+    min-width: 0; /* long dish names wrap on phones */
     letter-spacing: 0.01em;
 }
 
