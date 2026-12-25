@@ -28,6 +28,8 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 app.use(helmet({
+  // With 'no-referrer', browsers send "Origin: null" and the check below refuses our own contact form
+  referrerPolicy: { policy: 'same-origin' },
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
@@ -109,7 +111,7 @@ app.use((req, res, next) => {
   if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) return next();
   const fetchSite = req.get('sec-fetch-site');
   const origin = req.get('origin');
-  const allowedOrigins = new Set([env.FRONTEND_URL, ...env.CORS_ORIGINS]);
+  const allowedOrigins = new Set([env.SITE_URL, env.FRONTEND_URL, ...env.CORS_ORIGINS]);
   if (fetchSite === 'cross-site' || (origin && !allowedOrigins.has(origin))) {
     return res.status(403).json({ error: 'Cross-site request rejected' });
   }

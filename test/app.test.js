@@ -35,6 +35,14 @@ test('cross-site mutations are rejected', async () => {
   await request(app).post('/contact').set('Origin', 'https://attacker.example').send({}).expect(403);
 });
 
+test('the site accepts bookings and messages from its own pages', async () => {
+  const own = 'https://www.hotel-leprocess.com';
+  await request(app).post('/api/bookings').set('Origin', own).send({}).expect(400); // reaches validation
+  const page = await request(app).post('/contact').set('Origin', own).type('form').send({}).expect(200);
+  // 'no-referrer' would make browsers send "Origin: null" with the contact form
+  assert.equal(page.headers['referrer-policy'], 'same-origin');
+});
+
 const backendClient = require('../src/services/backendClient');
 const addDays = days => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 const validBooking = () => ({
