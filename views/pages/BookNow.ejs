@@ -2,490 +2,164 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <!-- Custom Flatpickr CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  
     <link rel="stylesheet" href="/css/flatpickr.css?v=20261227">
-    <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261227">
-    <link rel="stylesheet" href="/css/progress-bar.css?v=20261225">
+    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
 </head>
-
-<body>
-    <%- include("../partials/navbar.ejs") %>
-
-    <section class="booking-hero" aria-labelledby="bookingHeroTitle">
-        <div class="booking-hero-overlay"></div>
-        <div class="booking-hero-content">
-            <h1 id="bookingHeroTitle" data-i18n="bookNow.heroTitle">Réservez votre séjour</h1>
-            <p data-i18n="bookNow.heroSubtitle">Trouvez la chambre qui vous convient</p>
-            <span aria-hidden="true"></span>
-        </div>
-    </section>
-
-    <div class="container booking-page-shell">
-        <p class="visually-hidden">Réserver une chambre à l’Hôtel Le Process</p>
-        <%- include("../partials/progress-steps.ejs", {currentStep: 1}) %>
-        <div id="bookingFlowMessage" class="alert alert-info" role="status" hidden></div>
-    
-        <div class="row">
-            <!-- Left Column: Date Picker -->
-            <div class="col-lg-3 booking-search-column">
-                <div class="booking-form-modern">
-                    <h2><i class="far fa-calendar-alt" aria-hidden="true"></i> <span data-i18n="bookNow.searchTitle">Vérifier la disponibilité</span></h2>
-                    <form id="searchForm">
-                        <div id="booking-warning" class="alert alert-danger" style="display: none;">
-                            <i class="fas fa-exclamation-triangle"></i> <span data-i18n="bookNow.alertDates">Veuillez choisir vos dates et le nombre de voyageurs.</span>
-                        </div>
-                        
-                        <!-- Check-in Card -->
-                        <%
+<%
+  function parseList(json) {
+    try { return JSON.parse(json || '[]') || []; } catch (e) { return []; }
+  }
+  // Same key rules as the amenityNames translations; unknown amenities keep their original text
   function amenityKey(text) {
-    if (!text) return 'amenityNames.unknown';
-    const normalized = text
-      .toLowerCase()
+    const key = String(text).toLowerCase()
       .replace(/wi[\-\s]?fi/g, 'wifi')
       .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_|_$/g, '');
-    const safe = normalized.replace(/^[0-9]/, function (d) { return 'n_' + d; });
-    return 'amenityNames.' + (safe || 'unknown');
+      .replace(/^_|_$/g, '')
+      .replace(/^[0-9]/, digit => 'n_' + digit);
+    return 'amenityNames.' + (key || 'unknown');
   }
-  function amenityIcon(text) {
-    const value = String(text || '').toLowerCase();
-    if (value.includes('wi')) return 'fa-wifi';
-    if (value.includes('air') || value.includes('clim')) return 'fa-snowflake';
-    if (value.includes('tv') || value.includes('tele')) return 'fa-tv';
-    if (value.includes('desk') || value.includes('bureau')) return 'fa-chair';
-    return 'fa-check';
-  }
-  function amenityLabel(text) {
-    const value = String(text || '').trim();
-    const normalized = value.toLowerCase();
-    if (normalized.includes('wi')) return 'Wi-Fi gratuit';
-    if (normalized.includes('24-hour') || normalized.includes('24 hour') || normalized.includes('reception')) return 'Réception 24 h/24';
-    if (normalized.includes('air conditioning') || normalized.includes('clim')) return 'Climatisation';
-    if (normalized === 'tv' || normalized.includes('television') || normalized.includes('télévision')) return 'Télévision';
-    if (normalized.includes('work desk') || normalized.includes('bureau')) return 'Bureau';
-    return value;
-  }
+  const amenityFrench = { 'air conditioning': 'Climatisation', 'television': 'Télévision', 'work desk': 'Bureau de travail' };
+  const fallbackPhotos = {
+    deluxe: ['room', 'room1', 'room2', 'room3', 'room4', 'room5', 'room6'].map(name => `/images/rooms/Deluxe/${name}.jpg`),
+    standard: ['room1', 'room2', 'room3', 'room4'].map(name => `/images/rooms/Standard/${name}.jpg`)
+  };
+
+  const available = roomTypes.filter(room => room.hasAvailability).length;
+  const intro = !hasAvailabilityData ? { key: 'introAll', text: 'Nos chambres, avec climatisation, Wi-Fi gratuit et réception 24h/24.' }
+    : available === 0 ? { key: 'introNone', text: 'Aucune chambre disponible pour ces dates. Essayez d’autres dates ou appelez-nous.' }
+    : available === 1 ? { key: 'introOne', text: 'Une chambre disponible pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.' }
+    : available === 2 ? { key: 'introTwo', text: 'Deux chambres disponibles pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.' }
+    : { key: 'introMany', text: `${available} chambres disponibles pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.` };
+  // The search these results answer, so the page knows when to check again
+  const checkedFor = hasAvailabilityData
+    ? [searchParams.checkIn, searchParams.checkOut, Math.min(Number(searchParams.adults), maxGuests)].join('|') : '';
 %>
-                        <div class="booking-card">
-                            <div class="card-label" data-i18n="bookNow.arrival">Arrivée</div>
-                            <div class="card-content">
-                                <i class="far fa-calendar-alt booking-field-icon" aria-hidden="true"></i>
-                                <div class="card-date">
-                                    <div class="card-value" id="checkin-display">14</div>
-                                    <div class="card-month">Sep 2025</div>
-                                </div>
-                                <i class="fas fa-chevron-down card-dropdown" aria-hidden="true"></i>
-                            </div>
-                            <input type="hidden" id="checkin">
-                        </div>
-                        
-                        <!-- Check-out Card -->
-                        <div class="booking-card">
-                            <div class="card-label" data-i18n="bookNow.departure">Départ</div>
-                            <div class="card-content">
-                                <i class="far fa-calendar-alt booking-field-icon" aria-hidden="true"></i>
-                                <div class="card-date">
-                                    <div class="card-value" id="checkout-display">15</div>
-                                    <div class="card-month">Sep 2025</div>
-                                </div>
-                                <i class="fas fa-chevron-down card-dropdown" aria-hidden="true"></i>
-                            </div>
-                            <input type="hidden" id="checkout">
-                        </div>
-                        
-                        <!-- Number of Adults Card -->
-                        <div class="booking-card adults-card">
-                            <div class="card-label" data-i18n="bookNow.travellers">Voyageurs</div>
-                            <div class="card-content">
-                                <i class="far fa-user booking-field-icon" aria-hidden="true"></i>
-                                <div class="card-value" id="adults-display">1 adulte</div>
-                                <div class="adults-steppers">
-                                    <button class="card-dropdown" type="button" data-i18n="[aria-label]a11y.moreAdults" aria-label="Un voyageur de plus">
-                                        <i class="fas fa-chevron-up"></i>
-                                    </button>
-                                    <button class="card-dropdown" type="button" data-i18n="[aria-label]a11y.fewerAdults" aria-label="Un voyageur de moins">
-                                        <i class="fas fa-chevron-down"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <select id="adults" class="hidden-input" data-i18n="[aria-label]bookNow.travellers" aria-label="Voyageurs" required>
-                                <% for (let count = 1; count <= maxGuests; count++) { %>
-                                <option value="<%= count %>" data-i18n="bookNow.adultCount" data-i18n-count="<%= count %>"<%= count === 1 ? ' selected' : '' %>><%= count %> adulte<%= count > 1 ? 's' : '' %></option>
-                                <% } %>
-                            </select>
-                        </div>
-                        
-                        <!-- Check Rooms Button -->
-                        <button type="submit" class="check-rooms-modern-btn">
-                            <i class="fas fa-search"></i>
-                            <span data-i18n="bookNow.checkAvailability">Vérifier les disponibilités</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
+<body class="rooms-page">
+    <%- include("../partials/navbar.ejs") %>
 
-            <!-- Right Column: Room Listings -->
-            <div class="col-lg-9 room-results-column">
-                <% const availableRoomCount = roomTypes && roomTypes.length
-                    ? (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData
-                        ? roomTypes.filter(function(room) { return room.hasAvailability; }).length
-                        : roomTypes.length)
-                    : 0; %>
-                <% const showsAvailability = typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData; %>
-                <div class="results-toolbar">
-                    <h2 data-i18n="bookNow.<%= showsAvailability ? 'roomTypesAvailable' : 'roomTypes' %>" data-i18n-count="<%= availableRoomCount %>"><%= availableRoomCount %> type<%= availableRoomCount === 1 ? '' : 's' %> de chambre<%= availableRoomCount === 1 ? '' : 's' %><%= typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData ? ' disponible' + (availableRoomCount === 1 ? '' : 's') : '' %></h2>
-                <div class="sorting-container">
-                    <div class="sorting-dropdown">
-                        <label for="sortOptions" data-i18n="bookNow.sortBy">Trier par:</label>
-                        <select id="sortOptions" class="form-select" onchange="handleSortChange(this.value)">
-                            <option value="default" data-i18n="bookNow.default">Par défaut</option>
-                            <option value="price-asc" data-i18n="bookNow.priceLowToHigh">Prix: Bas à élevé</option>
-                            <option value="price-desc" data-i18n="bookNow.priceHighToLow">Prix: Élevé à bas</option>
-                            <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %><option value="availability" data-i18n="bookNow.availability">Disponibilité</option><% } %>
-                        </select>
+    <main>
+        <header class="rooms-head">
+            <h1 data-i18n="bookNow.pageTitle">Chambres</h1>
+            <p>Hôtel Le Process, N'Djamena</p>
+        </header>
+
+        <div class="rooms-wrap">
+            <div class="rooms-search">
+                <div class="rooms-bar" id="roomsBar">
+                    <button type="button" class="rooms-bar__field" id="checkinField">
+                        <small data-i18n="bookNow.arrival">Arrivée</small>
+                        <b id="checkinText">&nbsp;</b>
+                    </button>
+                    <button type="button" class="rooms-bar__field" id="checkoutField">
+                        <small data-i18n="bookNow.departure">Départ</small>
+                        <b id="checkoutText">&nbsp;</b>
+                    </button>
+                    <div class="rooms-bar__field rooms-bar__guests" role="group" data-i18n="[aria-label]bookNow.travellers" aria-label="Voyageurs">
+                        <span>
+                            <small data-i18n="bookNow.travellers">Voyageurs</small>
+                            <b id="guestsText" aria-live="polite">1 adulte</b>
+                        </span>
+                        <span class="rooms-bar__steps">
+                            <button type="button" id="fewerGuests" data-i18n="[aria-label]a11y.fewerAdults" aria-label="Un voyageur de moins">−</button>
+                            <button type="button" id="moreGuests" data-i18n="[aria-label]a11y.moreAdults" aria-label="Un voyageur de plus">+</button>
+                        </span>
                     </div>
                 </div>
-                </div>
+                <p class="rooms-limit" data-i18n="bookNow.maxPerRoom" data-i18n-count="<%= maxGuests %>"><%= maxGuests %> personne<%= maxGuests > 1 ? 's' : '' %> maximum par chambre</p>
+            </div>
 
+            <div id="bookingFlowMessage" class="rooms-notice" role="status" hidden></div>
+
+            <div id="roomsIntro" aria-live="polite">
                 <% if (guestLimitExceeded) { %>
-                    <div class="alert alert-info" role="status">
-                        <span data-i18n="bookNow.guestLimit" data-i18n-count="<%= maxGuests %>">Nos chambres accueillent <%= maxGuests %> personnes au maximum. Pour un groupe, réservez plusieurs chambres ou</span>
-                        <a href="/contact" data-i18n="bookNow.contactUs">contactez-nous</a>.
-                    </div>
+                <p class="rooms-notice">
+                    <span data-i18n="bookNow.guestLimit" data-i18n-count="<%= maxGuests %>">Nos chambres accueillent <%= maxGuests %> personnes au maximum. Pour un groupe, réservez plusieurs chambres ou</span>
+                    <a href="/contact" data-i18n="bookNow.contactUs">contactez-nous</a>.
+                </p>
                 <% } %>
-
-                <% if (typeof error !== 'undefined' && error) { %>
-                    <div class="alert alert-danger" role="alert" style="margin: 20px 0; padding: 15px; background-color: #fee2e2; border: 1px solid #fecaca; border-radius: 8px; color: #991b1b;">
-                        <i class="fas fa-exclamation-circle"></i> <span data-i18n="bookNow.loadError">Impossible de charger les chambres. Veuillez réessayer plus tard ou nous contacter directement.</span>
-                    </div>
-                <% } %>
-
-                <% if (roomTypes && roomTypes.length > 0) { %>
-                    <% roomTypes.forEach((roomType, index) => { 
-                        // Parse detailed amenities JSON (for modal)
-                        let equipment = [];
-                        let amenities = [];
-                        try {
-                            if (roomType.amenitiesJson) {
-                                const parsed = JSON.parse(roomType.amenitiesJson);
-                                equipment = parsed.equipment || [];
-                                amenities = parsed.amenities || [];
-                            }
-                        } catch (e) {
-                            console.error('Error parsing amenities:', e);
-                        }
-                        
-                        // Parse quick equipment (for room card)
-                        let quickEquipment = [];
-                        try {
-                            if (roomType.quickEquipment) {
-                                quickEquipment = JSON.parse(roomType.quickEquipment);
-                            }
-                        } catch (e) {
-                            console.error('Error parsing quick equipment:', e);
-                        }
-                        
-                        // Parse quick amenities (for room card)
-                        let quickAmenities = [];
-                        try {
-                            if (roomType.quickAmenities) {
-                                quickAmenities = JSON.parse(roomType.quickAmenities);
-                            }
-                        } catch (e) {
-                            console.error('Error parsing quick amenities:', e);
-                        }
-                        
-                        // Parse images JSON array
-                        let roomImages = [];
-                        try {
-                            if (roomType.images) {
-                                roomImages = JSON.parse(roomType.images);
-                            }
-                        } catch (e) {
-                            console.error('Error parsing images:', e);
-                        }
-
-                        if ((!roomImages || roomImages.length === 0) && roomType.name) {
-                            const normalizedName = roomType.name.trim().toLowerCase();
-                            if (normalizedName === 'deluxe single') {
-                                roomImages = [
-                                    '/images/rooms/Deluxe/room.jpg',
-                                    '/images/rooms/Deluxe/room1.jpg',
-                                    '/images/rooms/Deluxe/room2.jpg',
-                                    '/images/rooms/Deluxe/room3.jpg',
-                                    '/images/rooms/Deluxe/room4.jpg',
-                                    '/images/rooms/Deluxe/room5.jpg',
-                                    '/images/rooms/Deluxe/room6.jpg'
-                                ];
-                            } else if (normalizedName === 'standard single') {
-                                roomImages = [
-                                    '/images/rooms/Standard/room2.jpg',
-                                    '/images/rooms/Standard/room1.jpg',
-                                    '/images/rooms/Standard/room3.jpg',
-                                    '/images/rooms/Standard/room4.jpg'
-                                ];
-                            }
-                        }
-
-                        // Determine image to display (use featured image, first image, or fallback)
-                        const imageNum = (index % 2) + 1;
-                        const displayImage = roomType.featuredImage || 
-                                           (roomImages.length > 0 ? roomImages[0] : null) || 
-                                           (imageNum === 1 ? '/images/rooms/Standard/room2.jpg' : '/images/rooms/Deluxe/room.jpg');
-                        
-                        // Count of images for badge
-                        const imageCount = roomImages.length;
-                        const normalizedRoomName = String(roomType.name || '').toLowerCase();
-                        const displayRoomName = normalizedRoomName.includes('deluxe') ? 'Chambre Deluxe' :
-                            normalizedRoomName.includes('standard') ? 'Chambre Standard' : roomType.name;
-                        const roomDescription = normalizedRoomName.includes('deluxe')
-                            ? 'Une chambre plus spacieuse pour profiter pleinement de votre séjour.'
-                            : 'Confort et simplicité pour votre séjour.';
-                        const roomKey = normalizedRoomName.includes('deluxe') ? 'deluxe' : normalizedRoomName.includes('standard') ? 'standard' : '';
-                        const cardAmenities = [...quickAmenities, ...quickEquipment].filter(Boolean).slice(0, 4);
-                    %>
-                        <article class="room-container" data-available="<%= Number(roomType.available || 0) %>">
-                            <div class="room-image room-card-carousel" data-room-id="<%= roomType.id %>" data-images='<%= JSON.stringify(roomImages) %>'>
-                                <img src="<%= displayImage %>" alt="<%= displayRoomName %>" loading="lazy" onerror="this.onerror=null; this.src='/images/rooms/Standard/room2.jpg';">
-                                <button class="carousel-control-prev room-card-prev" type="button" aria-label="Image précédente de <%= displayRoomName %>">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                </button>
-                                <button class="carousel-control-next room-card-next" type="button" aria-label="Image suivante de <%= displayRoomName %>">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                </button>
-                                <% if (imageCount > 0) { %>
-                                    <div class="carousel-dots" aria-hidden="true">
-                                        <% roomImages.slice(0, 4).forEach(function(_, dotIndex) { %><span class="<%= dotIndex === 0 ? 'active' : '' %>"></span><% }); %>
-                                    </div>
-                                <% } %>
-                            </div>
-
-                            <div class="room-details" data-price="<%= roomType.baseRate %>" data-room-type-id="<%= roomType.id %>">
-                                <div class="room-copy">
-                                    <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %>
-                                        <span class="availability-pill <%= roomType.hasAvailability ? '' : 'unavailable' %>">
-                                            <i class="fas <%= roomType.hasAvailability ? 'fa-check' : 'fa-times' %>" aria-hidden="true"></i>
-                                            <span data-i18n="bookNow.<%= roomType.hasAvailability ? 'availableLabel' : 'unavailable' %>"><%= roomType.hasAvailability ? 'Disponible' : 'Indisponible' %></span>
-                                        </span>
-                                    <% } %>
-                                    <h2<% if (roomKey) { %> data-i18n="roomNames.<%= roomKey %>"<% } %>><%= displayRoomName %></h2>
-                                    <p class="room-description" data-i18n="bookNow.<%= roomKey === 'deluxe' ? 'deluxeDescription' : 'standardDescription' %>"><%= roomDescription %></p>
-                                    <p class="room-capacity"><i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="bookNow.capacity" data-i18n-count="<%= roomType.capacity %>"><%= roomType.capacity %> personne<%= roomType.capacity > 1 ? 's' : '' %> max.</span></p>
-                                    <a href="#" class="more-details-link" data-room-type-id="<%= roomType.id %>" data-room-name="<%= roomType.name %>" data-capacity="<%= roomType.capacity %>" data-equipment='<%= JSON.stringify(equipment) %>' data-amenities='<%= JSON.stringify(amenities) %>' data-price="<%= roomType.baseRate %>" data-image-num="<%= imageNum %>">
-                                        <span data-i18n="bookNow.viewDetails">Voir les détails</span> <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                    </a>
-                                    <p class="room-stay-summary" hidden></p>
-                                    <div class="amenity-chips">
-                                        <% cardAmenities.forEach(function(item) { %>
-                                            <span><i class="fas <%= amenityIcon(item) %>" aria-hidden="true"></i><span class="amenity-text" data-i18n="<%= amenityKey(item) %>"><%= amenityLabel(item) %></span></span>
-                                        <% }); %>
-                                    </div>
-                                </div>
-
-                                <div class="room-price-panel">
-                                    <div class="room-price"><span class="price"><%= Number(roomType.baseRate).toLocaleString('fr-FR') %> FCFA</span><small data-i18n="bookNow.perNightLong">par nuit</small></div>
-                                    <% if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData && roomType.hasAvailability) { %>
-                                        <button class="book-now-btn" data-room-type-id="<%= roomType.id %>" data-room-type-name="<%= roomType.name %>" data-room-label="<%= displayRoomName %>" data-has-availability="true">
-                                            <span data-i18n="bookNow.chooseRoom">Choisir cette chambre</span> <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                        </button>
-                                    <% } else if (typeof hasAvailabilityData !== 'undefined' && hasAvailabilityData) { %>
-                                        <button class="book-now-btn" disabled data-i18n="bookNow.unavailable">Indisponible</button>
-                                    <% } else { %>
-                                        <button class="check-availability-room-btn" type="button">
-                                            <span data-i18n="bookNow.checkRoom">Vérifier la disponibilité</span> <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                                        </button>
-                                    <% } %>
-                                </div>
-                            </div>
-                        </article>
-                    <% }); %>
-                    <p class="booking-fees-note"><i class="fas fa-info-circle" aria-hidden="true"></i> <span data-i18n="bookNow.feesNote">Taxes et frais éventuels indiqués avant confirmation</span></p>
+                <% if (roomTypes.length) { %>
+                <p class="rooms-intro" data-i18n="bookNow.<%= intro.key %>" data-i18n-count="<%= available %>"><%= intro.text %></p>
                 <% } else { %>
-                    <div class="alert alert-warning mt-4">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <strong data-i18n="bookNow.noRooms">Aucune chambre à afficher</strong><br>
-                        <span data-i18n="bookNow.noRoomsHelp">Veuillez réessayer plus tard ou nous contacter directement.</span>
-                    </div>
+                <p class="rooms-notice" data-i18n="bookNow.loadError">Impossible de charger les chambres. Veuillez réessayer plus tard ou nous contacter directement.</p>
+                <% } %>
+            </div>
+
+            <div id="roomResults" data-max-guests="<%= maxGuests %>">
+                <div class="rooms-list" data-checked-for="<%= checkedFor %>">
+                <% roomTypes.forEach(function (room) {
+                    const name = String(room.name || '').trim();
+                    const kind = /deluxe/i.test(name) ? 'deluxe' : /standard/i.test(name) ? 'standard' : '';
+                    const label = kind === 'deluxe' ? 'Chambre Deluxe' : kind === 'standard' ? 'Chambre Standard' : name;
+                    const details = parseList(room.amenitiesJson);
+                    const features = [
+                        { icon: 'fa-snowflake', items: details.equipment || [] },
+                        { icon: 'fa-shower', items: details.amenities || [] }
+                    ].filter(feature => feature.items.length);
+                    const listed = parseList(room.images);
+                    let photos = [...new Set([room.featuredImage, ...listed].filter(Boolean))];
+                    if (!photos.length) photos = fallbackPhotos[kind || 'standard'];
+                %>
+                    <article class="stay-room" data-room-id="<%= room.id %>" data-label="<%= label %>" data-price="<%= Number(room.baseRate) %>">
+                        <div class="stay-room__photos" data-images="<%= JSON.stringify(photos) %>">
+                            <img src="<%= photos[0] %>" alt="<%= label %>"<% if (kind) { %> data-i18n="[alt]roomNames.<%= kind %>"<% } %> onerror="this.onerror=null;this.src='/images/rooms/Standard/room2.jpg'">
+                            <% if (photos.length > 1) { %>
+                            <div class="stay-room__nav">
+                                <button type="button" data-photo="-1" data-i18n="[aria-label]a11y.previousSlide" aria-label="Photo précédente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                                <span>1 / <%= photos.length %></span>
+                                <button type="button" data-photo="1" data-i18n="[aria-label]a11y.nextSlide" aria-label="Photo suivante"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                            </div>
+                            <% } %>
+                        </div>
+                        <div class="stay-room__body">
+                            <h2<% if (kind) { %> data-i18n="roomNames.<%= kind %>"<% } %>><%= label %></h2>
+                            <p class="stay-room__text" data-i18n="bookNow.<%= kind === 'deluxe' ? 'deluxeDescription' : 'standardDescription' %>"><%= kind === 'deluxe' ? 'Une chambre plus spacieuse pour profiter pleinement de votre séjour.' : 'Confort et simplicité pour votre séjour.' %></p>
+                            <ul>
+                                <li><i class="fas fa-user-group" aria-hidden="true"></i><span data-i18n="bookNow.upTo" data-i18n-count="<%= Number(room.capacity) || 1 %>">Jusqu'à <%= room.capacity %> personne<%= room.capacity > 1 ? 's' : '' %></span></li>
+                                <% features.forEach(function (feature) { %>
+                                <li><i class="fas <%= feature.icon %>" aria-hidden="true"></i><span><% feature.items.forEach(function (item, i) { %><%= i ? ' · ' : '' %><span data-i18n="<%= amenityKey(item) %>"><%= amenityFrench[String(item).toLowerCase()] || item %></span><% }); %></span></li>
+                                <% }); %>
+                            </ul>
+                            <div class="stay-room__price">
+                                <strong><%= Number(room.baseRate).toLocaleString('fr-FR') %> FCFA</strong>
+                                <span data-i18n="bookNow.perNightLong">par nuit</span>
+                            </div>
+                            <% if (!hasAvailabilityData) { %>
+                            <button type="button" class="rooms-btn" data-check data-i18n="bookNow.checkRoom">Vérifier la disponibilité</button>
+                            <% } else if (room.hasAvailability) { %>
+                            <button type="button" class="rooms-btn" data-book data-i18n="bookNow.bookRoom">Réserver cette chambre</button>
+                            <% } else { %>
+                            <button type="button" class="rooms-btn" disabled data-i18n="bookNow.unavailable">Indisponible</button>
+                            <% } %>
+                        </div>
+                    </article>
+                <% }); %>
+                </div>
+                <% if (roomTypes.length) { %>
+                <p class="rooms-fees" data-i18n="bookNow.feesNote">Taxes et frais éventuels indiqués avant confirmation</p>
                 <% } %>
             </div>
         </div>
-    </div>
-
-    <!-- Room Details Modal -->
-    <div class="modal fade" id="roomDetailsModal" tabindex="-1" aria-labelledby="roomDetailsModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="roomDetailsModalLabel" data-i18n="roomModal.title">Informations sur la chambre</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <!-- Image Carousel -->
-                    <div id="roomImageCarousel" class="carousel slide" data-bs-ride="false">
-                        <div class="carousel-inner" id="carouselImages">
-                            <!-- Images will be dynamically inserted here -->
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#roomImageCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#roomImageCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-
-                    <!-- Room Details -->
-                    <div class="modal-room-details mt-4">
-                        <h3 id="modalRoomName" class="mb-3"></h3>
-                        
-                        <div class="row mt-4">
-                            <!-- Amenities Grid -->
-                            <div class="col-md-6">
-                                <div class="amenity-item">
-                                    <i class="fas fa-snowflake"></i>
-                                    <div>
-                                        <strong data-i18n="amenityNames.air_conditioning">Climatisation</strong>
-                                    </div>
-                                </div>
-                                <div class="amenity-item" id="reception">
-                                    <i class="fas fa-bell"></i>
-                                    <div>
-                                        <strong data-i18n="roomModal.reception">Réception 24h/24</strong>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="amenity-item">
-                                    <i class="fas fa-utensils"></i>
-                                    <div>
-                                        <strong data-i18n="roomModal.restaurant">Restaurant/Bar</strong>
-                                    </div>
-                                </div>
-                                <div class="amenity-item">
-                                    <i class="fas fa-parking"></i>
-                                    <div>
-                                        <strong data-i18n="roomModal.parking">Parking</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Room Details -->
-                        <div class="mt-4 room-details-list">
-                            <div class="room-detail-item">
-                                <i class="fas fa-users" aria-hidden="true"></i>
-                                <span id="modalRoomCapacity" data-i18n="bookNow.capacity" data-i18n-count="2"></span>
-                            </div>
-                        </div>
-
-                        <!-- Room Amenities Section -->
-                        <div class="mt-5">
-                            <h4 class="mb-4" data-i18n="roomModal.equipmentTitle">Équipements de la chambre</h4>
-                            
-                            <div class="amenities-grid">
-
-                                <!-- Bedroom - Dynamic from amenitiesJson -->
-                                <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-bed"></i> <span data-i18n="roomModal.bedroom">Chambre</span>
-                                    </h5>
-                                    <ul class="amenity-list" id="modalEquipmentList">
-                                        <!-- Will be populated dynamically via JavaScript -->
-                                    </ul>
-                                </div>
-
-                                <!-- Bathroom - Dynamic from amenitiesJson -->
-                                <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-bath"></i> <span data-i18n="roomModal.bathroom">Toilettes</span>
-                                    </h5>
-                                    <ul class="amenity-list" id="modalAmenitiesList">
-                                        <!-- Will be populated dynamically via JavaScript -->
-                                    </ul>
-                                </div>
-
-
-                                <!-- Accessibility -->
-                                <!-- <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-universal-access"></i> Accessibility
-                                    </h5>
-                                    <ul class="amenity-list">
-                                        <li>Accessible bathtub</li>
-                                        <li>Closed captioned TV</li>
-                                        <li>Phone accessibility kit</li>
-                                    </ul>
-                                </div> -->
-                                <!-- Entertainment -->
-                                <!-- <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-tv"></i> Entertainment
-                                    </h5>
-                                    <ul class="amenity-list">
-                                        <li>40-inch TV</li>
-                                    </ul>
-                                </div> -->
-
-                                <!-- Food and drink -->
-                                <!-- <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-utensils"></i> Food and drink
-                                    </h5>
-                                    <ul class="amenity-list">
-                                        <li>Mini-fridge</li>
-                                    </ul>
-                                </div> -->
-
-                                <!-- Internet -->
-                               <!-- <div class="amenity-category mb-4">
-                                    <h5 class="amenity-category-title">
-                                        <i class="fas fa-wifi"></i> Internet
-                                    </h5>
-                                    <ul class="amenity-list">
-                                        <li>Free WiFi</li>
-                                        <li>Free wired internet</li>
-                                    </ul>
-                                </div> -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <%- include("../partials/footer.ejs") %>
 
-    <!-- Bootstrap JS and dependencies -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    <!-- Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
-    
-    <!-- Utility libraries (load before page scripts) -->
     <script src="/js/lib/utils.js?v=20261225"></script>
     <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
     <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
     <script src="/js/lib/stay-calendar.js?v=20261227"></script>
-    
-    <!-- Pass server defaults to JavaScript -->
     <script>
         window.defaultCheckIn = '<%= defaultCheckIn %>';
         window.defaultCheckOut = '<%= defaultCheckOut %>';
-        window.defaultGuests = '<%= defaultGuests %>';   
     </script>
- 
-    <script src="/js/pages/bookNow.js?v=20261227"></script>
-    
-    <!-- i18next for translations -->
+    <script src="/js/pages/bookNow.js?v=20261229"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261228"></script>
+    <script src="/js/i18n-client.js?v=20261229"></script>
 </body>
 </html>

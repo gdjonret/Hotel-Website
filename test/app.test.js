@@ -92,6 +92,49 @@ test('booking page answers quickly when the backend hangs', async (t) => {
   assert.ok(get.mock.calls[0].arguments[1].timeout <= 10000);
 });
 
+test('booking page only lets guests book rooms that are free for their dates', async (t) => {
+  const rooms = [
+    { id: 1, name: 'Deluxe Room', capacity: 2, baseRate: 25000, images: '[]' },
+    { id: 2, name: 'STANDARD SINGLE ', capacity: 2, baseRate: 20000, images: 'broken' }
+  ];
+  let free = [{ roomType: 'Deluxe Room', available: 3 }];
+  t.mock.method(axios, 'get', async (url) => {
+    if (!url.endsWith('/availability')) return { data: rooms };
+    if (!free) throw new Error('down');
+    return { data: free };
+  });
+  const load = async (adults) => (await request(app).get(`/BookNow?checkIn=2030-01-04&checkOut=2030-01-07&adults=${adults}`).expect(200)).text;
+
+  const page = await load(1);
+  assert.equal(page.match(/data-book /g).length, 1);
+  assert.equal(page.match(/disabled data-i18n="bookNow.unavailable"/g).length, 1);
+  assert.match(page, /data-checked-for="2030-01-04\|2030-01-07\|1"/);
+
+  assert.match(await load(5), /bookNow\.guestLimit/);
+
+  free = [];
+  assert.match(await load(1), /bookNow\.introNone/);
+
+  free = null; // availability unknown: nothing can be booked
+  const unknown = await load(1);
+  assert.doesNotMatch(unknown, /data-book /);
+  assert.match(unknown, /data-checked-for=""/);
+});
+
+test('booking page texts exist in both languages', async (t) => {
+  t.mock.method(axios, 'get', async () => ({ data: [] }));
+  const fs = require('node:fs');
+  const source = fs.readFileSync('views/pages/BookNow.ejs', 'utf8') + fs.readFileSync('public/js/pages/bookNow.js', 'utf8');
+  const keys = new Set([...source.matchAll(/(?:bookNow|booking|a11y)\.[a-zA-Z]+(?=["'])/g)].map(match => match[0]));
+  for (const lang of ['fr', 'en']) {
+    const texts = JSON.parse(fs.readFileSync(`public/locales/${lang}/translation.json`, 'utf8'));
+    for (const key of keys) {
+      const [group, name] = key.split('.');
+      assert.ok(texts[group][name] || texts[group][`${name}_other`], `${key} missing in ${lang}`);
+    }
+  }
+});
+
 test('booking bar gets the lowest price and guest limit, and copes without them', async (t) => {
   const get = t.mock.method(axios, 'get', async () => ({ data: [{ baseRate: 25000, capacity: 2 }, { baseRate: 20000, capacity: 3 }] }));
   const response = await request(app).get('/api/stay-options').expect(200);

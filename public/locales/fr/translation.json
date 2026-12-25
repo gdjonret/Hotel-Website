@@ -114,7 +114,8 @@
     "nights_one": "{{count}} nuit",
     "nights_other": "{{count}} nuits",
     "from": "à partir de {{total}} FCFA",
-    "priceNote": "Hors taxes · paiement à l'arrivée"
+    "priceNote": "Hors taxes · paiement à l'arrivée",
+    "apply": "Valider"
   },
   "about": {
     "title": "Hôtel Le Process",
@@ -469,7 +470,20 @@
     "flowSelectRoom": "Veuillez choisir vos dates et une chambre disponible avant de continuer.",
     "flowNoReservation": "Aucune réservation confirmée n’a été trouvée.",
     "staySummary_one": "Séjour du {{from}} au {{to}} ({{count}} nuit) : {{total}} FCFA",
-    "staySummary_other": "Séjour du {{from}} au {{to}} ({{count}} nuits) : {{total}} FCFA"
+    "staySummary_other": "Séjour du {{from}} au {{to}} ({{count}} nuits) : {{total}} FCFA",
+    "pageTitle": "Chambres",
+    "maxPerRoom_one": "{{count}} personne maximum par chambre",
+    "maxPerRoom_other": "{{count}} personnes maximum par chambre",
+    "introAll": "Nos chambres, avec climatisation, Wi-Fi gratuit et réception 24h/24.",
+    "introNone": "Aucune chambre disponible pour ces dates. Essayez d’autres dates ou appelez-nous.",
+    "introOne": "Une chambre disponible pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.",
+    "introTwo": "Deux chambres disponibles pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.",
+    "introMany": "{{count}} chambres disponibles pour vos dates, avec climatisation, Wi-Fi gratuit et réception 24h/24.",
+    "upTo_one": "Jusqu'à {{count}} personne",
+    "upTo_other": "Jusqu'à {{count}} personnes",
+    "bookRoom": "Réserver cette chambre",
+    "priceLine": "{{nights}} · {{rate}} FCFA par nuit",
+    "checkFailed": "Impossible de vérifier les disponibilités pour le moment. Réessayez ou appelez-nous."
   },
   "amenityNames": {
     "air_conditioning": "Climatisation",

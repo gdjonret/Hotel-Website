@@ -114,7 +114,8 @@
     "nights_one": "{{count}} night",
     "nights_other": "{{count}} nights",
     "from": "from {{total}} FCFA",
-    "priceNote": "Before tax · pay on arrival"
+    "priceNote": "Before tax · pay on arrival",
+    "apply": "Apply"
   },
   "about": {
     "title": "Hotel Le Process",
@@ -469,7 +470,20 @@
     "flowSelectRoom": "Please choose your dates and an available room before continuing.",
     "flowNoReservation": "No confirmed reservation was found.",
     "staySummary_one": "Stay from {{from}} to {{to}} ({{count}} night): {{total}} FCFA",
-    "staySummary_other": "Stay from {{from}} to {{to}} ({{count}} nights): {{total}} FCFA"
+    "staySummary_other": "Stay from {{from}} to {{to}} ({{count}} nights): {{total}} FCFA",
+    "pageTitle": "Rooms",
+    "maxPerRoom_one": "Up to {{count}} person per room",
+    "maxPerRoom_other": "Up to {{count}} people per room",
+    "introAll": "Our rooms, with air conditioning, free Wi-Fi and 24-hour reception.",
+    "introNone": "No rooms available for these dates. Try other dates or call us.",
+    "introOne": "One room available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
+    "introTwo": "Two rooms available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
+    "introMany": "{{count}} rooms available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
+    "upTo_one": "Up to {{count}} person",
+    "upTo_other": "Up to {{count}} people",
+    "bookRoom": "Book this room",
+    "priceLine": "{{nights}} · {{rate}} FCFA per night",
+    "checkFailed": "We can't check availability right now. Try again or call us."
   },
   "amenityNames": {
     "air_conditioning": "Air conditioning",
