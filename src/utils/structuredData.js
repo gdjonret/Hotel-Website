@@ -10,13 +10,14 @@ function hotel(site, lang) {
     alternateName: 'Hotel Le Process',
     url: lang === 'en' ? `${site}/en` : `${site}/`,
     description: lang === 'en'
-      ? "Hotel in the Dembé district of N'Djamena, Chad, with air-conditioned rooms, free Wi-Fi, a restaurant and 24-hour reception."
-      : "Hôtel du quartier Dembé à N'Djamena, au Tchad : chambres climatisées, Wi-Fi gratuit, restaurant et réception 24h/24.",
+      ? "4-star hotel in the Dembé district of N'Djamena, Chad, with air-conditioned rooms, free Wi-Fi, a restaurant and 24-hour reception."
+      : "Hôtel 4 étoiles du quartier Dembé à N'Djamena, au Tchad : chambres climatisées, Wi-Fi gratuit, restaurant et réception 24h/24.",
     image: ['/images/hotel-share.jpg', '/images/rooms/Deluxe/room.jpg', '/images/rooms/Standard/room2.jpg'].map(path => site + path),
     telephone: PHONE,
     email: 'hotelleprocess@gmail.com',
     priceRange: '20 000 – 25 000 FCFA',
     currenciesAccepted: 'XAF',
+    starRating: { '@type': 'Rating', ratingValue: 4 },
     checkinTime: '12:00',
     checkoutTime: '12:00',
     address: { '@type': 'PostalAddress', streetAddress: 'Quartier Dembé', postOfficeBoxNumber: '4553', addressLocality: "N'Djamena", addressCountry: 'TD' },

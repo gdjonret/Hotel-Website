@@ -2,8 +2,8 @@
 // Titles stay under about 60 characters and descriptions under about 155, so Google shows them whole.
 module.exports = [
   { fr: '/', en: '/en', text: {
-    fr: ["Hôtel Le Process | Hôtel à N'Djamena, Tchad", "Hôtel à N'Djamena, quartier Dembé : chambres climatisées dès 20 000 FCFA la nuit, Wi-Fi gratuit, restaurant et réception 24h/24. Réservez en direct."],
-    en: ["Hotel Le Process | Hotel in N'Djamena, Chad", "Hotel in N'Djamena, Dembé district: air-conditioned rooms from 20,000 FCFA a night, free Wi-Fi, restaurant and 24-hour reception. Book direct."] } },
+    fr: ["Hôtel Le Process | Hôtel 4 étoiles à N'Djamena, Tchad", "Hôtel 4 étoiles à N'Djamena, quartier Dembé : chambres climatisées dès 20 000 FCFA la nuit, Wi-Fi gratuit, restaurant et réception 24h/24. Réservez en direct."],
+    en: ["Hotel Le Process | 4-star hotel in N'Djamena, Chad", "4-star hotel in N'Djamena, Dembé district: air-conditioned rooms from 20,000 FCFA a night, free Wi-Fi, restaurant and 24-hour reception. Book direct."] } },
   { fr: '/BookNow', en: '/en/BookNow', text: {
     fr: ["Réserver une chambre à N'Djamena | Hôtel Le Process", "Choisissez vos dates et réservez votre chambre à l'Hôtel Le Process, à N'Djamena. Prix affichés, paiement à l'arrivée."],
     en: ["Book a room in N'Djamena | Hotel Le Process", "Choose your dates and book your room at Hotel Le Process in N'Djamena. Prices shown, pay on arrival."] } },
@@ -17,8 +17,8 @@ module.exports = [
     fr: ["Restaurant et bar à N'Djamena | Hôtel Le Process", "Capitaine grillé, brochettes, salades : la carte et les prix du restaurant de l'Hôtel Le Process à N'Djamena, ouvert du petit-déjeuner au soir."],
     en: ["Restaurant & bar in N'Djamena | Hotel Le Process", "Grilled capitaine fish, skewers, salads: menu and prices of the Hotel Le Process restaurant in N'Djamena, open from breakfast to evening."] } },
   { fr: '/acces', en: '/en/getting-here', text: {
-    fr: ["Accès et transfert aéroport | Hôtel Le Process, N'Djamena", "Adresse, itinéraire et transfert depuis l'aéroport de N'Djamena vers l'Hôtel Le Process, quartier Dembé."],
-    en: ["Directions & airport transfer | Hotel Le Process, N'Djamena", "Address, directions and transfer from N'Djamena airport to Hotel Le Process in the Dembé district."] } },
+    fr: ["Accès et itinéraire | Hôtel Le Process, N'Djamena", "Adresse, itinéraire et distance de l'aéroport : comment venir à l'Hôtel Le Process, quartier Dembé à N'Djamena."],
+    en: ["Address and directions | Hotel Le Process, N'Djamena", "Address, directions and distance from the airport: how to get to Hotel Le Process in the Dembé district of N'Djamena."] } },
   { fr: '/questions-frequentes', en: '/en/faq', text: {
     fr: ["Questions fréquentes | Hôtel Le Process, N'Djamena", "Prix, heure d'arrivée, paiement, Wi-Fi, restaurant, groupes : les réponses avant votre séjour à l'Hôtel Le Process à N'Djamena."],
     en: ["Frequently asked questions | Hotel Le Process, N'Djamena", "Prices, check-in time, payment, Wi-Fi, restaurant, groups: answers before your stay at Hotel Le Process in N'Djamena."] } },

@@ -265,3 +265,18 @@ test('room pages still work when the booking system does not answer', async (t) 
   t.mock.method(axios, 'get', async () => { throw new Error('down'); });
   await request(app).get('/chambres/deluxe').expect(200);
 });
+
+test('the hotel shows 4 stars and never offers airport transfers', async (t) => {
+  t.mock.method(axios, 'get', async () => ({ data: roomList }));
+  const home = (await request(app).get('/').expect(200)).text;
+  assert.match(home, /"starRating":\{"@type":"Rating","ratingValue":4\}/);
+  for (const page of publicPages) {
+    for (const address of [page.fr, page.en]) {
+      const { text } = await request(app).get(address).expect(200);
+      const own = text.replace(/<p data-i18n="testimonials\.[^>]*>[^<]*/g, ''); // guests' own words stay
+      for (const [sentence] of own.matchAll(/[^.<>"]*transfer[^.<>"]*/gi)) {
+        assert.match(plain(sentence), /n'organise pas|does not arrange|Proposez-vous|Do you offer/, `${address}: ${sentence}`);
+      }
+    }
+  }
+});
