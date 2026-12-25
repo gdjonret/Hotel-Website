@@ -60,25 +60,22 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head", { pageData }) %>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/restaurant-bar-modern.css?v=20261230">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
+    <link rel="stylesheet" href="/css/restaurant-stone.css?v=20261231">
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
-    <main class="restaurant" id="main">
-        <section class="rb-hero">
-            <div class="rb-frame rb-frame--tinted">
-                <div class="rb-frame-inner">
-                    <h1>Restaurant <em>&amp; Bar</em></h1>
-                    <p data-i18n="restaurant.subtitle">Savourez l'essence de l'hospitalité tchadienne</p>
-                    <div class="rb-actions">
-                        <a href="/contact" class="rb-button" data-i18n="restaurant.ctaHero">Réserver une table</a>
-                        <a href="#carte" class="rb-button rb-button--outline" data-i18n="restaurant.viewMenu">Voir la carte</a>
-                    </div>
-                </div>
+    <main id="main">
+        <header class="rooms-head">
+            <h1>Restaurant <span class="rb-nowrap">&amp; Bar</span></h1>
+            <p data-i18n="restaurant.subtitle">Savourez l'essence de l'hospitalité tchadienne</p>
+            <div class="rb-actions">
+                <a href="/contact" class="rb-button" data-i18n="restaurant.ctaHero">Réserver une table</a>
+                <a href="#carte" class="rb-button rb-button--outline" data-i18n="restaurant.viewMenu">Voir la carte</a>
             </div>
-        </section>
+        </header>
 
         <div id="carte" class="rb-menu">
             <%# Shown by restaurant.js. Without JavaScript the whole menu is listed instead. %>
@@ -104,22 +101,18 @@
         </div>
 
         <section class="rb-hours">
-            <div class="rb-frame">
-                <div class="rb-frame-inner rb-hours-inner">
-                    <div>
-                        <h2><span data-i18n="restaurant.hours.titleStart">Du petit-déjeuner</span> <em data-i18n="restaurant.hours.titleEnd">au dernier verre</em></h2>
-                        <a href="tel:+23566425169" class="rb-button"><span data-i18n="restaurant.callToBook">Réserver au</span> <span class="rb-nowrap">+235 66 42 51 69</span></a>
-                    </div>
-                    <ul class="rb-list rb-list--hours">
-                        <% hours.forEach((slot) => { %>
-                        <li>
-                            <span class="rb-name" data-i18n="restaurant.hours.<%= slot.key %>.name"><%= slot.name %></span>
-                            <span class="rb-price" data-i18n="restaurant.hours.<%= slot.key %>.time"><%= slot.time %></span>
-                        </li>
-                        <% }) %>
-                    </ul>
-                </div>
+            <div>
+                <h2><span data-i18n="restaurant.hours.titleStart">Du petit-déjeuner</span> <span data-i18n="restaurant.hours.titleEnd">au dernier verre</span></h2>
+                <a href="tel:+23566425169" class="rb-button"><span data-i18n="restaurant.callToBook">Réserver au</span> <span class="rb-nowrap">+235 66 42 51 69</span></a>
             </div>
+            <ul class="rb-list rb-list--hours">
+                <% hours.forEach((slot) => { %>
+                <li>
+                    <span class="rb-name" data-i18n="restaurant.hours.<%= slot.key %>.name"><%= slot.name %></span>
+                    <span class="rb-price" data-i18n="restaurant.hours.<%= slot.key %>.time"><%= slot.time %></span>
+                </li>
+                <% }) %>
+            </ul>
         </section>
     </main>
     <script src="/js/pages/restaurant.js?v=20261226"></script>

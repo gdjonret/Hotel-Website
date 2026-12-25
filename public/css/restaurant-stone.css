@@ -1,0 +1,267 @@
+/* Restaurant & Bar in the look of the booking pages.
+   Colours, letters and the page title come from rooms.css */
+.rooms-page [hidden] {
+    display: none;
+}
+
+/* The full menu bar, in this page's colours */
+.rooms-page .site-nav {
+    --primary: var(--ink);
+    --primary-dark: var(--ink);
+    --text-primary: var(--ink);
+    --text-secondary: var(--ink);
+    --border-light: var(--line);
+    --radius-md: 0;
+    --radius-sm: 0;
+}
+
+.rooms-page .site-nav :is(.site-nav__menu, .site-nav__lang-list) {
+    background: var(--card);
+}
+
+.rooms-page .site-nav .site-nav__book {
+    background: var(--ink);
+    color: #fff;
+}
+
+.rooms-page .site-nav .site-nav__book:hover {
+    background: var(--ink-hover);
+}
+
+.rooms-page .site-nav .site-nav__actions a {
+    border: 1px solid var(--ink);
+    background: none;
+}
+
+.rooms-page .site-nav .language-chip:hover {
+    background: var(--range);
+}
+
+/* Buttons */
+.rb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.rb-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    min-height: 56px;
+    padding: 8px 32px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font: 500 16px/1.3 var(--ui);
+    letter-spacing: 0.03em;
+    transition: background 0.25s;
+}
+
+.rb-button:hover {
+    background: var(--ink-hover);
+    color: #fff;
+}
+
+.rb-button--outline {
+    background: none;
+    color: var(--ink);
+}
+
+.rb-button--outline:hover {
+    background: var(--range);
+    color: var(--ink);
+}
+
+.rb-nowrap {
+    white-space: nowrap;
+}
+
+/* Menu */
+.rb-menu,
+.rb-hours {
+    max-width: 1104px;
+    margin: 0 auto;
+}
+
+.rb-menu {
+    padding: 44px 0 56px;
+    scroll-margin-top: var(--nav-height);
+}
+
+.rb-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 34px;
+    margin-bottom: 32px;
+}
+
+.rooms-page main .rb-tab {
+    min-height: 44px;
+    padding: 8px 0 5px;
+    border-bottom: 1px solid transparent;
+    color: var(--muted);
+    font: 17px/1.5 var(--ui);
+}
+
+.rooms-page main .rb-tab:hover {
+    color: var(--ink);
+}
+
+.rooms-page main .rb-tab[aria-pressed="true"] {
+    border-color: var(--ink);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.rb-section,
+.rb-hours {
+    border: 1px solid #cfc8bc;
+    background: var(--card);
+}
+
+.rb-section {
+    padding: 48px 56px 56px;
+    scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
+.rb-section + .rb-section {
+    margin-top: 36px;
+}
+
+/* With the buttons on, only one section shows: no gap above it */
+.rb-tabs:not([hidden]) ~ .rb-section {
+    margin-top: 0;
+}
+
+.rooms-page main h2 {
+    margin: 0 0 28px;
+    color: var(--ink);
+    font: 400 46px/1.15 var(--display);
+    letter-spacing: -0.01em;
+}
+
+.rb-section h2 {
+    text-align: center;
+}
+
+.rb-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 56px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rb-list--short {
+    display: block;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.rb-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.rb-name {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.rb-price {
+    color: var(--muted);
+    font: 17px/1.4 var(--ui);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Opening hours */
+.rb-hours {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 96px;
+    padding: 48px 56px;
+}
+
+.rb-list--hours {
+    display: block;
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1160px) {
+    .rb-menu,
+    .rb-hours {
+        margin-right: 28px;
+        margin-left: 28px;
+    }
+}
+
+@media (max-width: 860px) {
+    .rb-menu,
+    .rb-hours {
+        margin-right: 16px;
+        margin-left: 16px;
+    }
+
+    .rb-menu {
+        padding: 26px 0 28px;
+    }
+
+    .rb-tabs {
+        gap: 2px 24px;
+        margin-bottom: 22px;
+    }
+
+    .rb-section {
+        padding: 28px 20px 32px;
+    }
+
+    .rooms-page main h2 {
+        margin-bottom: 18px;
+        font-size: 34px;
+    }
+
+    .rb-list,
+    .rb-hours {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rb-hours {
+        gap: 28px;
+        margin-bottom: 48px;
+        padding: 28px 20px;
+    }
+
+    .rb-name {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .rooms-page .rooms-head h1 {
+        font-size: clamp(46px, 14.5vw, 58px);
+    }
+
+    .rb-button {
+        width: 100%;
+        padding: 8px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rb-button {
+        transition: none;
+    }
+}
