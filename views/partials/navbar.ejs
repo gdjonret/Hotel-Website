@@ -11,9 +11,7 @@
 
         <% if (!isBooking) { %>
         <ul class="site-nav__links">
-            <li><a href="/#rooms" data-i18n="nav.rooms">Chambres</a></li>
             <li><a href="/restaurant-bar" <%- current('/restaurant-bar') %> data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
-            <li><a href="/#about" data-i18n="nav.about">À propos</a></li>
             <li><a href="/contact" <%- current('/contact') %> data-i18n="nav.contact">Contact</a></li>
         </ul>
         <% } %>
@@ -45,9 +43,7 @@
     <% if (!isBooking) { %>
     <div class="site-nav__menu" id="navMenu" hidden>
         <ul>
-            <li><a href="/#rooms" data-i18n="nav.rooms">Chambres</a></li>
             <li><a href="/restaurant-bar" <%- current('/restaurant-bar') %> data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
-            <li><a href="/#about" data-i18n="nav.about">À propos</a></li>
             <li><a href="/contact" <%- current('/contact') %> data-i18n="nav.contact">Contact</a></li>
         </ul>
         <div class="site-nav__actions">
