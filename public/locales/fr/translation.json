@@ -75,14 +75,15 @@
       "messageShort": "Le message doit contenir au moins 10 caractères",
       "messageLong": "Le message ne doit pas dépasser 5000 caractères",
       "verification": "Erreur de vérification. Veuillez réessayer."
-    }
+    },
+    "mapTitle": "Carte : Hôtel Le Process à N'Djamena"
   },
   "navbar": {
     "hotelName": "Hôtel Le Process"
   },
   "hero": {
     "slide1": {
-      "title": "Passez vos vacances",
+      "title": "Hôtel à N'Djamena",
       "subtitle": "Votre refuge de confort et de sérénité",
       "discoverMore": "Découvrir plus",
       "contactUs": "Contactez-nous"
@@ -120,7 +121,7 @@
   "about": {
     "title": "Hôtel Le Process",
     "description": "Bienvenue à l'Hôtel Le Process, votre destination de choix pour le confort au cœur de N'Djamena. Notre établissement offre un service attentionné et personnalisé afin de rendre votre séjour inoubliable. Que vous voyagiez pour affaires ou pour le repos, notre équipe dévouée veille à votre bien-être à chaque instant. Avec ses chambres spacieuses, son atmosphère accueillante et ses options de restauration raffinées, l'Hôtel Le Process à N'Djamena vous promet une expérience hôtelière authentique, harmonieuse et pleine de chaleur.",
-    "button": "À propos de nous"
+    "gettingHere": "Comment venir"
   },
   "stats": {
     "guestsServed": "Clients servis",
@@ -379,7 +380,9 @@
     "nextItem": "Élément suivant",
     "review": "Avis",
     "previousSlide": "Photo précédente",
-    "nextSlide": "Photo suivante"
+    "nextSlide": "Photo suivante",
+    "skip": "Aller au contenu",
+    "callHotel": "Appeler l'hôtel au +235 66 42 51 69"
   },
   "privacy": {
     "formNote": "Vos informations servent uniquement à traiter votre demande."
@@ -401,7 +404,10 @@
     "concierge": "Conciergerie",
     "linksTitle": "Liens rapides",
     "rights": "Tous droits réservés.",
-    "developedBy": "Développé par"
+    "developedBy": "Développé par",
+    "gettingHere": "Accès et transfert",
+    "faq": "Questions fréquentes",
+    "airbnb": "Voir sur Airbnb"
   },
   "progress": {
     "selectRoom": "SÉLECTIONNER LA CHAMBRE",
@@ -721,5 +727,29 @@
     "bedroom": "Chambre",
     "bathroom": "Toilettes",
     "none": "Aucun équipement indiqué"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page demandée n’existe pas ou a été déplacée.",
+    "home": "Retour à l’accueil"
+  },
+  "alt": {
+    "welcome": "Accueil de l'Hôtel Le Process, avec une carte du Tchad en bois au mur",
+    "building": "Bâtiment de l'Hôtel Le Process à N'Djamena",
+    "reception": "Réception de l'Hôtel Le Process",
+    "deluxe": "Chambre Deluxe de l'Hôtel Le Process",
+    "standard": "Chambre Standard de l'Hôtel Le Process",
+    "exterior": "L'Hôtel Le Process vu de l'extérieur",
+    "breakfast": "Petit-déjeuner servi à l'Hôtel Le Process",
+    "dining": "Salle du restaurant de l'Hôtel Le Process",
+    "bar": "Bar de l'Hôtel Le Process",
+    "dessert": "Assiette de dessert du restaurant",
+    "table": "Table dressée au restaurant de l'hôtel",
+    "ennedi": "Massif de l'Ennedi, au Tchad",
+    "zakouma": "Parc national de Zakouma, au Tchad",
+    "lakeChad": "Le lac Tchad",
+    "dance": "Danse traditionnelle au Tchad",
+    "chebe": "Poudre de chebe, soin traditionnel des cheveux",
+    "gumArabic": "Production de gomme arabique au Tchad"
   }
 }

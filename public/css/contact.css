@@ -782,3 +782,15 @@ main {
     transform: translateY(0);
   }
 }
+
+/* Lets the cards shrink on very small phones */
+.contact-grid,
+.contact-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 360px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

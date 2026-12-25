@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
     window.trackEvent?.('Booking', 'Check Availability', `${checkIn} to ${checkOut}, ${guests} guests`);
     let answered = false;
     try {
-      const response = await fetch(`/BookNow?${new URLSearchParams({ checkIn, checkOut, adults: guests })}`);
+      const response = await fetch(`${window.bookingPage()}?${new URLSearchParams({ checkIn, checkOut, adults: guests })}`);
       if (!response.ok) throw new Error(response.status);
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (current !== request) return; // the guest has changed the stay again

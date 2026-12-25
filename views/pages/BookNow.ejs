@@ -3,7 +3,7 @@
 <head>
     <%- include("../partials/head") %>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
     <link rel="stylesheet" href="/css/flatpickr.css?v=20261227">
     <link rel="stylesheet" href="/css/rooms.css?v=20261229">
 </head>
@@ -39,7 +39,7 @@
 <body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
-    <main>
+    <main id="main">
         <header class="rooms-head">
             <h1 data-i18n="bookNow.pageTitle">Chambres</h1>
             <p>Hôtel Le Process, N'Djamena</p>
@@ -145,9 +145,9 @@
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
-    <script src="/js/lib/utils.js?v=20261225"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/fr.js"></script>
+    <script src="/js/lib/utils.js?v=20261230"></script>
     <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
     <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
@@ -156,10 +156,10 @@
         window.defaultCheckIn = '<%= defaultCheckIn %>';
         window.defaultCheckOut = '<%= defaultCheckOut %>';
     </script>
-    <script src="/js/pages/bookNow.js?v=20261229"></script>
+    <script src="/js/pages/bookNow.js?v=20261230"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261229"></script>
+    <script src="/js/i18n-client.js?v=20261230"></script>
 </body>
 </html>

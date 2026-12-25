@@ -19,14 +19,9 @@
   `;
   document.head.appendChild(style);
   
-  // ?lang=fr|en (advertised to search engines) wins over the saved choice
+  // Public pages have one address per language, which decides. Booking steps use the saved choice.
   function initialLanguage() {
-    const requested = new URLSearchParams(window.location.search).get('lang');
-    if (requested === 'fr' || requested === 'en') {
-      localStorage.setItem('language', requested);
-      return requested;
-    }
-    return localStorage.getItem('language') || 'fr';
+    return window.pageLanguage || localStorage.getItem('language') || 'fr';
   }
 
   // Initialize i18next with optimizations
@@ -37,7 +32,7 @@
       fallbackLng: 'fr',
       debug: false,
       backend: {
-        loadPath: '/locales/{{lng}}/translation.json?v=20261229'
+        loadPath: '/locales/{{lng}}/translation.json?v=20261230'
       },
       // Performance settings
       load: 'languageOnly',
@@ -207,7 +202,14 @@
   // Optimized language change handler
   function changeLanguage(lng) {
     if (lng === i18next.language) return;
-    
+
+    // This page exists at its own address in the other language
+    if (window.pageAddresses) {
+      localStorage.setItem('language', lng);
+      window.location.href = window.pageAddresses[lng] + window.location.search + window.location.hash;
+      return;
+    }
+
     i18next.changeLanguage(lng, function(err, t) {
       if (err) {
         console.error('Language change error:', err);

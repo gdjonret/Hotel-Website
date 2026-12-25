@@ -280,11 +280,6 @@ img {
     transform: scale(1.05);
 }
 
-/* Privacy page: both languages are in the page, the chosen one is shown */
-html[lang="en"] [data-lang-block="fr"],
-html:not([lang="en"]) [data-lang-block="en"] {
-  display: none;
-}
 
 .privacy-page {
   max-width: 760px;

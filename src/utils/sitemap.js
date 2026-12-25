@@ -1,45 +1,16 @@
 /**
- * Sitemap Generator for Hotel Le Process
- * Generates XML sitemap for search engines
+ * Sitemap: every public page in both languages, each pointing to its translation
  */
-
 const env = require('./env');
+const pages = require('../content/pages');
 
 function generateSitemap() {
-  const baseUrl = env.SITE_URL;
-  const currentDate = new Date().toISOString().split('T')[0];
-  
-  // Define all pages with their priority and change frequency
-  const pages = [
-    { url: '/', changefreq: 'daily', priority: '1.0' },
-    { url: '/BookNow', changefreq: 'daily', priority: '0.9' },
-    { url: '/discover-chad', changefreq: 'weekly', priority: '0.8' },
-    { url: '/contact', changefreq: 'monthly', priority: '0.7' },
-    { url: '/restaurant-bar', changefreq: 'weekly', priority: '0.8' },
-    { url: '/privacy', changefreq: 'yearly', priority: '0.2' },
-  ];
-
-  let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n';
-  sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n';
-  sitemap += '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
-
-  pages.forEach(page => {
-    sitemap += '  <url>\n';
-    sitemap += `    <loc>${baseUrl}${page.url}</loc>\n`;
-    sitemap += `    <changefreq>${page.changefreq}</changefreq>\n`;
-    sitemap += `    <priority>${page.priority}</priority>\n`;
-    
-    // Add alternate language versions (French)
-    sitemap += `    <xhtml:link rel="alternate" hreflang="fr" href="${baseUrl}${page.url}?lang=fr"/>\n`;
-    sitemap += `    <xhtml:link rel="alternate" hreflang="en" href="${baseUrl}${page.url}?lang=en"/>\n`;
-    sitemap += `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${page.url}"/>\n`;
-    
-    sitemap += '  </url>\n';
-  });
-
-  sitemap += '</urlset>';
-  
-  return sitemap;
+  const site = env.SITE_URL;
+  const links = page => [['fr', page.fr], ['en', page.en], ['x-default', page.fr]]
+    .map(([lang, path]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${site}${path}"/>\n`).join('');
+  const urls = pages.flatMap(page => [page.fr, page.en].map(path =>
+    `  <url>\n    <loc>${site}${path}</loc>\n${links(page)}  </url>\n`)).join('');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}</urlset>`;
 }
 
 module.exports = { generateSitemap };

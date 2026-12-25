@@ -2,13 +2,13 @@
 <html lang="fr">
 <head>
   <%- include("../partials/head") %>
-  <link rel="stylesheet" href="/css/contact.css?v=20261225">
-  <script src="https://www.google.com/recaptcha/api.js?render=<%= process.env.RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' %>"></script>
+  <link rel="stylesheet" href="/css/contact.css?v=20261230">
+  <script async src="https://www.google.com/recaptcha/api.js?render=<%= process.env.RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' %>"></script>
 </head>
 <body>
   <%- include("../partials/navbar.ejs") %>
 
-  <main>
+  <main id="main">
     <% if (typeof error !== 'undefined' && error) { %>
       <section class="contact-alert" role="alert">
         <div class="container">
@@ -116,7 +116,7 @@
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              title="Map showing Hôtel Le Process located in N'Djamena"></iframe>
+              data-i18n="[title]contact.mapTitle" title="Carte : Hôtel Le Process à N'Djamena"></iframe>
             <div class="map-info">
               <span class="map-badge" data-i18n="contact.mapBadge">Localisation de l'hôtel</span>
               <p class="map-address">Quartier Dembé · BP 4553, N'Djamena</p>
@@ -135,11 +135,9 @@
 
   <%- include("../partials/footer.ejs") %>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-  <script src="/js/i18n-client.js?v=20261229"></script>
+  <script src="/js/i18n-client.js?v=20261230"></script>
   <script>
     // Record form load time for spam detection
     const formLoadTime = Date.now();

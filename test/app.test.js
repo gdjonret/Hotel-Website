@@ -178,3 +178,70 @@ test('restaurant page texts match the French translations and exist in English',
     assert.equal(typeof lookup(en, key), 'string', `${key} is missing in English`);
   }
 });
+
+
+const publicPages = require('../src/content/pages');
+const roomList = [
+  { id: 1, name: 'Deluxe Room', capacity: 2, baseRate: 25000, images: '[]', amenitiesJson: '{"equipment":["Air conditioning"]}' },
+  { id: 2, name: 'STANDARD SINGLE ', capacity: 2, baseRate: 20000, images: '[]' }
+];
+const plain = (text) => text.replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+
+test('every public page is complete for search engines in both languages', async (t) => {
+  t.mock.method(axios, 'get', async () => ({ data: roomList }));
+  const site = 'https://www.hotel-leprocess.com';
+  const seen = new Set();
+  for (const page of publicPages) {
+    for (const lang of ['fr', 'en']) {
+      const address = page[lang];
+      const { text } = await request(app).get(address).expect(200);
+      const [title, description] = page.text[lang];
+      assert.ok(title.length <= 60 && description.length <= 160, `${address} title or description too long`);
+      assert.ok(!seen.has(title) && seen.add(title), `${address} repeats a title`);
+      assert.match(text, new RegExp(`<html lang="${lang}"`));
+      assert.equal(plain(text.match(/<title>([^<]*)/)[1]), title);
+      for (const tag of [`rel="canonical" href="${site}${address}"`, `hreflang="fr" href="${site}${page.fr}"`, `hreflang="en" href="${site}${page.en}"`, `property="og:url" content="${site}${address}"`]) {
+        assert.equal(text.split(tag).length, 2, `${address} needs ${tag} once`);
+      }
+      assert.equal((text.match(/<h1/g) || []).length, 1, `${address} needs one main title`);
+      assert.equal((text.match(/id="main"/g) || []).length, 1, `${address} needs one main part`);
+      const [data] = [...text.matchAll(/<script type="application\/ld\+json">([^<]*)</g)].map((match) => JSON.parse(match[1]));
+      assert.equal(data['@graph'][0].geo.latitude, 12.1063747);
+      for (const [, link] of text.matchAll(/<(?:a|form)\s[^<>]*?(?:href|action)="(\/[^"#?]*)/g)) {
+        const target = publicPages.find((item) => item.fr === link || item.en === link);
+        assert.equal(target?.[lang], link, `${address} links to ${link}`);
+      }
+    }
+  }
+});
+
+test('English pages are sent in English', async (t) => {
+  t.mock.method(axios, 'get', async () => ({ data: roomList }));
+  const en = require('../public/locales/en/translation.json');
+  for (const page of publicPages) {
+    const { text } = await request(app).get(page.en).expect(200);
+    for (const [, tag, key, shown] of text.matchAll(/(<[a-z0-9]+\s[^<>]*?data-i18n="([^"[]+)"[^<>]*>)([^<]*)/g)) {
+      const count = tag.match(/data-i18n-count="(\d+)"/)?.[1];
+      const lookup = (name) => name.split('.').reduce((node, part) => node?.[part], en);
+      const expected = (count && lookup(`${key}_${count === '1' ? 'one' : 'other'}`)) || lookup(key);
+      assert.equal(typeof expected, 'string', `${key} missing in English`);
+      assert.equal(plain(/^<textarea/.test(tag) ? tag.match(/placeholder="([^"]*)"/)[1] : shown), expected.replaceAll('{{count}}', count).trim(), `${page.en} ${key}`);
+    }
+  }
+  const missing = await request(app).get('/en/nothing').set('Accept', 'text/html').expect(404);
+  assert.match(missing.text, /Page not found/);
+});
+
+test('old and mistyped addresses lead to the one right address', async () => {
+  for (const [from, to] of [['/?lang=en', '/en'], ['/contact?lang=fr', '/contact'], ['/BookNow?lang=en&adults=2', '/en/BookNow?adults=2'], ['/contact/', '/contact'], ['/booknow', '/BookNow'], ['/en/', '/en']]) {
+    await request(app).get(from).expect(301).expect('Location', to);
+  }
+  await request(app).get('/Signin').expect(404);
+  const { text } = await request(app).get('/sitemap.xml').expect(200);
+  assert.equal(text.match(/<loc>/g).length, publicPages.length * 2);
+});
+
+test('room pages still work when the booking system does not answer', async (t) => {
+  t.mock.method(axios, 'get', async () => { throw new Error('down'); });
+  await request(app).get('/chambres/deluxe').expect(200);
+});

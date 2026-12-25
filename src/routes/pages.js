@@ -3,6 +3,8 @@ const axios = require('axios');
 const router = express.Router();
 const { generateSitemap } = require('../utils/sitemap');
 const env = require('../utils/env');
+const { getRoomTypes } = require('../services/roomTypes');
+const info = require('../content/info');
 
 function requireAdmin(req, res, next) {
     if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD) {
@@ -137,11 +139,6 @@ router.get("/confirmation", (req, res) => {
     res.render("pages/confirmation");
 });
 
-// Signin page route
-router.get("/Signin", (req, res) => {
-    res.render("pages/Signin");
-});
-
 // Discover Chad page route
 router.get("/discover-chad", (req, res) => {
     res.render("pages/discover-chad");
@@ -150,6 +147,27 @@ router.get("/discover-chad", (req, res) => {
 // Restaurant & Bar page route
 router.get("/restaurant-bar", (req, res) => {
     res.render("pages/restaurant-bar");
+});
+
+// One page per room, with its photos and current price
+const roomPhotos = {
+    standard: ['room1', 'room2', 'room3', 'room4'].map(name => `/images/rooms/Standard/${name}.jpg`),
+    // room5.jpg is left out: it is a collage of the others
+    deluxe: ['room', 'room1', 'room2', 'room3', 'room4', 'room6'].map(name => `/images/rooms/Deluxe/${name}.jpg`)
+};
+for (const kind of Object.keys(roomPhotos)) {
+    router.get(`/chambres/${kind}`, async (req, res) => {
+        const room = (await getRoomTypes()).find(type => String(type.name).toLowerCase().includes(kind));
+        res.render("pages/room", { kind, photos: roomPhotos[kind], price: Number(room?.baseRate) || null, capacity: Number(room?.capacity) || 2 });
+    });
+}
+
+// Information pages
+router.get("/acces", (req, res) => {
+    res.render("pages/info", { page: info.acces[res.locals.lang], isFaq: false });
+});
+router.get("/questions-frequentes", (req, res) => {
+    res.render("pages/info", { page: info.faq[res.locals.lang], isFaq: true });
 });
 
 // Contact page route

@@ -4,6 +4,7 @@
   const isBooking = ['/booknow', '/guestdetails', '/checkout', '/confirmation'].includes(navPath);
   const current = path => navPath === path ? 'aria-current="page"' : '';
 %>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
 <nav class="site-nav <%= isBooking ? 'site-nav--booking' : '' %>" id="siteNav" aria-label="Navigation">
     <div class="site-nav__bar">
         <a class="site-nav__logo" href="/" data-i18n="navbar.hotelName">Hôtel Le Process</a>
@@ -17,14 +18,14 @@
         </ul>
         <% } %>
 
-        <a class="site-nav__phone" href="tel:+23566425169">
+        <a class="site-nav__phone" href="tel:+23566425169" data-i18n="[aria-label]a11y.callHotel" aria-label="Appeler l'hôtel au +235 66 42 51 69">
             <i class="fas fa-phone" aria-hidden="true"></i>
             <% if (isBooking) { %><span class="site-nav__help" data-i18n="nav.help">Besoin d'aide ?</span><% } %>
             <span class="site-nav__number">+235 66 42 51 69</span>
         </a>
 
         <details class="site-nav__lang">
-            <summary><span class="visually-hidden" data-i18n="nav.language">Langue</span> <span id="navCurrentLang">FR</span> <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+            <summary><span class="visually-hidden" data-i18n="nav.language">Langue</span> <span id="navCurrentLang"><%= lang.toUpperCase() %></span> <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
             <div class="site-nav__lang-list">
                 <button type="button" class="language-chip" data-lang="fr" lang="fr">Français</button>
                 <button type="button" class="language-chip" data-lang="en" lang="en">English</button>
@@ -62,6 +63,7 @@
     <% } %>
 </nav>
 <div class="site-nav-spacer"></div>
+<% if (['/guestdetails', '/checkout', '/confirmation'].includes(navPath)) { %><span id="main"></span><% } %>
 
 <script>
 (function () {

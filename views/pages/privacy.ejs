@@ -6,8 +6,9 @@
 <body>
   <%- include("../partials/navbar.ejs") %>
 
-  <main class="container privacy-page">
-    <article lang="fr" data-lang-block="fr">
+  <main id="main" class="container privacy-page">
+    <% if (lang === 'fr') { %>
+    <article lang="fr">
       <h1>Confidentialité</h1>
       <p>Voici comment l’Hôtel Le Process, à N’Djamena, utilise les informations que vous nous confiez sur ce site.</p>
       <h2>Quelles informations nous recueillons</h2>
@@ -42,7 +43,8 @@
         <li>Vous pouvez nous demander de consulter, corriger ou supprimer vos informations en écrivant à <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
       </ul>
     </article>
-    <article lang="en" data-lang-block="en">
+    <% } else { %>
+    <article lang="en">
       <h1>Privacy</h1>
       <p>This is how Hôtel Le Process, in N’Djamena, uses the information you give us on this website.</p>
       <h2>What we collect</h2>
@@ -77,12 +79,13 @@
         <li>You can ask to see, correct or delete your information by writing to <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
       </ul>
     </article>
+    <% } %>
   </main>
 
   <%- include("../partials/footer.ejs") %>
 
   <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-  <script src="/js/i18n-client.js?v=20261229"></script>
+  <script src="/js/i18n-client.js?v=20261230"></script>
 </body>
 </html>

@@ -1,0 +1,33 @@
+<title><%= seo.title %></title>
+<% if (seo.description) { %><meta name="description" content="<%= seo.description %>">
+<% } %><meta name="robots" content="<%= seo.robots %>">
+<% if (addresses) { %>
+<link rel="canonical" href="<%= seo.canonical %>">
+<link rel="alternate" hreflang="fr" href="<%= siteUrl + addresses.fr %>">
+<link rel="alternate" hreflang="en" href="<%= siteUrl + addresses.en %>">
+<link rel="alternate" hreflang="x-default" href="<%= siteUrl + addresses.fr %>">
+<%# Title, text and picture shown when the page is shared on WhatsApp, Facebook, etc. %>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hôtel Le Process">
+<meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'fr_FR' %>">
+<meta property="og:url" content="<%= seo.canonical %>">
+<meta property="og:title" content="<%= seo.title %>">
+<meta property="og:description" content="<%= seo.description %>">
+<meta property="og:image" content="<%= siteUrl %><%= locals.shareImage || '/images/hotel-share.jpg' %>">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // The address decides the language. A visitor who chose English before is taken to the English page.
+  window.pageAddresses = <%- JSON.stringify(addresses) %>;
+  window.pageLanguage = '<%= lang %>';
+  try {
+    if (window.pageLanguage === 'en') localStorage.setItem('language', 'en');
+    <% if (followSavedLanguage) { %>else if (localStorage.getItem('language') === 'en') location.replace(window.pageAddresses.en + location.search + location.hash);<% } %>
+  } catch (_) {}
+</script>
+<script type="application/ld+json"><%- structured.toJson(structuredData.concat(locals.pageData || [])) %></script>
+<% } %>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap">

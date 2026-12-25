@@ -1,0 +1,43 @@
+<% const pageData = isFaq ? [structured.faq(page.sections)] : []; %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include("../partials/head", { pageData }) %>
+    <%- include("../partials/cream-styles") %>
+</head>
+<body>
+    <%- include("../partials/navbar.ejs") %>
+
+    <main class="restaurant" id="main">
+        <section class="rb-hero">
+            <div class="rb-frame rb-frame--tinted">
+                <div class="rb-frame-inner">
+                    <h1><%= page.title %> <em><%= page.accent %></em></h1>
+                    <p><%= page.subtitle %></p>
+                    <div class="rb-actions">
+                        <% page.actions.forEach(([label, link], i) => { %>
+                        <a href="<%= link %>" class="rb-button<%= i ? ' rb-button--outline' : '' %>"<%- link.startsWith('https') ? ' target="_blank" rel="noopener"' : '' %>><%= label %></a>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-body page-list">
+            <% page.sections.forEach((section) => { %>
+            <section>
+                <h2><%= section.title %></h2>
+                <div class="page-text">
+                    <% section.text.forEach((paragraph) => { %><p><%= paragraph %></p>
+                    <% }) %>
+                    <% if (section.link) { %><p><a href="<%= section.link[1] %>"><%= section.link[0] %></a></p><% } %>
+                </div>
+            </section>
+            <% }) %>
+        </div>
+    </main>
+
+    <%- include("../partials/footer.ejs") %>
+    <%- include("../partials/language-scripts") %>
+</body>
+</html>

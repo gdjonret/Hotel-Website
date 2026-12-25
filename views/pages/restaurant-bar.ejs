@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <%- include("../partials/head") %>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/restaurant-bar-modern.css?v=20261226">
-</head>
 <%
   // French text is what visitors see before the translations load. Keep it in step
   // with public/locales/fr/translation.json (restaurant.menu.*).
@@ -57,11 +50,23 @@
     { key: 'dinner', name: 'Dîner', time: '18h30 – 22h30' },
     { key: 'bar', name: 'Bar', time: 'jusqu’à tard' },
   ];
+  const own = (key, french) => (lang === 'en' && tr(key)) || french;
+  const pageData = [structured.restaurant({ site: siteUrl, url: seo.canonical, sections: sections.map((section) => ({
+    title: own(section.titleKey, section.title),
+    items: section.items.map((item) => ({ name: own(`${item.key}.name`, item.name), price: item.price })),
+  })) })];
 %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include("../partials/head", { pageData }) %>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Josefin+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/restaurant-bar-modern.css?v=20261230">
+</head>
 <body>
     <%- include("../partials/navbar.ejs") %>
 
-    <main class="restaurant">
+    <main class="restaurant" id="main">
         <section class="rb-hero">
             <div class="rb-frame rb-frame--tinted">
                 <div class="rb-frame-inner">
@@ -121,10 +126,8 @@
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261229"></script>
+    <script src="/js/i18n-client.js?v=20261230"></script>
 </body>
 </html>

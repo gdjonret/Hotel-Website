@@ -8,6 +8,8 @@ const { rateLimit } = require('express-rate-limit');
 
 // Import utilities
 const env = require('./src/utils/env');
+const { findPage, toEnglish, translate } = require('./src/utils/localize');
+const structured = require('./src/utils/structuredData');
 
 // Import middleware
 const { requestLogger, errorLogger, morganLogger } = require('./src/middleware/requestLogger');
@@ -60,23 +62,46 @@ app.use(express.static(path.join(__dirname, 'public'), {
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(express.json({ limit: '100kb' }));
 
-const seoByPath = {
-  '/': { title: "Hôtel Le Process N'Djamena | Réservation officielle", description: "Réservez votre séjour à l’Hôtel Le Process à N’Djamena : chambres confortables, restaurant, Wi-Fi et accueil personnalisé." },
-  '/BookNow': { title: 'Réserver une chambre | Hôtel Le Process', description: 'Consultez les chambres et tarifs disponibles à l’Hôtel Le Process à N’Djamena.' },
-  '/discover-chad': { title: 'Découvrir le Tchad | Hôtel Le Process', description: 'Préparez votre séjour et découvrez les sites, paysages et traditions du Tchad.' },
-  '/restaurant-bar': { title: 'Restaurant et bar | Hôtel Le Process', description: 'Découvrez le restaurant et le bar de l’Hôtel Le Process à N’Djamena.' },
-  '/privacy': { title: 'Confidentialité | Hôtel Le Process', description: 'Comment l’Hôtel Le Process utilise et protège vos informations personnelles.' },
-  '/contact': { title: 'Contact | Hôtel Le Process', description: 'Contactez l’Hôtel Le Process à N’Djamena pour toute question sur votre séjour.' }
-};
+// Each public page has a French address and an English one under /en. Requests for the English
+// address use the same route as the French page; toEnglish() then fills in the English texts.
 app.use((req, res, next) => {
-  res.locals.siteUrl = env.SITE_URL;
-  res.locals.currentPath = req.path;
-  const publicSeo = seoByPath[req.path];
-  res.locals.seo = publicSeo ? {
-    ...publicSeo,
-    canonical: `${env.SITE_URL}${req.path === '/' ? '/' : req.path}`,
-    robots: 'index,follow'
-  } : { title: 'Hôtel Le Process', description: '', canonical: '', robots: 'noindex,nofollow' };
+  const query = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+  const found = findPage(req.path);
+  let lang = found ? found.lang : /^\/en(\/|$)/i.test(req.path) ? 'en' : 'fr';
+
+  if (found && ['GET', 'HEAD'].includes(req.method)) {
+    // One address per page: old ?lang= links, other capitals and a final slash all lead to it
+    const asked = new URLSearchParams(query);
+    if (['fr', 'en'].includes(asked.get('lang'))) lang = asked.get('lang');
+    asked.delete('lang');
+    if (req.path !== found.page[lang] || /[?&]lang=/.test(query)) {
+      return res.redirect(301, found.page[lang] + (asked.size ? `?${asked}` : ''));
+    }
+  }
+
+  const { page } = found || {};
+  if (page) req.url = page.fr + query;
+  const site = env.SITE_URL;
+  const [title, description] = page ? page.text[lang] : ['Hôtel Le Process', ''];
+  Object.assign(res.locals, {
+    siteUrl: site,
+    lang,
+    currentPath: page ? page.fr : req.path,
+    addresses: page ? { fr: page.fr, en: page.en } : null,
+    followSavedLanguage: Boolean(page) && req.method === 'GET',
+    tr: key => translate(lang, key),
+    structured,
+    seo: { title, description, canonical: page ? site + page[lang] : '', robots: page ? 'index,follow,max-image-preview:large' : 'noindex,nofollow' },
+    structuredData: page ? [
+      structured.hotel(site, lang),
+      ...(page.fr === '/' ? [] : [structured.breadcrumb(site + (lang === 'en' ? '/en' : '/'), title.split(' | ')[0], site + page[lang])])
+    ] : []
+  });
+
+  if (lang === 'en') {
+    const render = res.render.bind(res);
+    res.render = (view, options) => render(view, options, (error, html) => (error ? next(error) : res.send(toEnglish(html))));
+  }
   next();
 });
 

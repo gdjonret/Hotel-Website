@@ -75,14 +75,15 @@
       "messageShort": "Message must be at least 10 characters",
       "messageLong": "Message must be 5000 characters or fewer",
       "verification": "Verification error. Please try again."
-    }
+    },
+    "mapTitle": "Map: Hotel Le Process in N'Djamena"
   },
   "navbar": {
     "hotelName": "Hotel Le Process"
   },
   "hero": {
     "slide1": {
-      "title": "Spend your holiday",
+      "title": "Hotel in N'Djamena",
       "subtitle": "Your haven of comfort and serenity",
       "discoverMore": "Discover More",
       "contactUs": "Contact Us"
@@ -120,7 +121,7 @@
   "about": {
     "title": "Hotel Le Process",
     "description": "Welcome to Hotel Le Process, your preferred destination for comfort in the heart of N'Djamena. Our property delivers attentive, personalized service to make your stay unforgettable. Whether you travel for business or relaxation, our dedicated team looks after your well-being at every moment. With spacious rooms, a welcoming atmosphere, and refined dining options, Hotel Le Process in N'Djamena promises an authentic, harmonious, and genuinely warm hotel experience.",
-    "button": "About Us"
+    "gettingHere": "How to get here"
   },
   "stats": {
     "guestsServed": "Guests Served",
@@ -379,7 +380,9 @@
     "nextItem": "Next item",
     "review": "Review",
     "previousSlide": "Previous photo",
-    "nextSlide": "Next photo"
+    "nextSlide": "Next photo",
+    "skip": "Skip to content",
+    "callHotel": "Call the hotel on +235 66 42 51 69"
   },
   "privacy": {
     "formNote": "Your details are only used to handle your request."
@@ -401,7 +404,10 @@
     "concierge": "Concierge",
     "linksTitle": "Quick Links",
     "rights": "All rights reserved.",
-    "developedBy": "Developed by"
+    "developedBy": "Developed by",
+    "gettingHere": "Directions and transfer",
+    "faq": "Common questions",
+    "airbnb": "See on Airbnb"
   },
   "progress": {
     "selectRoom": "SELECT ROOM",
@@ -721,5 +727,29 @@
     "bedroom": "Bedroom",
     "bathroom": "Bathroom",
     "none": "Nothing listed"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "home": "Back to the home page"
+  },
+  "alt": {
+    "welcome": "Reception at Hotel Le Process, with a wooden map of Chad on the wall",
+    "building": "The Hotel Le Process building in N'Djamena",
+    "reception": "Reception at Hotel Le Process",
+    "deluxe": "Deluxe Room at Hotel Le Process",
+    "standard": "Standard Room at Hotel Le Process",
+    "exterior": "Hotel Le Process seen from outside",
+    "breakfast": "Breakfast served at Hotel Le Process",
+    "dining": "Dining room at Hotel Le Process",
+    "bar": "The bar at Hotel Le Process",
+    "dessert": "Dessert plate from the restaurant",
+    "table": "Table set in the hotel restaurant",
+    "ennedi": "The Ennedi Massif in Chad",
+    "zakouma": "Zakouma National Park in Chad",
+    "lakeChad": "Lake Chad",
+    "dance": "Traditional dance in Chad",
+    "chebe": "Chebe powder, a traditional hair treatment",
+    "gumArabic": "Gum arabic production in Chad"
   }
 }

@@ -7,6 +7,9 @@
     return window.i18next?.isInitialized ? window.i18next.t(key, options) : '';
   };
 
+  // Address of the booking page in the page's language
+  window.bookingPage = () => (window.pageLanguage === 'en' ? '/en/BookNow' : '/BookNow');
+
   // Run now if translations are ready, and again after every language change
   window.onLanguage = function onLanguage(callback) {
     document.addEventListener('i18n:updated', callback);

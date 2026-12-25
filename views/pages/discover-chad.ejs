@@ -8,6 +8,7 @@
 <body>
     <%- include("../partials/navbar.ejs") %>
 
+    <main id="main">
     <!-- Hero Section -->
     <section class="hero-section" style="background-image: url('/images/chad/Sahara.jpg');">
         <div class="hero-content">
@@ -24,7 +25,7 @@
                 <div class="col-md-4">
                     <div class="destination-card">
                         <div class="destination-image">
-                            <img src="/images/chad/Ennedi.jpg" alt="Ennedi Massif">
+                            <img src="/images/chad/Ennedi.jpg" data-i18n="[alt]alt.ennedi" alt="Massif de l'Ennedi, au Tchad" loading="lazy">
                         </div>
                         <div class="destination-content">
                             <h3 data-i18n="discoverChad.ennedi.title">Massif de l'Ennedi</h3>
@@ -38,7 +39,7 @@
                 <div class="col-md-4">
                     <div class="destination-card">
                         <div class="destination-image">
-                            <img src="/images/chad/Zakouma.jpg" alt="Zakouma National Park">
+                            <img src="/images/chad/Zakouma.jpg" data-i18n="[alt]alt.zakouma" alt="Parc national de Zakouma, au Tchad" loading="lazy">
                         </div>
                         <div class="destination-content">
                             <h3 data-i18n="discoverChad.zakouma.title">Parc national de Zakouma</h3>
@@ -52,7 +53,7 @@
                 <div class="col-md-4">
                     <div class="destination-card">
                         <div class="destination-image">
-                            <img src="/images/chad/Lake-Chad.jpg" alt="Lake Chad">
+                            <img src="/images/chad/Lake-Chad.jpg" data-i18n="[alt]alt.lakeChad" alt="Le lac Tchad" loading="lazy">
                         </div>
                         <div class="destination-content">
                             <h3 data-i18n="discoverChad.lakeChad.title">Lac Tchad</h3>
@@ -83,7 +84,7 @@
                 <div class="col-md-4">
                     <div class="gallery-item">
                         <a href="https://kumakonda.com/nomads-wodaabe-of-chad/" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chad/Traditional-Dance.jpg" alt="Traditional Dance">
+                            <img src="/images/chad/Traditional-Dance.jpg" data-i18n="[alt]alt.dance" alt="Danse traditionnelle au Tchad" loading="lazy">
                             <div class="gallery-caption" data-i18n="discoverChad.gallery.dance">Spectacle de danse traditionnelle</div>
                         </a>
                     </div>
@@ -91,7 +92,7 @@
                 <div class="col-md-4">
                     <div class="gallery-item">
                         <a href="https://youtu.be/QfGaX7aNdVU?si=NcPCMdBgROE7v1X1" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chebe.jpg" alt="Local Market">
+                            <img src="/images/chebe.jpg" data-i18n="[alt]alt.chebe" alt="Poudre de chebe, soin traditionnel des cheveux" loading="lazy">
                             <div class="gallery-caption" data-i18n="discoverChad.gallery.market">Poudre de chebe pour les cheveux</div>
                         </a>
                     </div>
@@ -99,7 +100,7 @@
                 <div class="col-md-4">
                     <div class="gallery-item">
                         <a href="https://agri4africa.com/unlocking-the-secrets-of-gum-arabic-a-journey-from-the-african-savannah-to-the-global-market/" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chad/Gum-arabic.jpg" alt="Gum Arabic Production">
+                            <img src="/images/chad/Gum-arabic.jpg" data-i18n="[alt]alt.gumArabic" alt="Production de gomme arabique au Tchad" loading="lazy">
                             <div class="gallery-caption" data-i18n="discoverChad.gallery.gumArabic">Production traditionnelle de gomme arabique</div>
                         </a>
                     </div>
@@ -108,14 +109,14 @@
         </div>
     </section>
 
+    </main>
+
     <%- include("../partials/footer.ejs") %>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261229"></script>
+    <script src="/js/i18n-client.js?v=20261230"></script>
 </body>
 </html>

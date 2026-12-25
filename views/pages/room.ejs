@@ -1,0 +1,65 @@
+<%
+  const en = lang === 'en';
+  const other = kind === 'deluxe' ? 'standard' : 'deluxe';
+  const name = tr(`roomNames.${kind}`);
+  const amenities = ['air_conditioning', 'free_wifi', 'television', 'work_desk', 'eau_chaude', 'serviettes_et_draps', 'savon_et_papier_toilette', 'n_24_hour_reception']
+    .map((key) => tr(`amenityNames.${key}`)).filter(Boolean);
+  const amount = (value) => value.toLocaleString(en ? 'en-US' : 'fr-FR');
+  const pageData = [structured.room({
+    site: siteUrl, url: seo.canonical, name: `${name} – Hôtel Le Process`, description: seo.description, photos, amenities, price, capacity
+  })];
+%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <%- include("../partials/head", { pageData, shareImage: photos[0] }) %>
+    <%- include("../partials/cream-styles") %>
+</head>
+<body>
+    <%- include("../partials/navbar.ejs") %>
+
+    <main class="restaurant" id="main">
+        <section class="rb-hero">
+            <div class="rb-frame rb-frame--tinted">
+                <div class="rb-frame-inner">
+                    <h1><% if (en) { %><%= name.replace(' Room', '') %> <em>Room</em><% } else { %>Chambre <em><%= name.replace('Chambre ', '') %></em><% } %></h1>
+                    <p><%= tr(`bookNow.${kind}Description`) %></p>
+                    <% if (price) { %><p class="page-price"><strong><%= amount(price) %> FCFA</strong> <%= tr('bookNow.perNightLong') %></p><% } %>
+                    <div class="rb-actions">
+                        <a href="/BookNow" class="rb-button"><%= tr('bookNow.checkAvailability') %></a>
+                        <a href="tel:+23566425169" class="rb-button rb-button--outline"><%= tr('nav.call') %></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-photos<%= photos.length === 4 ? ' page-photos--four' : '' %>">
+            <% photos.forEach((photo, i) => { %>
+            <img src="<%= photo %>" alt="<%= name %>, <%= en ? "Hotel Le Process, N'Djamena, photo" : "Hôtel Le Process, N'Djamena, photo" %> <%= i + 1 %>"<%- i > 1 ? ' loading="lazy"' : '' %>>
+            <% }) %>
+        </div>
+
+        <div class="page-body">
+            <section class="rb-section">
+                <h2><%= en ? 'In the room' : 'Dans la chambre' %></h2>
+                <ul class="rb-list">
+                    <li><span class="rb-name"><%= en ? `Up to ${capacity} ${capacity > 1 ? 'people' : 'person'}` : `Jusqu'à ${capacity} personne${capacity > 1 ? 's' : ''}` %></span></li>
+                    <% amenities.forEach((amenity) => { %>
+                    <li><span class="rb-name"><%= amenity %></span></li>
+                    <% }) %>
+                </ul>
+            </section>
+            <section class="rb-section">
+                <h2><%= en ? 'Good to know' : 'Bon à savoir' %></h2>
+                <div class="page-text">
+                    <p><%= en ? 'Check-in is from 12:00 noon and check-out is by 12:00 noon. You pay on arrival, in cash or by card.' : "Arrivée à partir de 12h00, départ avant 12h00. Vous payez à l'arrivée, en espèces ou par carte." %></p>
+                    <p><a href="/chambres/<%= other %>"><%= en ? 'See the' : 'Voir la' %> <%= tr(`roomNames.${other}`) %></a> · <a href="/acces"><%= tr('about.gettingHere') %></a> · <a href="/questions-frequentes"><%= tr('footer.faq') %></a></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <%- include("../partials/footer.ejs") %>
+    <%- include("../partials/language-scripts") %>
+</body>
+</html>

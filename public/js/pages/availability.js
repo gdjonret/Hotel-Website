@@ -72,6 +72,6 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     window.saveBookingState({ checkIn, checkOut, adults: adults.value });
-    window.location.href = `/BookNow?${new URLSearchParams({ checkIn, checkOut, adults: adults.value })}`;
+    window.location.href = `${window.bookingPage()}?${new URLSearchParams({ checkIn, checkOut, adults: adults.value })}`;
   });
 });
