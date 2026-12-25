@@ -1,44 +1,12 @@
 // public/js/index.js
 // -------------------------------------------------------------
-// Shared init for all pages: navbar behavior + slideshow + carousels
+// Shared init for all pages: contact link + slideshow + carousels
 // -------------------------------------------------------------
 
 /* =========================
-   NAVBAR (from navbar.js)
+   CONTACT LINK
    ========================= */
    document.addEventListener('DOMContentLoaded', () => {
-    const navbar = document.querySelector('.navbar-custom');
-    const topBar = document.querySelector('.navbar');
-    let lastScroll = 0;
-  
-    if (navbar && topBar) {
-      window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
-  
-        // Content offset when scrolled
-        if (currentScroll > 50) {
-          document.body.classList.add('scrolled');
-        } else {
-          document.body.classList.remove('scrolled');
-        }
-  
-        // Hide/reveal top bar & style navbar
-        if (currentScroll > lastScroll && currentScroll > 100) {
-          // Scrolling down
-          navbar.classList.add('navbar-scroll');
-          topBar.classList.add('top-bar-hidden');
-        } else if (currentScroll < lastScroll) {
-          // Scrolling up
-          if (currentScroll < 100) {
-            navbar.classList.remove('navbar-scroll');
-            topBar.classList.remove('top-bar-hidden');
-          }
-        }
-  
-        lastScroll = currentScroll;
-      });
-    }
-  
     // Smooth scroll to footer when clicking Contact
     const contactLink = document.querySelector('a[href="#contact"]');
     if (contactLink) {

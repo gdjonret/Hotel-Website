@@ -37,7 +37,7 @@
       fallbackLng: 'fr',
       debug: false,
       backend: {
-        loadPath: '/locales/{{lng}}/translation.json?v=20261226'
+        loadPath: '/locales/{{lng}}/translation.json?v=20261227'
       },
       // Performance settings
       load: 'languageOnly',

@@ -70,6 +70,7 @@ const seoByPath = {
 };
 app.use((req, res, next) => {
   res.locals.siteUrl = env.SITE_URL;
+  res.locals.currentPath = req.path;
   const publicSeo = seoByPath[req.path];
   res.locals.seo = publicSeo ? {
     ...publicSeo,

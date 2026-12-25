@@ -7,7 +7,11 @@
     "bookNow": "Book Now",
     "search": "Search...",
     "restaurantBar": "Restaurant & Bar",
-    "rooms": "Rooms"
+    "rooms": "Rooms",
+    "call": "Call",
+    "directions": "Directions",
+    "help": "Need help?",
+    "language": "Language"
   },
   "contact": {
     "pageTitle": "Contact - Hôtel Le Process",
@@ -74,8 +78,6 @@
     }
   },
   "navbar": {
-    "address": "Quartier Dembé - Bp.4553, N'Djamena",
-    "phone": "+235 66425169/ +235 68100796",
     "hotelName": "Hotel Le Process"
   },
   "hero": {
