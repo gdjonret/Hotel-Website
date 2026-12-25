@@ -2,121 +2,64 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/discover-chad.css?v=20261225">
+    <%- include("../partials/stone-styles") %>
+    <link rel="stylesheet" href="/css/home-stone.css?v=20261225">
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
     <main id="main">
-    <!-- Hero Section -->
-    <section class="hero-section" style="background-image: url('/images/chad/Sahara.jpg');">
-        <div class="hero-content">
-            <h1 data-text="Discover Chad" style="color: #FFD700;" data-i18n="discoverChad.title">Découvrir le Tchad</h1>
-            <p style="color: #FFF;" data-i18n="discoverChad.subtitle">Découvrez la beauté méconnue du cœur de l'Afrique</p>
-        </div>
-    </section>
+        <header class="home-head">
+            <h1 data-i18n="discoverChad.title">Découvrir le Tchad</h1>
+            <p data-i18n="discoverChad.subtitle">Découvrez la beauté méconnue du cœur de l'Afrique</p>
+        </header>
+        <img class="chad-photo" src="/images/chad/Sahara.jpg" alt="" fetchpriority="high">
 
-    <!-- Destinations Section -->
-    <section class="destinations">
-        <div class="container">
-            <div class="row">
-                <!-- Ennedi Massif -->
-                <div class="col-md-4">
-                    <div class="destination-card">
-                        <div class="destination-image">
-                            <img src="/images/chad/Ennedi.jpg" data-i18n="[alt]alt.ennedi" alt="Massif de l'Ennedi, au Tchad" loading="lazy">
-                        </div>
-                        <div class="destination-content">
-                            <h3 data-i18n="discoverChad.ennedi.title">Massif de l'Ennedi</h3>
-                            <p data-i18n="discoverChad.ennedi.description">Explorez les superbes formations rocheuses naturelles et l'art rupestre ancien dans ce site du patrimoine mondial de l'UNESCO.</p>
-                            <a href="https://explore-chad.org/en/the-ennedi-massif/" class="read-more" target="_blank" rel="noopener" data-i18n="discoverChad.ennedi.learnMore">En savoir plus</a>
-                        </div>
+        <section class="home-wrap">
+            <div class="chad-grid">
+                <article class="stay-room chad-card">
+                    <div class="stay-room__photos"><img src="/images/chad/Ennedi.jpg" data-i18n="[alt]alt.ennedi" alt="Massif de l'Ennedi, au Tchad"></div>
+                    <div class="stay-room__body">
+                        <h2 data-i18n="discoverChad.ennedi.title">Massif de l'Ennedi</h2>
+                        <p data-i18n="discoverChad.ennedi.description">Explorez les superbes formations rocheuses naturelles et l'art rupestre ancien dans ce site du patrimoine mondial de l'UNESCO.</p>
+                        <a href="https://explore-chad.org/en/the-ennedi-massif/" target="_blank" rel="noopener noreferrer" data-i18n="discoverChad.ennedi.learnMore">En savoir plus</a>
                     </div>
-                </div>
-
-                <!-- Zakouma National Park -->
-                <div class="col-md-4">
-                    <div class="destination-card">
-                        <div class="destination-image">
-                            <img src="/images/chad/Zakouma.jpg" data-i18n="[alt]alt.zakouma" alt="Parc national de Zakouma, au Tchad" loading="lazy">
-                        </div>
-                        <div class="destination-content">
-                            <h3 data-i18n="discoverChad.zakouma.title">Parc national de Zakouma</h3>
-                            <p data-i18n="discoverChad.zakouma.description">Observez une faune diversifiée comprenant des éléphants, des lions et des centaines d'espèces d'oiseaux dans leur habitat naturel.</p>
-                            <a href="https://www.africanparks.org/the-parks/zakouma" target="_blank" rel="noopener noreferrer" class="read-more" data-i18n="discoverChad.zakouma.learnMore">En savoir plus</a>
-                        </div>
+                </article>
+                <article class="stay-room chad-card">
+                    <div class="stay-room__photos"><img src="/images/chad/Zakouma.jpg" data-i18n="[alt]alt.zakouma" alt="Parc national de Zakouma, au Tchad"></div>
+                    <div class="stay-room__body">
+                        <h2 data-i18n="discoverChad.zakouma.title">Parc national de Zakouma</h2>
+                        <p data-i18n="discoverChad.zakouma.description">Observez une faune diversifiée comprenant des éléphants, des lions et des centaines d'espèces d'oiseaux dans leur habitat naturel.</p>
+                        <a href="https://www.africanparks.org/the-parks/zakouma" target="_blank" rel="noopener noreferrer" data-i18n="discoverChad.zakouma.learnMore">En savoir plus</a>
                     </div>
-                </div>
-
-                <!-- Lake Chad -->
-                <div class="col-md-4">
-                    <div class="destination-card">
-                        <div class="destination-image">
-                            <img src="/images/chad/Lake-Chad.jpg" data-i18n="[alt]alt.lakeChad" alt="Le lac Tchad" loading="lazy">
-                        </div>
-                        <div class="destination-content">
-                            <h3 data-i18n="discoverChad.lakeChad.title">Lac Tchad</h3>
-                            <p data-i18n="discoverChad.lakeChad.description">Découvrez l'écosystème unique de l'une des plus grandes étendues d'eau douce d'Afrique et de ses villages environnants.</p>
-                            <a href="https://guardian.ng/news/save-lake-chad-meeting-opens-in-nigeria/" target="_blank" rel="noopener noreferrer" class="read-more" data-i18n="discoverChad.lakeChad.learnMore">En savoir plus</a>
-                        </div>
+                </article>
+                <article class="stay-room chad-card">
+                    <div class="stay-room__photos"><img src="/images/chad/Lake-Chad.jpg" data-i18n="[alt]alt.lakeChad" alt="Le lac Tchad"></div>
+                    <div class="stay-room__body">
+                        <h2 data-i18n="discoverChad.lakeChad.title">Lac Tchad</h2>
+                        <p data-i18n="discoverChad.lakeChad.description">Découvrez l'écosystème unique de l'une des plus grandes étendues d'eau douce d'Afrique et de ses villages environnants.</p>
+                        <a href="https://guardian.ng/news/save-lake-chad-meeting-opens-in-nigeria/" target="_blank" rel="noopener noreferrer" data-i18n="discoverChad.lakeChad.learnMore">En savoir plus</a>
                     </div>
-                </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Culture Section -->
-    <section class="culture-section">
-        <div class="container">
-            <div class="culture-content">
-                <h2 data-i18n="discoverChad.culture.title">Riche patrimoine culturel</h2>
-                <p data-i18n="discoverChad.culture.paragraph1">Le Tchad abrite plus de 200 groupes ethniques, chacun avec ses propres traditions, langues et coutumes uniques. Des Toubous nomades du nord aux Sara du sud, la diversité culturelle du Tchad est aussi vaste que son paysage.</p>
-                <p data-i18n="discoverChad.culture.paragraph2">Découvrez la musique traditionnelle, la danse, l'artisanat et la cuisine qui ont été préservés à travers les générations, offrant aux visiteurs un véritable aperçu du patrimoine culturel africain.</p>
+        <section class="home-wrap chad-culture">
+            <h2 data-i18n="discoverChad.culture.title">Riche patrimoine culturel</h2>
+            <p data-i18n="discoverChad.culture.paragraph1">Le Tchad abrite plus de 200 groupes ethniques, chacun avec ses propres traditions, langues et coutumes uniques. Des Toubous nomades du nord aux Sara du sud, la diversité culturelle du Tchad est aussi vaste que son paysage.</p>
+            <p data-i18n="discoverChad.culture.paragraph2">Découvrez la musique traditionnelle, la danse, l'artisanat et la cuisine qui ont été préservés à travers les générations, offrant aux visiteurs un véritable aperçu du patrimoine culturel africain.</p>
+        </section>
+
+        <section class="home-wrap chad-gallery">
+            <div class="home-gallery">
+                <figure><a href="https://kumakonda.com/nomads-wodaabe-of-chad/" target="_blank" rel="noopener noreferrer"><img src="/images/chad/Traditional-Dance.jpg" data-i18n="[alt]alt.dance" alt="Danse traditionnelle au Tchad" loading="lazy"><figcaption data-i18n="discoverChad.gallery.dance">Spectacle de danse traditionnelle</figcaption></a></figure>
+                <figure><a href="https://youtu.be/QfGaX7aNdVU?si=NcPCMdBgROE7v1X1" target="_blank" rel="noopener noreferrer"><img src="/images/chebe.jpg" data-i18n="[alt]alt.chebe" alt="Poudre de chebe, soin traditionnel des cheveux" loading="lazy"><figcaption data-i18n="discoverChad.gallery.market">Poudre de chebe pour les cheveux</figcaption></a></figure>
+                <figure><a href="https://agri4africa.com/unlocking-the-secrets-of-gum-arabic-a-journey-from-the-african-savannah-to-the-global-market/" target="_blank" rel="noopener noreferrer"><img src="/images/chad/Gum-arabic.jpg" data-i18n="[alt]alt.gumArabic" alt="Production de gomme arabique au Tchad" loading="lazy"><figcaption data-i18n="discoverChad.gallery.gumArabic">Production traditionnelle de gomme arabique</figcaption></a></figure>
             </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="gallery">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="gallery-item">
-                        <a href="https://kumakonda.com/nomads-wodaabe-of-chad/" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chad/Traditional-Dance.jpg" data-i18n="[alt]alt.dance" alt="Danse traditionnelle au Tchad" loading="lazy">
-                            <div class="gallery-caption" data-i18n="discoverChad.gallery.dance">Spectacle de danse traditionnelle</div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="gallery-item">
-                        <a href="https://youtu.be/QfGaX7aNdVU?si=NcPCMdBgROE7v1X1" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chebe.jpg" data-i18n="[alt]alt.chebe" alt="Poudre de chebe, soin traditionnel des cheveux" loading="lazy">
-                            <div class="gallery-caption" data-i18n="discoverChad.gallery.market">Poudre de chebe pour les cheveux</div>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="gallery-item">
-                        <a href="https://agri4africa.com/unlocking-the-secrets-of-gum-arabic-a-journey-from-the-african-savannah-to-the-global-market/" target="_blank" rel="noopener noreferrer">
-                            <img src="/images/chad/Gum-arabic.jpg" data-i18n="[alt]alt.gumArabic" alt="Production de gomme arabique au Tchad" loading="lazy">
-                            <div class="gallery-caption" data-i18n="discoverChad.gallery.gumArabic">Production traditionnelle de gomme arabique</div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+        </section>
     </main>
 
     <%- include("../partials/footer.ejs") %>
-
-    
-    <!-- i18next for translations -->
-    <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261230"></script>
+    <%- include("../partials/language-scripts") %>
 </body>
 </html>

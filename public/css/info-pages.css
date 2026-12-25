@@ -124,3 +124,263 @@
         font-size: 17px;
     }
 }
+
+/* Privacy */
+ul.page-text {
+    margin: 0;
+    padding-left: 1.1em;
+}
+
+.page-text li {
+    margin-bottom: 8px;
+    font: 18px/1.6 var(--ui);
+}
+
+.page-text strong {
+    font-weight: 500;
+}
+
+.rooms-head > p {
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+/* Contact */
+.contact-page {
+    width: min(1104px, 100% - 56px);
+    margin: 0 auto;
+    padding: 44px 0 96px;
+}
+
+.contact-ways {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 44px;
+    padding: 0;
+    border-bottom: 1px solid var(--edge);
+    list-style: none;
+}
+
+.contact-ways li {
+    padding: 0 24px 36px;
+    font: 18px/1.6 var(--ui);
+    text-align: center;
+}
+
+.contact-ways li + li {
+    border-left: 1px solid var(--line);
+}
+
+.contact-ways span {
+    display: block;
+    margin-bottom: 4px;
+    font: 400 25px/1.3 var(--display);
+}
+
+.contact-ways a {
+    display: block;
+    padding: 4px 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.contact-ways a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.contact-columns {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 32px;
+}
+
+.contact-card {
+    position: relative;
+    padding: 40px;
+    border: 1px solid #cfc8bc;
+    background: var(--card);
+}
+
+.rooms-page main .contact-card h2 {
+    margin-bottom: 24px;
+    font-size: 34px;
+    text-align: left;
+}
+
+.contact-card textarea {
+    height: 150px;
+}
+
+.contact-card .stay-field .stay-note {
+    margin-top: 6px;
+}
+
+.contact-card .contact-privacy {
+    margin: 24px 0 20px;
+}
+
+.contact-privacy a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rooms-page main .contact-card button {
+    width: 100%;
+    background: var(--ink);
+    color: #fff;
+}
+
+.rooms-page main .contact-card button:hover {
+    background: var(--ink-hover);
+}
+
+.contact-map {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-map iframe {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-height: 380px;
+    border: 1px solid #cfc8bc;
+}
+
+.contact-message {
+    margin: 0 0 32px;
+    padding: 18px 22px;
+    border: 1px solid var(--ink);
+    background: var(--card);
+    font: 17px/1.5 var(--ui);
+}
+
+.contact-message--error {
+    border-color: #9b2c1d;
+    color: #9b2c1d;
+}
+
+.contact-card .contact-message {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+}
+
+/* Discover Chad: the rest comes from home-stone.css */
+.chad-photo {
+    display: block;
+    width: min(1104px, 100% - 56px);
+    height: 480px;
+    margin: 0 auto;
+    object-fit: cover;
+}
+
+.home-wrap:has(.chad-grid) {
+    padding-top: 32px;
+}
+
+.chad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.chad-card .stay-room__photos {
+    height: 240px;
+}
+
+.rooms-page main .chad-card h2 {
+    margin-bottom: 10px;
+    font-size: 27px;
+    text-align: left;
+}
+
+.chad-card p {
+    margin: 0 0 16px;
+}
+
+.chad-card .stay-room__body a {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 6px 0;
+    color: var(--ink);
+    font: 16px/1.5 var(--ui);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.home-wrap.chad-culture {
+    max-width: 820px;
+    text-align: center;
+}
+
+.chad-culture p {
+    margin: 0 0 16px;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.home-wrap.chad-gallery {
+    padding-top: 48px;
+}
+
+.chad-gallery a:hover figcaption {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+    .contact-page {
+        width: calc(100% - 32px);
+        padding: 26px 0 48px;
+    }
+
+    .contact-ways,
+    .contact-columns,
+    .chad-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-ways {
+        margin-bottom: 26px;
+    }
+
+    .contact-ways li {
+        padding: 0 0 18px;
+    }
+
+    .contact-ways li + li {
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+    }
+
+    .contact-card {
+        padding: 24px 20px;
+    }
+
+    .rooms-page main .contact-card h2 {
+        font-size: 28px;
+    }
+
+    .chad-photo {
+        width: 100%;
+        height: 240px;
+    }
+
+    .chad-culture p {
+        font-size: 18px;
+    }
+
+    /* One long word: it must fit the smallest phones */
+    .rooms-page main article > .rooms-head h1 {
+        font-size: min(58px, 12.8vw);
+    }
+
+    .page-text li {
+        font-size: 17px;
+    }
+}

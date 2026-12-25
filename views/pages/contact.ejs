@@ -2,91 +2,52 @@
 <html lang="fr">
 <head>
   <%- include("../partials/head") %>
-  <link rel="stylesheet" href="/css/contact.css?v=20261230">
+  <%- include("../partials/stone-styles") %>
+  <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
   <script async src="https://www.google.com/recaptcha/api.js?render=<%= process.env.RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' %>"></script>
 </head>
-<body>
+<body class="rooms-page">
   <%- include("../partials/navbar.ejs") %>
 
   <main id="main">
-    <% if (typeof error !== 'undefined' && error) { %>
-      <section class="contact-alert" role="alert">
-        <div class="container">
-          <div class="alert error">
-            <i class="fa-solid fa-exclamation-triangle" aria-hidden="true"></i>
-            <p<% if (typeof errorKey !== 'undefined' && errorKey) { %> data-i18n="<%= errorKey %>"<% } %>><%= error %></p>
-          </div>
-        </div>
-      </section>
-    <% } %>
+    <header class="rooms-head">
+      <h1 data-i18n="contact.pageHeading">Entrons en contact</h1>
+      <p data-i18n="contact.formSubtitle">Partagez vos questions, demandes de réservation ou besoins particuliers.</p>
+    </header>
 
-    <% if (typeof submitted !== 'undefined' && submitted) { %>
-      <section class="contact-alert" role="status">
-        <div class="container">
-          <div class="alert success">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <p data-i18n="contact.successMessage">Merci ! Notre équipe vous répondra très prochainement.</p>
-          </div>
-        </div>
-      </section>
-    <% } %>
+    <div class="contact-page">
+      <% if (typeof error !== 'undefined' && error) { %>
+      <p class="contact-message contact-message--error" role="alert"<% if (typeof errorKey !== 'undefined' && errorKey) { %> data-i18n="<%= errorKey %>"<% } %>><%= error %></p>
+      <% } %>
+      <% if (typeof submitted !== 'undefined' && submitted) { %>
+      <p class="contact-message" role="status" data-i18n="contact.successMessage">Merci ! Notre équipe vous répondra très prochainement.</p>
+      <% } %>
 
-    <section class="contact-section">
-      <div class="container">
-        <div class="contact-header">
-          <h1 class="header-title" data-i18n="contact.pageHeading">Entrons en contact</h1>
-        </div>
+      <ul class="contact-ways">
+        <li><span data-i18n="contact.callLabel">Appeler</span><a href="tel:+23566425169">+235 66 42 51 69</a><a href="tel:+23568100796">+235 68 10 07 96</a></li>
+        <li><span data-i18n="contact.writeLabel">Écrire</span><a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a></li>
+        <li><span data-i18n="contact.visitLabel">Nous rendre visite</span>Quartier Dembé · BP 4553, N'Djamena</li>
+      </ul>
 
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="contact-card-header">
-              <h2 data-i18n="contact.formTitle">Envoyez-nous un message</h2>
-              <p data-i18n="contact.formSubtitle">Partagez vos questions, demandes de réservation ou besoins particuliers.</p>
-
-              <ul class="contact-info-list">
-                <li>
-                  <i class="fa-solid fa-phone"></i>
-                  <div>
-                    <span class="info-label" data-i18n="contact.callLabel">Appeler</span>
-                    <a href="tel:+23566425169" class="info-value">+235 66425169/ +235 68100796</a>
-                  </div>
-                </li>
-                <li>
-                  <i class="fa-solid fa-envelope"></i>
-                  <div>
-                    <span class="info-label" data-i18n="contact.writeLabel">Écrire</span>
-                    <a href="mailto:hotelleprocess@gmail.com" class="info-value">hotelleprocess@gmail.com</a>
-                  </div>
-                </li>
-                <li>
-                  <i class="fa-solid fa-map-pin"></i>
-                  <div>
-                    <span class="info-label" data-i18n="contact.visitLabel">Nous rendre visite</span>
-                    <span class="info-value">Quartier Dembé · BP 4553, N'Djamena</span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <form action="/contact" method="POST" class="contact-form" id="contactForm">
-              <!-- Honeypot field for bot detection (hidden from users) -->
+      <div class="contact-columns">
+        <form action="/contact" method="POST" class="contact-card" id="contactForm">
+          <h2 data-i18n="contact.formTitle">Envoyez-nous un message</h2>
+          <!-- Honeypot field for bot detection (hidden from users) -->
               <input type="text" name="website" id="website" style="position: absolute; left: -9999px; width: 1px; height: 1px;" tabindex="-1" autocomplete="off" aria-hidden="true">
               <input type="hidden" name="recaptchaToken" id="recaptchaToken">
               <input type="hidden" name="form_timestamp" id="form_timestamp">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name" data-i18n="contact.form.nameLabel">Nom complet</label>
-                  <input type="text" id="name" name="name" placeholder="Jane Doe" required>
-                </div>
-                <div class="form-group">
-                  <label for="email" data-i18n="contact.form.emailLabel">Adresse e-mail</label>
-                  <input type="email" id="email" name="email" placeholder="jane@example.com" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="subject" data-i18n="contact.form.subjectLabel">Objet</label>
-                <select id="subject" name="subject" required>
+          <div class="stay-fields">
+            <div class="stay-field">
+              <label for="name" data-i18n="contact.form.nameLabel">Nom complet</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="stay-field">
+              <label for="email" data-i18n="contact.form.emailLabel">Adresse e-mail</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="stay-field stay-field--wide">
+              <label for="subject" data-i18n="contact.form.subjectLabel">Objet</label>
+              <select id="subject" name="subject" required>
                   <option value="" disabled selected data-i18n="contact.form.subjectPlaceholder">Choisissez un objet</option>
                   <option value="Réserver une chambre" data-i18n="contact.form.subjectRoom">Réserver une chambre</option>
                   <option value="Réserver une table au restaurant" data-i18n="contact.form.subjectTable">Réserver une table au restaurant</option>
@@ -94,50 +55,33 @@
                   <option value="Commentaires / suggestions" data-i18n="contact.form.subjectFeedback">Commentaires / suggestions</option>
                   <option value="Question ou information générale" data-i18n="contact.form.subjectGeneral">Question ou information générale</option>
                 </select>
-              </div>
-
-              <div class="form-group">
-                <label for="message" data-i18n="contact.form.messageLabel">Message</label>
-                <textarea id="message" name="message" rows="5" data-i18n="contact.form.messagePlaceholder" placeholder="Votre message..." required minlength="10" maxlength="5000"></textarea>
-                <small class="form-text" data-i18n="contact.form.messageHelp">Minimum 10 caractères, maximum 5000 caractères</small>
-              </div>
-
-              <p class="privacy-note"><span data-i18n="privacy.formNote">Vos informations servent uniquement à traiter votre demande.</span> <a href="/privacy" target="_blank" rel="noopener" data-i18n="footer.privacy">Confidentialité</a></p>
-              <button type="submit" class="submit-btn">
-                <span data-i18n="contact.form.submit">Envoyer</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </form>
+            </div>
+            <div class="stay-field stay-field--wide">
+              <label for="message" data-i18n="contact.form.messageLabel">Message</label>
+              <textarea id="message" name="message" rows="5" data-i18n="contact.form.messagePlaceholder" placeholder="Votre message..." required minlength="10" maxlength="5000"></textarea>
+              <p class="stay-note" data-i18n="contact.form.messageHelp">Minimum 10 caractères, maximum 5000 caractères</p>
+            </div>
           </div>
+          <p class="stay-note contact-privacy"><span data-i18n="privacy.formNote">Vos informations servent uniquement à traiter votre demande.</span> <a href="/privacy" target="_blank" rel="noopener" data-i18n="footer.privacy">Confidentialité</a></p>
+          <button type="submit" class="rb-button" data-i18n="contact.form.submit">Envoyer</button>
+        </form>
 
-          <div class="map-card">
-            <iframe
+        <div class="contact-map">
+          <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.0234567890123!2d15.0953248!3d12.1063747!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x11196166a462d617%3A0x5ff4119767a17a6d!2sHotel%20Le%20Process!5e0!3m2!1sen!2std!4v1700000000000"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               data-i18n="[title]contact.mapTitle" title="Carte : Hôtel Le Process à N'Djamena"></iframe>
-            <div class="map-info">
-              <span class="map-badge" data-i18n="contact.mapBadge">Localisation de l'hôtel</span>
-              <p class="map-address">Quartier Dembé · BP 4553, N'Djamena</p>
-              <a
-                href="https://www.google.com/maps?ll=12.106375,15.095325&z=17&t=m&hl=en-US&gl=US&mapclient=embed&cid=6914170669896923757"
-                target="_blank"
-                rel="noopener"
-                class="map-link" data-i18n="contact.directions">Voir l’itinéraire</a>
-            </div>
-          </div>
+          <a href="https://www.google.com/maps?ll=12.106375,15.095325&z=17&t=m&hl=en-US&gl=US&mapclient=embed&cid=6914170669896923757" target="_blank" rel="noopener" class="rb-button rb-button--outline" data-i18n="contact.directions">Voir l’itinéraire</a>
         </div>
       </div>
-    </section>
-
+    </div>
   </main>
 
   <%- include("../partials/footer.ejs") %>
 
-  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-  <script src="/js/i18n-client.js?v=20261230"></script>
+  <%- include("../partials/language-scripts") %>
   <script>
     // Record form load time for spam detection
     const formLoadTime = Date.now();
@@ -146,18 +90,6 @@
     // Initialize reCAPTCHA v3
     const recaptchaSiteKey = '<%= process.env.RECAPTCHA_SITE_KEY || "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" %>';
     
-    (function () {
-      const alertEl = document.querySelector('.contact-alert .alert');
-      if (!alertEl) return;
-      setTimeout(() => {
-        alertEl.classList.add('fade-out');
-        alertEl.addEventListener('animationend', () => {
-          const alertWrapper = alertEl.closest('.contact-alert');
-          if (alertWrapper) alertWrapper.remove();
-        }, { once: true });
-      }, 5000);
-    })();
-
     // Contact form validation with spam protection
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -279,14 +211,8 @@
     
     function showError(key) {
       const errorDiv = document.createElement('div');
-      errorDiv.className = 'form-error';
-      errorDiv.style.color = '#dc3545';
-      errorDiv.style.marginTop = '10px';
-      errorDiv.style.fontSize = '14px';
-      errorDiv.style.padding = '10px';
-      errorDiv.style.backgroundColor = '#f8d7da';
-      errorDiv.style.border = '1px solid #f5c6cb';
-      errorDiv.style.borderRadius = '4px';
+      errorDiv.className = 'form-error contact-message contact-message--error';
+      errorDiv.setAttribute('role', 'alert');
       errorDiv.setAttribute('data-i18n', key);
       errorDiv.textContent = i18next.t(key);
       

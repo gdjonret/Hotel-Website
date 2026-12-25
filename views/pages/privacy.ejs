@@ -2,90 +2,121 @@
 <html lang="fr">
 <head>
   <%- include("../partials/head") %>
+  <%- include("../partials/stone-styles") %>
 </head>
-<body>
+<body class="rooms-page">
   <%- include("../partials/navbar.ejs") %>
 
-  <main id="main" class="container privacy-page">
+  <main id="main">
     <% if (lang === 'fr') { %>
     <article lang="fr">
-      <h1>Confidentialité</h1>
-      <p>Voici comment l’Hôtel Le Process, à N’Djamena, utilise les informations que vous nous confiez sur ce site.</p>
-      <h2>Quelles informations nous recueillons</h2>
-      <ul>
-        <li><strong>Réservation :</strong> nom, e-mail, téléphone, dates et chambre choisies, demandes spéciales et, si vous les indiquez, votre pays, ville et code postal.</li>
-        <li><strong>Formulaire de contact :</strong> nom, e-mail et message.</li>
-        <li>Ce site ne vous demande jamais de numéro de carte bancaire.</li>
-      </ul>
-      <h2>Pourquoi nous les utilisons</h2>
-      <ul>
-        <li>Pour gérer votre réservation et votre séjour, vous envoyer une confirmation et répondre à vos messages.</li>
-        <li>Pour protéger le site contre les abus et les messages indésirables.</li>
-        <li>Nous ne vendons pas vos informations.</li>
-      </ul>
-      <h2>Qui peut y accéder</h2>
-      <ul>
-        <li>Le personnel de l’hôtel qui en a besoin pour votre séjour.</li>
-        <li>Les prestataires qui font fonctionner le site et nos e-mails, dont Vercel (hébergement et statistiques de visite) et Google (e-mail, carte, polices et protection du formulaire de contact).</li>
-        <li>Pour afficher les pages, votre navigateur se connecte aussi à des services techniques externes (jsDelivr et Cloudflare), qui reçoivent votre adresse IP.</li>
-      </ul>
-      <h2>Ce qui est enregistré sur votre appareil</h2>
-      <ul>
-        <li>Votre choix de langue, et votre réservation en cours jusqu’à la fermeture de l’onglet.</li>
-        <li>Google peut déposer ses propres cookies avec la carte et la protection du formulaire de contact.</li>
-      </ul>
-      <h2>Combien de temps nous les gardons</h2>
-      <ul>
-        <li>Le temps nécessaire pour gérer votre séjour, répondre à votre demande et respecter nos obligations comptables et légales.</li>
-      </ul>
-      <h2>Vos demandes</h2>
-      <ul>
-        <li>Vous pouvez nous demander de consulter, corriger ou supprimer vos informations en écrivant à <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
-      </ul>
+      <header class="rooms-head">
+        <h1>Confidentialité</h1>
+        <p>Voici comment l’Hôtel Le Process, à N’Djamena, utilise les informations que vous nous confiez sur ce site.</p>
+      </header>
+      <div class="page-body page-body--narrow">
+        <section class="rb-section">
+          <h2>Quelles informations nous recueillons</h2>
+          <ul class="page-text">
+            <li><strong>Réservation :</strong> nom, e-mail, téléphone, dates et chambre choisies, demandes spéciales et, si vous les indiquez, votre pays, ville et code postal.</li>
+            <li><strong>Formulaire de contact :</strong> nom, e-mail et message.</li>
+            <li>Ce site ne vous demande jamais de numéro de carte bancaire.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Pourquoi nous les utilisons</h2>
+          <ul class="page-text">
+            <li>Pour gérer votre réservation et votre séjour, vous envoyer une confirmation et répondre à vos messages.</li>
+            <li>Pour protéger le site contre les abus et les messages indésirables.</li>
+            <li>Nous ne vendons pas vos informations.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Qui peut y accéder</h2>
+          <ul class="page-text">
+            <li>Le personnel de l’hôtel qui en a besoin pour votre séjour.</li>
+            <li>Les prestataires qui font fonctionner le site et nos e-mails, dont Vercel (hébergement et statistiques de visite) et Google (e-mail, carte, polices et protection du formulaire de contact).</li>
+            <li>Pour afficher les pages, votre navigateur se connecte aussi à des services techniques externes (jsDelivr et Cloudflare), qui reçoivent votre adresse IP.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Ce qui est enregistré sur votre appareil</h2>
+          <ul class="page-text">
+            <li>Votre choix de langue, et votre réservation en cours jusqu’à la fermeture de l’onglet.</li>
+            <li>Google peut déposer ses propres cookies avec la carte et la protection du formulaire de contact.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Combien de temps nous les gardons</h2>
+          <ul class="page-text">
+            <li>Le temps nécessaire pour gérer votre séjour, répondre à votre demande et respecter nos obligations comptables et légales.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Vos demandes</h2>
+          <ul class="page-text">
+            <li>Vous pouvez nous demander de consulter, corriger ou supprimer vos informations en écrivant à <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
+          </ul>
+        </section>
+      </div>
     </article>
     <% } else { %>
     <article lang="en">
-      <h1>Privacy</h1>
-      <p>This is how Hôtel Le Process, in N’Djamena, uses the information you give us on this website.</p>
-      <h2>What we collect</h2>
-      <ul>
-        <li><strong>Booking:</strong> name, email, phone number, chosen dates and room, special requests and, if you provide them, your country, city and postal code.</li>
-        <li><strong>Contact form:</strong> name, email and message.</li>
-        <li>This website never asks for a bank card number.</li>
-      </ul>
-      <h2>Why we use it</h2>
-      <ul>
-        <li>To manage your booking and stay, send you a confirmation and answer your messages.</li>
-        <li>To protect the website from abuse and spam.</li>
-        <li>We do not sell your information.</li>
-      </ul>
-      <h2>Who can see it</h2>
-      <ul>
-        <li>Hotel staff who need it for your stay.</li>
-        <li>The providers that run the website and our email, including Vercel (hosting and visit statistics) and Google (email, map, fonts and contact form protection).</li>
-        <li>To display the pages, your browser also connects to outside technical services (jsDelivr and Cloudflare), which receive your IP address.</li>
-      </ul>
-      <h2>What is stored on your device</h2>
-      <ul>
-        <li>Your language choice, and your booking in progress until you close the tab.</li>
-        <li>Google may set its own cookies with the map and the contact form protection.</li>
-      </ul>
-      <h2>How long we keep it</h2>
-      <ul>
-        <li>As long as needed to manage your stay, answer your request and meet our accounting and legal obligations.</li>
-      </ul>
-      <h2>Your requests</h2>
-      <ul>
-        <li>You can ask to see, correct or delete your information by writing to <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
-      </ul>
+      <header class="rooms-head">
+        <h1>Privacy</h1>
+        <p>This is how Hôtel Le Process, in N’Djamena, uses the information you give us on this website.</p>
+      </header>
+      <div class="page-body page-body--narrow">
+        <section class="rb-section">
+          <h2>What we collect</h2>
+          <ul class="page-text">
+            <li><strong>Booking:</strong> name, email, phone number, chosen dates and room, special requests and, if you provide them, your country, city and postal code.</li>
+            <li><strong>Contact form:</strong> name, email and message.</li>
+            <li>This website never asks for a bank card number.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Why we use it</h2>
+          <ul class="page-text">
+            <li>To manage your booking and stay, send you a confirmation and answer your messages.</li>
+            <li>To protect the website from abuse and spam.</li>
+            <li>We do not sell your information.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Who can see it</h2>
+          <ul class="page-text">
+            <li>Hotel staff who need it for your stay.</li>
+            <li>The providers that run the website and our email, including Vercel (hosting and visit statistics) and Google (email, map, fonts and contact form protection).</li>
+            <li>To display the pages, your browser also connects to outside technical services (jsDelivr and Cloudflare), which receive your IP address.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>What is stored on your device</h2>
+          <ul class="page-text">
+            <li>Your language choice, and your booking in progress until you close the tab.</li>
+            <li>Google may set its own cookies with the map and the contact form protection.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>How long we keep it</h2>
+          <ul class="page-text">
+            <li>As long as needed to manage your stay, answer your request and meet our accounting and legal obligations.</li>
+          </ul>
+        </section>
+        <section class="rb-section">
+          <h2>Your requests</h2>
+          <ul class="page-text">
+            <li>You can ask to see, correct or delete your information by writing to <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a>.</li>
+          </ul>
+        </section>
+      </div>
     </article>
     <% } %>
   </main>
 
   <%- include("../partials/footer.ejs") %>
 
-  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-  <script src="/js/i18n-client.js?v=20261230"></script>
+  <%- include("../partials/language-scripts") %>
 </body>
 </html>
