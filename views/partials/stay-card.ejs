@@ -1,0 +1,15 @@
+<%# The chosen room, dates and price; filled by stay-card.js %>
+<aside class="stay-card" data-i18n="[aria-label]bookingSummary.title" aria-label="Votre réservation">
+    <img id="stayPhoto" alt="" hidden>
+    <div class="stay-card__body">
+        <h2 id="stayRoom">—</h2>
+        <dl class="stay-list">
+            <div><dt data-i18n="bookNow.arrival">Arrivée</dt><dd id="stayFrom">—</dd></div>
+            <div><dt data-i18n="bookNow.departure">Départ</dt><dd id="stayTo">—</dd></div>
+            <div><dt data-i18n="bookNow.travellers">Voyageurs</dt><dd id="stayGuests">—</dd></div>
+        </dl>
+        <p class="stay-note" id="stayTotalLabel"></p>
+        <p class="stay-card__total" id="stayTotal">—</p>
+        <p class="stay-note" id="stayRate"></p>
+    </div>
+</aside>

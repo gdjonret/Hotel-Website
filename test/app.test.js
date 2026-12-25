@@ -135,6 +135,26 @@ test('booking page texts exist in both languages', async (t) => {
   }
 });
 
+test('booking steps keep the elements their scripts fill, in both languages', async () => {
+  const fs = require('node:fs');
+  const read = (file) => fs.readFileSync(file, 'utf8');
+  const steps = { '/GuestDetails': 'guestDetails', '/Checkout': 'checkout', '/confirmation': 'confirmation' };
+  const keys = new Set();
+  for (const [address, name] of Object.entries(steps)) {
+    const { text } = await request(app).get(address).expect(200);
+    const script = read(`public/js/pages/${name}.js`) + read('public/js/lib/stay-card.js');
+    for (const [, id] of script.matchAll(/(?:getElementById|setText|set)\('([a-zA-Z]+)'/g)) assert.ok(text.includes(`id="${id}"`), `${address} needs #${id}`);
+    for (const [, id] of script.matchAll(/^\s+(review[A-Z][a-zA-Z]+):/gm)) assert.ok(text.includes(`id="${id}"`), `${address} needs #${id}`);
+    assert.equal((text.match(/aria-current="step"/g) || []).length, 1);
+    for (const [, key] of (text + script).matchAll(/['"\]]((?:bookingSteps|guestDetails|checkout|confirmation)\.[a-zA-Z.]+)(?=['"])/g)) keys.add(key);
+  }
+  for (const lang of ['fr', 'en']) {
+    const texts = JSON.parse(read(`public/locales/${lang}/translation.json`));
+    const lookup = (key) => key.split('.').reduce((node, part) => node?.[part], texts);
+    for (const key of keys) assert.equal(typeof (lookup(key) ?? lookup(`${key}_other`)), 'string', `${key} missing in ${lang}`);
+  }
+});
+
 test('booking bar gets the lowest price and guest limit, and copes without them', async (t) => {
   const get = t.mock.method(axios, 'get', async () => ({ data: [{ baseRate: 25000, capacity: 2 }, { baseRate: 20000, capacity: 3 }] }));
   const response = await request(app).get('/api/stay-options').expect(200);

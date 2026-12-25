@@ -42,9 +42,44 @@
 
   const ERROR_CODES = ['ROOM_UNAVAILABLE', 'INVALID_BOOKING', 'TOO_MANY_REQUESTS', 'BOOKING_UNCONFIRMED', 'BOOKING_FAILED'];
 
+  function showGuest() {
+    const guest = readJson('guestDetails') || {};
+    const countryKey = `countries.${guest.country}`;
+    const answers = {
+      reviewName: `${guest.firstName || ''} ${guest.lastName || ''}`.trim(),
+      reviewEmail: guest.email,
+      reviewPhone: guest.phone,
+      reviewCountry: guest.country && window.i18next?.exists(countryKey) ? window.t(countryKey) : guest.country,
+      reviewCity: guest.city,
+      reviewZip: guest.zip,
+      reviewSpecialRequests: guest.specialRequests
+    };
+    Object.entries(answers).forEach(([id, answer]) => {
+      document.getElementById(id).textContent = answer || window.t('bookingSteps.notGiven') || '—';
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    if (!window.requireBookingState()) return;
+    if (!readJson('guestDetails')) {
+      window.location.replace('/GuestDetails');
+      return;
+    }
+    window.trackPageView?.('Checkout');
+    window.trackBookingStep?.('Checkout Page');
+
+    const render = () => {
+      window.showStayCard(window.getBookingDetails());
+      showGuest();
+    };
+    render();
+    window.onLanguage(async () => {
+      render();
+      await window.loadCountries(); // country names come separately
+      showGuest();
+    });
+
     const button = document.getElementById('confirmReservationButton');
-    if (!button) return;
     window.onLanguage(() => { if (statusKey) showStatus(statusKey.key, statusKey.type); });
 
     const setButtonText = (key) => {

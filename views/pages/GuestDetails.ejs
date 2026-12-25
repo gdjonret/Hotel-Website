@@ -2,286 +2,88 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261225">
-    <link rel="stylesheet" href="/css/GuestDetails.css?v=20261225">
-    <link rel="stylesheet" href="/css/hotel-guestdetails.css?v=20261225">
-    <link rel="stylesheet" href="/css/progress-bar.css?v=20261225">
-    <link rel="stylesheet" href="/css/navbar.css?v=20261230">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
+    <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
-    <div class="room-image">
-        <img src="/images/h1.jpg" alt="Standard Room">
-    </div>
-    <div class="main-container">
-        <%- include("../partials/progress-steps.ejs", {currentStep: 2}) %>
 
-        <div class="row">
-            <!-- Left Column: Booking Summary -->
-            <div class="col-md-4">
-                <%- include("../partials/booking-summary.ejs") %>
-            </div>
+    <main>
+        <header class="rooms-head">
+            <h1 data-i18n="bookingSteps.detailsTitle">Vos coordonnées</h1>
+            <p data-i18n="bookingSteps.detailsIntro">Quelques informations pour préparer votre arrivée</p>
+            <%- include("../partials/stay-steps.ejs", { step: 1 }) %>
+        </header>
 
-            <!-- Right Column: Guest Details Form -->
-            <div class="col-md-8">
-                <div class="hotel-guestdetails">
-                    <div class="guestdetails-header">
-                        <h1 data-i18n="guestDetails.title">Informations sur le client</h1>
-                        <p data-i18n="guestDetails.subtitle">Veuillez fournir vos coordonnées pour finaliser la réservation</p>
+        <div class="rooms-wrap stay-columns">
+            <div class="stay-panel">
+                <form id="guestDetailsForm" novalidate>
+                    <section>
+                        <h2 data-i18n="bookingSteps.you">Vous</h2>
+                        <div class="stay-fields">
+                            <div class="stay-field">
+                                <label for="firstName"><span data-i18n="guestDetails.firstName">Prénom</span></label>
+                                <input type="text" id="firstName" maxlength="59" autocomplete="given-name" required>
+                            </div>
+                            <div class="stay-field">
+                                <label for="lastName"><span data-i18n="guestDetails.lastName">Nom de famille</span></label>
+                                <input type="text" id="lastName" maxlength="59" autocomplete="family-name" required>
+                            </div>
+                            <div class="stay-field">
+                                <label for="email"><span data-i18n="guestDetails.email">Adresse e-mail</span></label>
+                                <input type="email" id="email" autocomplete="email" required>
+                            </div>
+                            <div class="stay-field">
+                                <label for="phone"><span data-i18n="guestDetails.phone">Numéro de téléphone</span></label>
+                                <input type="tel" id="phone" maxlength="30" autocomplete="tel" required>
+                            </div>
+                        </div>
+                    </section>
+                    <section>
+                        <h2 data-i18n="bookingSteps.address">Votre adresse</h2>
+                        <div class="stay-fields">
+                            <div class="stay-field stay-field--wide">
+                                <label for="country"><span data-i18n="guestDetails.country">Pays</span> <span data-i18n="bookingSteps.optional">(facultatif)</span></label>
+                                <select id="country" autocomplete="country" data-country-select><option value="" data-i18n="guestDetails.selectCountry">Sélectionnez votre pays</option></select>
+                            </div>
+                            <div class="stay-field">
+                                <label for="city"><span data-i18n="guestDetails.city">Ville</span> <span data-i18n="bookingSteps.optional">(facultatif)</span></label>
+                                <input type="text" id="city" maxlength="100" autocomplete="address-level2">
+                            </div>
+                            <div class="stay-field">
+                                <label for="zip"><span data-i18n="guestDetails.zip">Code postal</span> <span data-i18n="bookingSteps.optional">(facultatif)</span></label>
+                                <input type="text" id="zip" maxlength="30" autocomplete="postal-code">
+                            </div>
+                        </div>
+                    </section>
+                    <section>
+                        <h2 data-i18n="bookingSteps.request">Une demande particulière ?</h2>
+                        <div class="stay-fields">
+                            <div class="stay-field stay-field--wide">
+                                <label for="specialRequests"><span data-i18n="bookingSteps.requestHint">Régime alimentaire, accessibilité, préférences</span> <span data-i18n="bookingSteps.optional">(facultatif)</span></label>
+                                <textarea id="specialRequests" maxlength="2000" rows="4"></textarea>
+                            </div>
+                        </div>
+                    </section>
+                    <p class="stay-note" data-i18n="privacy.formNote">Vos informations servent uniquement à traiter votre demande.</p>
+                    <div class="stay-actions">
+                        <a href="/BookNow" data-i18n="bookingSteps.backToRooms">Retour aux chambres</a>
+                        <button type="submit" class="rooms-btn" data-i18n="bookingSteps.continue">Continuer</button>
                     </div>
-                    
-                    <div class="guestdetails-body">
-                    
-                    <form id="guestDetailsForm" novalidate>
-                        <!-- Personal Information Section -->
-                        <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.personalInfo">Informations personnelles</h2>
-                            <div class="form-row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="firstName" class="required-field">
-                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">Prénom</span>
-                                        </label>
-                                        <input type="text" id="firstName" maxlength="59" class="form-control" autocomplete="given-name" required data-i18n="[placeholder]guestDetails.firstName" placeholder="Prénom">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="lastName" class="required-field">
-                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Nom de famille</span>
-                                        </label>
-                                        <input type="text" id="lastName" maxlength="59" class="form-control" autocomplete="family-name" required data-i18n="[placeholder]guestDetails.lastName" placeholder="Nom de famille">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Contact Information Section -->
-                        <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.contactInfo">Coordonnées</h2>
-                            <div class="form-row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="email" class="required-field">
-                                            <i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Adresse e-mail</span>
-                                        </label>
-                                        <input type="email" id="email" class="form-control" autocomplete="email" required data-i18n="guestDetails.emailPlaceholder" placeholder="votre.email@exemple.com">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for="phone" class="required-field">
-                                            <i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Numéro de téléphone</span>
-                                        </label>
-                                        <input type="tel" id="phone" maxlength="30" class="form-control" autocomplete="tel" required placeholder="+235 66 42 51 69">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Address Information Section -->
-                        <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.addressInfo">Informations sur l'adresse</h2>
-
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="country">
-                                            <i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Pays</span>
-                                        </label>
-                                        <select id="country" class="form-control" autocomplete="country-name" data-country-select>
-                                            <option value="" selected disabled data-i18n="guestDetails.selectCountry">Sélectionnez votre pays</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="city">
-                                            <i class="fas fa-city"></i> <span data-i18n="guestDetails.city">Ville</span>
-                                        </label>
-                                        <input type="text" id="city" maxlength="100" class="form-control" autocomplete="address-level2" data-i18n="[placeholder]guestDetails.city" placeholder="Ville">
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="zip">
-                                            <i class="fas fa-map-pin"></i> <span data-i18n="guestDetails.zip">Code postal</span>
-                                        </label>
-                                        <input type="text" id="zip" maxlength="30" class="form-control" autocomplete="postal-code" data-i18n="[placeholder]guestDetails.zip" placeholder="Code postal">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Special Requests Section -->
-                        <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.specialRequests">Demandes spéciales</h2>
-                            <div class="form-group">
-                                <label for="specialRequests">
-                                    <i class="fas fa-comment-alt"></i> <span data-i18n="guestDetails.additionalNotes">Notes supplémentaires</span>
-                                </label>
-                                <textarea id="specialRequests" maxlength="2000" class="form-control" rows="4" data-i18n="guestDetails.requestsPlaceholder" placeholder="Demandes particulières, régime alimentaire, accessibilité ou préférences (facultatif)"></textarea>
-                            </div>
-                        </div>
-
-                        <p class="privacy-note"><span data-i18n="privacy.formNote">Vos informations servent uniquement à traiter votre demande.</span> <a href="/privacy" target="_blank" rel="noopener" data-i18n="footer.privacy">Confidentialité</a></p>
-                        <div class="button-group">
-                            <button type="button" onclick="goBackToRooms()">
-                                <i class="fas fa-arrow-left"></i> <span data-i18n="guestDetails.back">Retour</span>
-                            </button>
-                            <button type="submit">
-                                <span data-i18n="guestDetails.confirm">Confirmer</span> <i class="fas fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </form>
-                    </div>
-                </div>
+                </form>
             </div>
+            <%- include("../partials/stay-card.ejs") %>
         </div>
-    </div>
+    </main>
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    
-    <!-- Utility libraries (load before page scripts) -->
     <script src="/js/lib/utils.js?v=20261230"></script>
-    <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
-    <script>
-        function loadGuestDetails() {
-            try {
-                const raw = sessionStorage.getItem('guestDetails');
-                return raw ? JSON.parse(raw) : null;
-            } catch (_) {
-                return null;
-            }
-        }
+    <script src="/js/lib/stay-card.js?v=20261230"></script>
+    <script src="/js/pages/guestDetails.js?v=20261230"></script>
 
-        function saveGuestDetails(details) {
-            try {
-                sessionStorage.setItem('guestDetails', JSON.stringify(details));
-            } catch (_) {
-                console.error('Failed to save guest details');
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            if (!window.requireBookingState()) return;
-            // Track page view
-            if (window.trackPageView) {
-                window.trackPageView('Guest Details');
-            }
-            if (window.trackBookingStep) {
-                window.trackBookingStep('Guest Details Page');
-            }
-            
-            window.onLanguage(loadBookingSummary);
-            loadBookingSummary();
-            
-            // Load saved guest details if any
-            const guestDetails = loadGuestDetails();
-            if (guestDetails) {
-                const setInputValue = (id, value) => {
-                    const el = document.getElementById(id);
-                    if (el) el.value = value || '';
-                };
-                
-                setInputValue('firstName', guestDetails.firstName);
-                setInputValue('lastName', guestDetails.lastName);
-                setInputValue('email', guestDetails.email);
-                setInputValue('phone', guestDetails.phone);
-                // Country options load later; i18n-client restores this value once they exist
-                document.getElementById('country').dataset.value = guestDetails.country || '';
-                window.loadCountries?.();
-                setInputValue('city', guestDetails.city);
-                setInputValue('zip', guestDetails.zip);
-                setInputValue('specialRequests', guestDetails.specialRequests);
-            }
-        });
-
-        function fieldErrorKey(field) {
-            const value = field.value.trim();
-            if (!value) return field.required ? 'guestDetails.errors.required' : null;
-            if (field.id === 'email' && !window.isValidEmail(value)) return 'guestDetails.errors.email';
-            if (field.id === 'phone' && !window.isValidPhone(value)) return 'guestDetails.errors.phone';
-            return null;
-        }
-
-        // Drop a field's error as soon as the guest corrects it
-        document.getElementById('guestDetailsForm').addEventListener('input', ({ target }) => {
-            if (!target.classList.contains('is-invalid') || fieldErrorKey(target)) return;
-            target.classList.remove('is-invalid');
-            target.removeAttribute('aria-invalid');
-            target.removeAttribute('aria-describedby');
-            document.getElementById(`${target.id}Error`)?.remove();
-        });
-
-        function validateForm(form) {
-            form.querySelectorAll('[required]').forEach(field => {
-                const errorId = `${field.id}Error`;
-                document.getElementById(errorId)?.remove();
-                const key = fieldErrorKey(field);
-                field.classList.toggle('is-invalid', Boolean(key));
-                field.toggleAttribute('aria-invalid', Boolean(key));
-                field.removeAttribute('aria-describedby');
-                if (!key) return;
-
-                const message = document.createElement('div');
-                message.id = errorId;
-                message.className = 'invalid-feedback';
-                message.style.display = 'block';
-                message.setAttribute('data-i18n', key);
-                message.textContent = window.t(key);
-                field.setAttribute('aria-describedby', errorId);
-                field.parentElement.appendChild(message);
-            });
-
-            const firstError = form.querySelector('.is-invalid');
-            if (firstError) {
-                firstError.focus({ preventScroll: true });
-                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            return !firstError;
-        }
-
-        function goBackToRooms() {
-            window.location.href = '/BookNow';
-        }
-
-        document.getElementById('guestDetailsForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            if (!validateForm(this)) {
-                return;
-            }
-
-            const guestDetails = {
-                firstName: document.getElementById('firstName').value.trim(),
-                lastName: document.getElementById('lastName').value.trim(),
-                email: document.getElementById('email').value.trim().toLowerCase(),
-                phone: document.getElementById('phone').value.trim(),
-                country: document.getElementById('country').value.trim(),
-                city: document.getElementById('city').value.trim(),
-                zip: document.getElementById('zip').value.trim(),
-                specialRequests: document.getElementById('specialRequests').value.trim()
-            };
-
-            saveGuestDetails(guestDetails);
-            
-            // Track guest details completion
-            if (window.trackBookingStep) {
-                window.trackBookingStep('Guest Details Completed');
-            }
-            
-            window.location.href = '/Checkout';
-        });
-    </script>
-    
-    <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
     <script src="/js/i18n-client.js?v=20261230"></script>

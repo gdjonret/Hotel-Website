@@ -751,5 +751,38 @@
     "dance": "Traditional dance in Chad",
     "chebe": "Chebe powder, a traditional hair treatment",
     "gumArabic": "Gum arabic production in Chad"
+  },
+  "bookingSteps": {
+    "steps": {
+      "details": "Your details",
+      "review": "Review",
+      "confirmation": "Confirmation"
+    },
+    "detailsTitle": "Your details",
+    "detailsIntro": "A few details to prepare for your arrival",
+    "reviewTitle": "Review and confirm",
+    "reviewIntro": "You pay when you arrive",
+    "you": "You",
+    "address": "Your address",
+    "request": "Any special requests?",
+    "requestHint": "Diet, accessibility, preferences",
+    "requestLabel": "Special request",
+    "optional": "(optional)",
+    "backToRooms": "Back to rooms",
+    "continue": "Continue",
+    "yourInfo": "Your information",
+    "edit": "Edit",
+    "name": "Name",
+    "notGiven": "Not given",
+    "payment": "Payment",
+    "paymentText": "You pay when you arrive at the hotel, in cash or by credit or debit card.",
+    "total_one": "Estimated total, {{count}} night",
+    "total_other": "Estimated total, {{count}} nights",
+    "rate": "{{rate}} per night, before any taxes and fees",
+    "reference": "Booking reference",
+    "beforeArrival": "Before you arrive",
+    "times": "Check-in from 12:00 noon, check-out by 12:00 noon.",
+    "bringId": "Bring a valid ID.",
+    "question": "Any questions?"
   }
 }

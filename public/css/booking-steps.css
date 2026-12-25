@@ -1,0 +1,395 @@
+/* Booking steps after the room is chosen: details, review, confirmation.
+   Colours, title, buttons and page width come from rooms.css */
+.rooms-page .rooms-head h1 {
+    font-size: 72px;
+}
+
+.rooms-head {
+    padding: 56px 10px 44px;
+}
+
+.stay-steps {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+    margin: 24px 0 0;
+    padding: 0;
+    color: var(--muted);
+    font: 15px/1.5 var(--ui);
+    list-style: none;
+}
+
+.stay-steps li {
+    padding-bottom: 5px;
+    border-bottom: 1px solid transparent;
+}
+
+.stay-steps [aria-current] {
+    border-color: var(--ink);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.stay-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    padding-top: 44px;
+}
+
+.stay-panel,
+.stay-card {
+    border: 1px solid #cfc8bc;
+    background: var(--card);
+}
+
+.stay-panel {
+    padding: 40px;
+}
+
+.stay-panel section + section {
+    margin-top: 40px;
+}
+
+.rooms-page main h2 {
+    margin: 0 0 20px;
+    color: var(--ink);
+    font: 400 31px/1.2 var(--display);
+}
+
+.stay-panel a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Form */
+.stay-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.stay-field--wide {
+    grid-column: 1 / -1;
+}
+
+.stay-field label {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--muted);
+    font: 15px/1.5 var(--ui);
+}
+
+.stay-field :is(input, select, textarea) {
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--edge);
+    border-radius: 0;
+    background-color: #fff;
+    color: var(--ink);
+    font: 17px/1.4 var(--ui);
+    appearance: none;
+}
+
+.stay-field select {
+    padding-right: 36px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2326231f' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+
+.stay-field textarea {
+    height: 104px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.stay-field :is(input, select, textarea):focus {
+    outline: 2px solid var(--ink);
+    outline-offset: -1px;
+}
+
+.stay-field [aria-invalid] {
+    border-color: #9b2c1d;
+}
+
+.stay-field__error {
+    margin: 5px 0 0;
+    color: #9b2c1d;
+    font: 14px/1.5 var(--ui);
+}
+
+.stay-panel form > .stay-note {
+    margin-top: 28px;
+}
+
+.stay-note {
+    margin: 0;
+    color: var(--muted);
+    font: 15px/1.5 var(--ui);
+}
+
+.stay-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.stay-actions a,
+.stay-heading a {
+    padding: 10px 0;
+    font: 16px/1.5 var(--ui);
+}
+
+.rooms-page main .stay-actions .rooms-btn {
+    padding: 8px 36px;
+}
+
+/* Review and confirmation */
+.stay-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stay-list {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.stay-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font: 16px/1.5 var(--ui);
+}
+
+.stay-list dt {
+    flex: none;
+    max-width: 50%;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.stay-list dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+    white-space: pre-line;
+}
+
+.stay-text,
+.stay-tips {
+    margin: 0;
+    padding: 0;
+    font: 16px/1.6 var(--ui);
+}
+
+.stay-tips {
+    border-bottom: 1px solid var(--line);
+    list-style: none;
+}
+
+.stay-tips li {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.stay-tips a[href^="tel"] {
+    white-space: nowrap;
+}
+
+.stay-reference {
+    margin: 0;
+    color: var(--ink);
+    font: 400 34px/1.2 var(--display);
+    font-variant-numeric: lining-nums;
+    overflow-wrap: anywhere;
+}
+
+.checkout-status:not(:empty) {
+    margin-top: 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--edge);
+    font: 16px/1.5 var(--ui);
+}
+
+.checkout-status--error:not(:empty) {
+    border-color: #9b2c1d;
+    color: #9b2c1d;
+}
+
+.checkout-status a {
+    color: inherit;
+}
+
+.rooms-page main .rooms-btn[aria-busy="true"] {
+    cursor: progress;
+}
+
+/* The stay */
+.stay-card {
+    position: sticky;
+    top: calc(var(--nav-height) + 20px);
+}
+
+.stay-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.stay-card img[hidden] {
+    display: none;
+}
+
+.stay-card__body {
+    padding: 26px 28px 28px;
+}
+
+.rooms-page main .stay-card h2 {
+    margin-bottom: 16px;
+}
+
+#stayTotalLabel {
+    margin-top: 20px;
+}
+
+.stay-card__total {
+    margin: 0;
+    color: var(--ink);
+    font: 400 34px/1.2 var(--display);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+    .rooms-page .rooms-head h1 {
+        font-size: 42px;
+    }
+
+    .rooms-head {
+        padding: 34px 0 28px;
+    }
+
+    .stay-steps {
+        gap: 14px;
+        font-size: 14px;
+    }
+
+    .stay-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding-top: 22px;
+    }
+
+    .stay-card {
+        position: static;
+        order: -1;
+    }
+
+    .stay-card img {
+        display: none;
+    }
+
+    .stay-card__body {
+        padding: 18px;
+    }
+
+    .stay-panel {
+        padding: 24px 18px;
+    }
+
+    .stay-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .rooms-page main h2 {
+        font-size: 27px;
+    }
+
+    .stay-reference,
+    .stay-card__total {
+        font-size: 29px;
+    }
+
+    .stay-actions {
+        flex-direction: column-reverse;
+        margin-top: 28px;
+    }
+
+    .rooms-page main .stay-actions .rooms-btn {
+        width: 100%;
+    }
+}
+
+/* Printed confirmation: one clean page */
+@media print {
+    .site-nav,
+    .site-nav-spacer,
+    .skip-link,
+    .stay-steps,
+    .stay-actions,
+    .stay-card img,
+    footer {
+        display: none !important;
+    }
+
+    .rooms-page {
+        background: #fff;
+        font-size: 12pt;
+    }
+
+    .rooms-page .rooms-head h1 {
+        font-size: 30pt;
+    }
+
+    .rooms-head {
+        padding: 0 0 14pt;
+    }
+
+    .stay-columns {
+        display: block;
+        max-width: none;
+        padding: 14pt 0 0;
+    }
+
+    .stay-panel,
+    .stay-card {
+        position: static;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .stay-panel section + section {
+        margin-top: 14pt;
+    }
+
+    .rooms-page main h2 {
+        margin-bottom: 6pt;
+        font-size: 17pt;
+    }
+
+    .stay-list div,
+    .stay-tips li {
+        padding: 4pt 0;
+        font-size: 11pt;
+    }
+
+    .stay-card__body {
+        padding: 14pt 0 0;
+    }
+}

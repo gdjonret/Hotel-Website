@@ -4,20 +4,6 @@
     catch (_) { return null; }
   }
 
-  function formatDate(value) {
-    if (!value) return '—';
-    const [year, month, day] = value.split('-').map(Number);
-    return new Date(year, month - 1, day).toLocaleDateString(document.documentElement.lang || 'fr', {
-      day: 'numeric', month: 'long', year: 'numeric'
-    });
-  }
-
-  function formatMoney(value) {
-    return new Intl.NumberFormat('fr-FR', {
-      style: 'currency', currency: 'XAF', maximumFractionDigits: 0
-    }).format(Number(value) || 0).replace('XAF', 'FCFA');
-  }
-
   function setText(id, value) {
     document.getElementById(id)?.replaceChildren(String(value ?? '—'));
   }
@@ -34,13 +20,15 @@
     const { booking, guest, total } = snapshot;
     const render = () => {
       setText('bookingReference', confirmed.bookingReference || confirmed.confirmationNumber || confirmed.id || '—');
-      setText('confirmRoomType', window.roomDisplayName(confirmed.roomType || booking.roomType));
-      setText('checkIn', formatDate(confirmed.checkInDate || booking.checkInDate));
-      setText('checkOut', formatDate(confirmed.checkOutDate || booking.checkOutDate));
+      window.showStayCard({
+        ...booking,
+        roomType: confirmed.roomType || booking.roomType,
+        checkInDate: confirmed.checkInDate || booking.checkInDate,
+        checkOutDate: confirmed.checkOutDate || booking.checkOutDate
+      }, Number(confirmed.totalPrice ?? total));
       setText('guestName', confirmed.guestName || `${guest.firstName || ''} ${guest.lastName || ''}`.trim());
       setText('guestEmail', confirmed.guestEmail || guest.email);
       setText('guestPhone', confirmed.guestPhone || guest.phone);
-      setText('confirmTotalAmount', formatMoney(confirmed.totalPrice ?? total));
     };
     render();
     window.onLanguage(render);
@@ -51,12 +39,11 @@
     sessionStorage.removeItem('guestDetails');
     sessionStorage.removeItem('paymentMethod');
     sessionStorage.removeItem('paymentStatus');
-  });
 
-  window.printConfirmation = () => window.print();
-  window.returnToHomepage = () => {
-    sessionStorage.removeItem('confirmedBooking');
-    sessionStorage.removeItem('confirmationSnapshot');
-    window.location.assign('/');
-  };
+    document.getElementById('printConfirmation').addEventListener('click', () => window.print());
+    document.getElementById('returnHome').addEventListener('click', () => {
+      sessionStorage.removeItem('confirmedBooking');
+      sessionStorage.removeItem('confirmationSnapshot');
+    });
+  });
 })();

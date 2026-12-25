@@ -179,7 +179,8 @@ document.addEventListener('DOMContentLoaded', function () {
         checkInDate: checkIn,
         checkOutDate: checkOut,
         guests,
-        price: Number(card.dataset.price) // per night
+        price: Number(card.dataset.price), // per night
+        photo: JSON.parse(card.querySelector('.stay-room__photos').dataset.images)[0]
       };
       sessionStorage.setItem('bookingDetails', JSON.stringify(booking));
       window.saveBookingState({ checkIn, checkOut, adults: guests });

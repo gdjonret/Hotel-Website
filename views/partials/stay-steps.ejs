@@ -1,0 +1,5 @@
+<ol class="stay-steps">
+    <% [['details', 'Coordonnées'], ['review', 'Vérification'], ['confirmation', 'Confirmation']].forEach(([key, label], i) => { %>
+    <li<%- i + 1 === step ? ' aria-current="step"' : '' %> data-i18n="bookingSteps.steps.<%= key %>"><%= label %></li>
+    <% }) %>
+</ol>

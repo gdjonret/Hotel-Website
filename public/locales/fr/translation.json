@@ -751,5 +751,38 @@
     "dance": "Danse traditionnelle au Tchad",
     "chebe": "Poudre de chebe, soin traditionnel des cheveux",
     "gumArabic": "Production de gomme arabique au Tchad"
+  },
+  "bookingSteps": {
+    "steps": {
+      "details": "Coordonnées",
+      "review": "Vérification",
+      "confirmation": "Confirmation"
+    },
+    "detailsTitle": "Vos coordonnées",
+    "detailsIntro": "Quelques informations pour préparer votre arrivée",
+    "reviewTitle": "Vérifiez et confirmez",
+    "reviewIntro": "Vous paierez à votre arrivée",
+    "you": "Vous",
+    "address": "Votre adresse",
+    "request": "Une demande particulière ?",
+    "requestHint": "Régime alimentaire, accessibilité, préférences",
+    "requestLabel": "Demande particulière",
+    "optional": "(facultatif)",
+    "backToRooms": "Retour aux chambres",
+    "continue": "Continuer",
+    "yourInfo": "Vos informations",
+    "edit": "Modifier",
+    "name": "Nom",
+    "notGiven": "Non indiqué",
+    "payment": "Paiement",
+    "paymentText": "Le paiement se fait à votre arrivée à l'hôtel, en espèces ou par carte de crédit ou débit.",
+    "total_one": "Total estimé, {{count}} nuit",
+    "total_other": "Total estimé, {{count}} nuits",
+    "rate": "{{rate}} par nuit, hors taxes et frais éventuels",
+    "reference": "Référence de réservation",
+    "beforeArrival": "Avant votre arrivée",
+    "times": "Arrivée à partir de 12h00, départ à 12h00 (midi).",
+    "bringId": "Apportez une pièce d'identité valide.",
+    "question": "Une question ?"
   }
 }

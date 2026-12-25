@@ -2,334 +2,58 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261225">
-    <link rel="stylesheet" href="/css/GuestDetails.css?v=20261225">
-    <link rel="stylesheet" href="/css/Checkout.css?v=20261225">
-    <link rel="stylesheet" href="/css/hotel-checkout.css?v=20261225">
-    <link rel="stylesheet" href="/css/progress-bar.css?v=20261225">
-    <style>
-        .guest-details-review {
-            padding: 20px 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        .detail-item {
-            margin-bottom: 20px;
-        }
-        .detail-item label {
-            font-size: 0.9em;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-        .detail-item p {
-            margin: 0;
-            color: #333;
-            font-size: 1.1em;
-        }
-        .detail-item i {
-            margin-right: 8px;
-            color: #495057;
-            font-size: 0.9em;
-        }
-        .section-title {
-            color: #2c3e50;
-            font-size: 1.5em;
-            font-weight: 300;
-            margin-bottom: 30px;
-            text-align: center;
-            position: relative;
-        }
-        .section-title:after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 2px;
-            background: #007bff;
-            margin: 15px auto 0;
-        }
-        .payment-options {
-            margin-top: 40px;
-            padding-top: 20px;
-        }
-        .payment-options .alert {
-            border: none;
-            background-color: #f8f9fa;
-            border-left: 4px solid #17a2b8;
-        }
-        .payment-options ul {
-            list-style-type: none;
-            padding-left: 20px;
-            margin-top: 15px;
-        }
-        .payment-options ul li {
-            margin-bottom: 8px;
-            color: #495057;
-        }
-        .payment-options ul li:before {
-            content: "✓";
-            margin-right: 10px;
-            color: #28a745;
-        }
-        .button-group {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 30px;
-            padding: 0;
-        }
-        .button-group .btn {
-            min-width: 120px;
-            padding: 12px 25px;
-            font-size: 1rem;
-            font-weight: 500;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-        .button-group .btn-secondary {
-            background-color: #6c757d;
-            border-color: #6c757d;
-            color: white;
-        }
-        .button-group .btn-secondary:hover {
-            background-color: #5a6268;
-            border-color: #545b62;
-        }
-        .button-group .btn-primary {
-            background-color: #28a745;
-            border-color: #28a745;
-        }
-        .button-group .btn-primary:hover {
-            background-color: #218838;
-            border-color: #1e7e34;
-        }
-        .button-group .btn i {
-            margin: 0 8px;
-        }
-        @media (max-width: 576px) {
-            .button-group {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .button-group .btn {
-                width: 100%;
-            }
-        }
-        .detail-section {
-            margin-bottom: 30px;
-        }
-        .detail-section-title {
-            font-size: 1.1em;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #eee;
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
+    <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
-    <div class="room-image">
-        <img src="/images/h1.jpg" alt="Standard Room">
-    </div>
-    <div class="container">
-        <%- include("../partials/progress-steps.ejs", {currentStep: 3}) %>
 
-        <div class="row">
-            <!-- Left Column: Booking Summary -->
-            <div class="col-md-4">
-                <%- include("../partials/booking-summary.ejs") %>
-            </div>
+    <main>
+        <header class="rooms-head">
+            <h1 data-i18n="bookingSteps.reviewTitle">Vérifiez et confirmez</h1>
+            <p data-i18n="bookingSteps.reviewIntro">Vous paierez à votre arrivée</p>
+            <%- include("../partials/stay-steps.ejs", { step: 2 }) %>
+        </header>
 
-            <!-- Right Column: Guest Details Review and Payment Options -->
-            <div class="col-md-8">
-                <div class="hotel-checkout">
-                    <div class="checkout-header">
-                        <h1 data-i18n="checkout.title">Vérifiez vos informations</h1>
-                        <p data-i18n="checkout.subtitle">Veuillez confirmer vos informations avant de continuer</p>
+        <div class="rooms-wrap stay-columns">
+            <div class="stay-panel">
+                <section>
+                    <div class="stay-heading">
+                        <h2 data-i18n="bookingSteps.yourInfo">Vos informations</h2>
+                        <a href="/GuestDetails" data-i18n="bookingSteps.edit">Modifier</a>
                     </div>
-                    
-                    <div class="checkout-body">
-                        <!-- Personal Information -->
-                        <div class="checkout-section">
-                            <h2 data-i18n="checkout.personalInfo">Informations personnelles</h2>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">Prénom</span></label>
-                                        <p id="reviewFirstName">—</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Nom de famille</span></label>
-                                        <p id="reviewLastName">—</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Adresse e-mail</span></label>
-                                        <p id="reviewEmail">—</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Numéro de téléphone</span></label>
-                                        <p id="reviewPhone">—</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Address Information -->
-                        <div class="checkout-section">
-                            <h2 data-i18n="checkout.addressInfo">Informations sur l'adresse</h2>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-city"></i> <span data-i18n="guestDetails.city">Ville</span></label>
-                                        <p id="reviewCity">—</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Pays</span></label>
-                                        <p id="reviewCountry">—</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-mail-bulk"></i> <span data-i18n="guestDetails.zip">Code postal</span></label>
-                                        <p id="reviewZip">—</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Additional Information -->
-                        <div class="checkout-section">
-                            <h2 data-i18n="checkout.additionalInfo">Informations supplémentaires</h2>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="detail-item">
-                                        <label><i class="fas fa-comment"></i> <span data-i18n="guestDetails.specialRequests">Demandes spéciales</span></label>
-                                        <p id="reviewSpecialRequests">—</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    
-                        <!-- Payment Options Section -->
-                        <div class="checkout-section">
-                            <h2 data-i18n="checkout.paymentOptions">Options de paiement</h2>
-                            <div class="payment-info">
-                                <p><i class="fas fa-info-circle"></i> <span data-i18n="checkout.paymentInfo">Le paiement sera collecté à l'arrivée. Vous pouvez payer en utilisant:</span></p>
-                                <ul>
-                                    <li data-i18n="checkout.creditCard">Carte de crédit/débit</li>
-                                    <li data-i18n="checkout.cash">Espèces</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Buttons -->
-                        <div class="button-group">
-                            <button type="button" onclick="goBackToGuestDetails()">
-                                <i class="fas fa-arrow-left"></i> <span data-i18n="checkout.back">Retour</span>
-                            </button>
-                            <button type="button" id="confirmReservationButton" class="btn btn-primary">
-                                <span data-i18n="checkout.confirm">Confirmer la réservation</span> <i class="fas fa-arrow-right"></i>
-                            </button>
-                        </div>
-                        <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
-                    </div>
+                    <dl class="stay-list">
+                        <div><dt data-i18n="bookingSteps.name">Nom</dt><dd id="reviewName">—</dd></div>
+                        <div><dt data-i18n="guestDetails.email">Adresse e-mail</dt><dd id="reviewEmail">—</dd></div>
+                        <div><dt data-i18n="guestDetails.phone">Numéro de téléphone</dt><dd id="reviewPhone">—</dd></div>
+                        <div><dt data-i18n="guestDetails.country">Pays</dt><dd id="reviewCountry">—</dd></div>
+                        <div><dt data-i18n="guestDetails.city">Ville</dt><dd id="reviewCity">—</dd></div>
+                        <div><dt data-i18n="guestDetails.zip">Code postal</dt><dd id="reviewZip">—</dd></div>
+                        <div><dt data-i18n="bookingSteps.requestLabel">Demande particulière</dt><dd id="reviewSpecialRequests">—</dd></div>
+                    </dl>
+                </section>
+                <section>
+                    <h2 data-i18n="bookingSteps.payment">Paiement</h2>
+                    <p class="stay-text" data-i18n="bookingSteps.paymentText">Le paiement se fait à votre arrivée à l'hôtel, en espèces ou par carte de crédit ou débit.</p>
+                </section>
+                <div class="stay-actions">
+                    <a href="/GuestDetails" data-i18n="checkout.back">Retour</a>
+                    <button type="button" class="rooms-btn" id="confirmReservationButton"><span data-i18n="checkout.confirm">Confirmer la réservation</span></button>
                 </div>
+                <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
             </div>
+            <%- include("../partials/stay-card.ejs") %>
         </div>
-    </div>
+    </main>
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-    
-    <!-- Utility libraries (load before page scripts) -->
     <script src="/js/lib/utils.js?v=20261230"></script>
-    <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
-    <script src="/js/pages/checkout.js?v=20261225"></script>
-    <script>
-        function loadGuestDetails() {
-            try {
-                const raw = sessionStorage.getItem('guestDetails');
-                return raw ? JSON.parse(raw) : null;
-            } catch (_) {
-                return null;
-            }
-        }
+    <script src="/js/lib/stay-card.js?v=20261230"></script>
+    <script src="/js/pages/checkout.js?v=20261230"></script>
 
-        document.addEventListener('DOMContentLoaded', function() {
-            if (!window.requireBookingState()) return;
-            if (!loadGuestDetails()) {
-                window.location.replace('/GuestDetails');
-                return;
-            }
-            // Track page view
-            if (window.trackPageView) {
-                window.trackPageView('Checkout');
-            }
-            if (window.trackBookingStep) {
-                window.trackBookingStep('Checkout Page');
-            }
-            
-            const render = () => {
-                loadBookingSummary();
-                loadGuestDetailsReview();
-            };
-            render();
-            window.onLanguage(async () => {
-                render();
-                await window.loadCountries();
-                loadGuestDetailsReview();
-            });
-        });
-
-        function loadGuestDetailsReview() {
-            const guestDetails = loadGuestDetails();
-            
-            if (!guestDetails) {
-                console.warn('No guest details found');
-                return;
-            }
-            
-            // Update review fields with null checks
-            const setTextContent = (id, value) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = value || '—';
-            };
-            
-            setTextContent('reviewFirstName', guestDetails.firstName);
-            setTextContent('reviewLastName', guestDetails.lastName);
-            setTextContent('reviewEmail', guestDetails.email);
-            setTextContent('reviewPhone', guestDetails.phone);
-            setTextContent('reviewCity', guestDetails.city);
-            const countryKey = `countries.${guestDetails.country}`;
-            setTextContent('reviewCountry', window.i18next?.exists(countryKey) ? window.t(countryKey) : guestDetails.country);
-            setTextContent('reviewZip', guestDetails.zip);
-            setTextContent('reviewSpecialRequests', guestDetails.specialRequests || window.t('checkout.none'));
-        }
-
-        function goBackToGuestDetails() {
-            window.location.href = '/GuestDetails';
-        }
-
-    </script>
-    
-    <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
     <script src="/js/i18n-client.js?v=20261230"></script>
