@@ -1810,6 +1810,9 @@ body:has(.booking-page-shell) {
 }
 
 .booking-page-shell .sorting-dropdown {
+    position: static;
+    padding: 0;
+    background: none;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -2133,7 +2136,7 @@ body:has(.booking-page-shell) {
         gap: 14px;
     }
 
-    .booking-page-shell .sorting-dropdown {
+    .booking-page-shell .sorting-container {
         width: 100%;
     }
 
@@ -2290,6 +2293,14 @@ footer .footer-brand h2 {
     box-shadow: 0 15px 36px rgba(68, 35, 18, 0.16);
     color: #2e1a12;
 }
+
+.booking-hero + .booking-page-shell .booking-form-modern {
+    position: relative;
+    overflow: visible;
+    scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+.booking-hero + .booking-page-shell .booking-card.is-picking .card-content { box-shadow: inset 0 -3px 0 #185c2d; }
 
 .booking-hero + .booking-page-shell .booking-form-modern h2 { display: none; }
 

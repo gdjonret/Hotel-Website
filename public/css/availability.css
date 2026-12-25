@@ -1,312 +1,194 @@
-/* ==================== */
-/* CHECK AVAILABILITY STYLES */
-/* ==================== */
-
+/* Homepage booking bar */
 .book {
-    padding: 40px 0;
-    background: #282834;
-    color: #fff;
+    position: relative;
+    z-index: 20;
+    padding: 0 16px;
+    margin-top: -32px;
 }
 
-.book .grid {
-    display: grid;
-    grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
-    grid-gap: 20px;
-    width: 100%;
-    max-width: 1200px;
+.stay-bar {
+    position: relative;
+    max-width: 1120px;
     margin: 0 auto;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(27, 67, 50, 0.18);
+    color: var(--text-primary);
+    scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
-.book h1 {
-    font-family: serif;
-    font-size: 28px;
-    margin-top: 35px
+.stay-bar form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
 }
 
-.book span {
-    color: #7fc142;
+.stay-bar__field {
+    display: block;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 0;
+    border-bottom: 1px solid #dfe7e2;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
 }
 
-.book input {
-    padding: 20px;
-    outline: none;
-    border: none;
-    width: 100%;
+button.stay-bar__field:hover {
+    background: #f4f8f6;
 }
 
-.book input[type="submit"], .book .btn-success {
-    background: #7fc142;
-    color: #14260a;
-    border: none;
+button.stay-bar__field:first-of-type {
+    border-top-left-radius: 14px;
+}
+
+#departureField {
+    border-left: 1px solid #dfe7e2;
+}
+
+.stay-bar__field.is-picking {
+    box-shadow: inset 0 -3px 0 var(--primary);
+}
+
+.stay-bar__label {
+    display: block;
+    color: #56645c;
+    font-size: 13px;
+}
+
+.stay-bar__value {
+    display: block;
+    font-size: 17px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 12px 28px;
     white-space: nowrap;
-    transition: all 0.3s ease;
 }
 
-.book input[type="submit"]:hover, .book .btn-success:hover {
-    background: #6ba635;
-    transform: translateY(-2px);
+.stay-bar__value.is-empty {
+    color: #56645c;
+    font-weight: 400;
 }
 
-.book input[type="submit"]:active, .book .btn-success:active {
-    background: #5a8f2a;
-    transform: translateY(0);
+.stay-bar__guests {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
-.book .grid > input[type="submit"] {
-    width: auto;            /* shrink to fit text */
-    padding: 12px 20px;     /* smaller button padding */
-    justify-self: center;   /* center within the grid (use start/end if you prefer) */
-    /* optional tweaks */
+
+.stay-bar__guests a {
+    display: inline-block;
+    padding: 4px 0;
+    color: var(--primary);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.stay-bar__steps {
+    display: flex;
+    gap: 8px;
+}
+
+.stay-bar__steps button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--primary);
     font-size: 14px;
-    border-radius: 6px;
-    margin-top: 20px;
-  }
-/* Bootstrap form customization */
-.book .form-control {
-    padding: 12px 15px;
-    border-radius: 4px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    height: auto;
 }
 
-.book .form-control:focus {
-    border-color: #7fc142;
-    box-shadow: 0 0 0 0.25rem rgba(127, 193, 66, 0.25);
+.stay-bar__steps button:disabled {
+    border-color: #c4cfc9;
+    color: #a3aea8;
 }
 
-.book .form-label {
+.stay-bar__submit,
+.stay-cal__go {
+    min-height: 52px;
+    padding: 0 28px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--primary);
     color: #fff;
-    font-weight: 500;
-    margin-bottom: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
 }
-/* Flatpickr styling has been moved to flatpickr.css */
 
-/* Fix date input appearance on mobile */
-.book input[type="date"].form-control {
-    min-height: 48px;
+.stay-bar__submit {
+    grid-column: 1 / -1;
+    margin: 16px;
 }
-/* Flatpickr writes to the same input — just style the input */
 
+.stay-bar__submit:hover,
+.stay-cal__go:hover {
+    background: var(--primary-dark);
+}
 
-/* Enhanced booking form styles for mobile */
-/* Enhanced booking form styles for mobile */
-@media screen and (max-width: 844px) {
+.stay-bar :is(button, a):focus-visible,
+.stay-cal :is(button, [role="button"]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* The slide dots sit on the photo, above the booking bar */
+.hero > [role="group"] {
+    position: absolute;
+    inset: auto 0 44px;
+    z-index: 5;
+    margin: 0 !important;
+}
+
+.hero .dot {
+    width: 12px;
+    height: 12px;
+    margin: 0 4px;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.hero .dot:is(.active, :hover) {
+    background-color: #fff;
+}
+
+.hero .numbertext {
+    display: none;
+}
+
+@media (min-width: 992px) {
     .book {
-        padding: 25px 0;
-        background: #282834;
-        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
-        position: relative;
-        z-index: 10;
+        margin-top: -48px;
     }
- 
-    .book .container {
-        padding: 0 20px;
-        max-width: 100%;
-        width: 100%;
+
+    .stay-bar form {
+        grid-template-columns: 1fr 1fr 1.3fr auto;
+        align-items: stretch;
     }
- 
- 
-    .book .form {
-        width: 100%;
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    .stay-bar__field {
+        padding: 18px 22px;
+        border-bottom: 0;
     }
- 
-    .book .grid {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        background: rgba(255, 255, 255, 0.05);
-        padding: 20px;
-        border-radius: 8px;
-        width: 100%;
-        max-width: 500px;
-        margin: 0 auto;
+
+    button.stay-bar__field:first-of-type {
+        border-bottom-left-radius: 14px;
     }
- 
- 
-    .book h1 {
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: 0.5px;
+
+    .stay-bar__guests {
+        grid-column: auto;
+        padding-block: 8px;
+        border-left: 1px solid #dfe7e2;
     }
- 
- 
-    .book h1 span {
-        color: #7fc142;
-        position: relative;
+
+    .stay-bar__submit {
+        grid-column: auto;
+        align-self: center;
+        margin: 0 18px 0 0;
     }
- 
- 
-    .book h1 span::after {
-        content: '';
-        position: absolute;
-        bottom: -5px;
-        left: 0;
-        width: 100%;
-        height: 2px;
-        background: #7fc142;
-        opacity: 0.7;
+
+    .hero > [role="group"] {
+        bottom: 64px;
     }
- 
- 
-    .book input {
-        width: 100%;
-        padding: 15px 15px 15px 45px;
-        border-radius: 8px;
-        background: white;
-        font-size: 16px;
-        border: 1px solid rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
-        position: relative;
-    }
- 
- 
-    /* Add icons to inputs with pseudo-elements */
-    .book input#arrivalDate,
-    .book #arrivalDate + .flatpickr-input {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%237fc142" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
-        background-repeat: no-repeat;
-        background-position: 15px center;
-    }
- 
- 
-    .book input#departureDate,
-    .book #departureDate + .flatpickr-input {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%237fc142" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>');
-        background-repeat: no-repeat;
-        background-position: 15px center;
-    }
- 
- 
-    .book input#adults {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%237fc142" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>');
-        background-repeat: no-repeat;
-        background-position: 15px center;
-        -webkit-appearance: textfield;
-        -moz-appearance: textfield;
-        appearance: textfield; /* Standard property for compatibility */
-    }
-   
-    /* Remove spinner arrows for Chrome, Safari, Edge, Opera */
-    .book input#adults::-webkit-outer-spin-button,
-    .book input#adults::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
-   
-    /* Style for placeholder left-aligned and input value centered */
-    .book input#adults::placeholder {
-        text-align: left;
-    }
-   
-    /* When the input has a value (not empty), center the text */
-   /* .book input#adults:not(:placeholder-shown) {
-        text-align: center;
-    } */
-   
-    /* Add custom styles for number input padding */
-    .book input[type="number"] {
-        padding-left: 45px;
-        padding-right: 15px;
-    }
- 
- 
-    .book input:focus {
-        border-color: #7fc142;
-        box-shadow: 0 0 0 2px rgba(127, 193, 66, 0.2);
-        outline: none;
-    }
- 
- 
-    .book input[type="submit"] {
-        background: #7fc142;
-        color: #14260a;
-        font-weight: 600;
-        text-transform: uppercase;
-        margin-top: 5px;
-        letter-spacing: 1px;
-        border: none;
-        padding: 16px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        overflow: hidden;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
- 
- 
-    .book input[type="submit"]:hover {
-        background: #6baa32;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
- 
- 
-    .book input[type="submit"]:active {
-        transform: translateY(0);
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
- 
- 
-    /* Fix date input appearance and placeholder on iOS */
-   .book input[type="date"] {
-        -webkit-appearance: none;
-        appearance: none;
-        padding-right: 15px;
-        color: #333;
-    }
- 
- 
-    .book input[type="date"]::-webkit-datetime-edit {
-        padding: 0;
-    }
- 
- 
-    .book input[type="date"]::-webkit-calendar-picker-indicator {
-        background: transparent;
-        padding: 8px;
-        cursor: pointer;
-        position: absolute;
-        right: 10px;
-        opacity: 0.7;
-    }
- 
- 
-    .book input[type="date"]:not(:valid):before {
-        content: attr(placeholder);
-        color: #757575;
-        position: absolute;
-    }
-   
- 
- 
-    /* Improve touch targets */
-    .book input,
-    .book input[type="submit"] {
-        min-height: 50px;
-    }
- 
- 
-    /* Add subtle animation for better UX */
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
- 
- 
-    .book .grid {
-        animation: fadeIn 0.4s ease-out;
-    }
- }
- 
- 
- 
+}

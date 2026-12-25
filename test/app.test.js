@@ -92,6 +92,14 @@ test('booking page answers quickly when the backend hangs', async (t) => {
   assert.ok(get.mock.calls[0].arguments[1].timeout <= 10000);
 });
 
+test('booking bar gets the lowest price and guest limit, and copes without them', async (t) => {
+  const get = t.mock.method(axios, 'get', async () => ({ data: [{ baseRate: 25000, capacity: 2 }, { baseRate: 20000, capacity: 3 }] }));
+  const response = await request(app).get('/api/stay-options').expect(200);
+  assert.deepEqual(response.body, { maxGuests: 3, fromRate: 20000 });
+  get.mock.mockImplementation(async () => { throw new Error('down'); });
+  await request(app).get('/api/stay-options').expect(503);
+});
+
 test('guest details are never written to the logs', async (t) => {
   const lines = [];
   for (const method of ['log', 'error', 'warn']) t.mock.method(console, method, (...args) => lines.push(require('node:util').inspect(args, { depth: 9 })));

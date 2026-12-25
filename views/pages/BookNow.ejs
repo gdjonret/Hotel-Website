@@ -5,9 +5,9 @@
     <!-- Custom Flatpickr CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   
-    <link rel="stylesheet" href="/css/flatpickr.css?v=20261225">
+    <link rel="stylesheet" href="/css/flatpickr.css?v=20261227">
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css?v=20261225">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261227">
     <link rel="stylesheet" href="/css/progress-bar.css?v=20261225">
 </head>
 
@@ -77,11 +77,9 @@
                                     <div class="card-value" id="checkin-display">14</div>
                                     <div class="card-month">Sep 2025</div>
                                 </div>
-                                <button class="card-dropdown" type="button" data-i18n="[aria-label]a11y.chooseDate" aria-label="Choisir une date">
-                                    <i class="fas fa-chevron-down"></i>
-                                </button>
+                                <i class="fas fa-chevron-down card-dropdown" aria-hidden="true"></i>
                             </div>
-                            <input type="text" id="checkin" class="hidden-input" placeholder="MM-DD-YYYY" data-i18n="[aria-label]bookNow.arrival" aria-label="Arrivée" required>
+                            <input type="hidden" id="checkin">
                         </div>
                         
                         <!-- Check-out Card -->
@@ -93,11 +91,9 @@
                                     <div class="card-value" id="checkout-display">15</div>
                                     <div class="card-month">Sep 2025</div>
                                 </div>
-                                <button class="card-dropdown" type="button" data-i18n="[aria-label]a11y.chooseDate" aria-label="Choisir une date">
-                                    <i class="fas fa-chevron-down"></i>
-                                </button>
+                                <i class="fas fa-chevron-down card-dropdown" aria-hidden="true"></i>
                             </div>
-                            <input type="text" id="checkout" class="hidden-input" placeholder="MM-DD-YYYY" data-i18n="[aria-label]bookNow.departure" aria-label="Départ" required>
+                            <input type="hidden" id="checkout">
                         </div>
                         
                         <!-- Number of Adults Card -->
@@ -475,7 +471,8 @@
     <script src="/js/lib/utils.js?v=20261225"></script>
     <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/flatpickr-helpers.js?v=20261225"></script>
+    <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
+    <script src="/js/lib/stay-calendar.js?v=20261227"></script>
     
     <!-- Pass server defaults to JavaScript -->
     <script>
@@ -484,11 +481,11 @@
         window.defaultGuests = '<%= defaultGuests %>';   
     </script>
  
-    <script src="/js/pages/bookNow.js?v=20261225"></script>
+    <script src="/js/pages/bookNow.js?v=20261227"></script>
     
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261227"></script>
+    <script src="/js/i18n-client.js?v=20261228"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@
       // Function to update card displays
       function updateCardDisplays(explicitCheckIn, explicitCheckOut) {
         // Update check-in display
-        const checkInDisplayValue = toYmd($in.value || $in._flatpickr?.altInput?.value);
+        const checkInDisplayValue = toYmd($in.value);
         if ($checkinDisplay && checkInDisplayValue) {
           const date = parseYmd(checkInDisplayValue);
           if (date) {
@@ -94,7 +94,7 @@
         }
 
         // Update check-out display
-        const checkOutDisplayValue = toYmd($out.value || $out._flatpickr?.altInput?.value);
+        const checkOutDisplayValue = toYmd($out.value);
         if ($checkoutDisplay && checkOutDisplayValue) {
           const date = parseYmd(checkOutDisplayValue);
           if (date) {
@@ -111,10 +111,8 @@
           $adultsDisplay.textContent = window.t('bookNow.adultCount', { count }) || `${count} adulte${count === 1 ? '' : 's'}`;
         }
 
-        const selectedCheckIn = $in._flatpickr?.selectedDates?.[0] || null;
-        const selectedCheckOut = $out._flatpickr?.selectedDates?.[0] || null;
-        const checkInValue = toYmd(explicitCheckIn || $in.value || $in._flatpickr?.altInput?.value || $in._flatpickr?.input?.value);
-        const checkOutValue = toYmd(explicitCheckOut || $out.value || $out._flatpickr?.altInput?.value || $out._flatpickr?.input?.value);
+        const checkInValue = toYmd(explicitCheckIn || $in.value);
+        const checkOutValue = toYmd(explicitCheckOut || $out.value);
         const parseDisplayedDate = (dayElement, monthElement) => {
           const day = Number(dayElement?.textContent);
           const monthYear = monthElement?.textContent?.trim();
@@ -122,11 +120,9 @@
           const parsed = new Date(`${day} ${monthYear}`);
           return Number.isNaN(parsed.getTime()) ? null : parsed;
         };
-        const checkInDate = selectedCheckIn ||
-          (checkInValue ? parseYmd(checkInValue) : null) ||
+        const checkInDate = (checkInValue ? parseYmd(checkInValue) : null) ||
           parseDisplayedDate($checkinDisplay, $checkinMonth);
-        const checkOutDate = selectedCheckOut ||
-          (checkOutValue ? parseYmd(checkOutValue) : null) ||
+        const checkOutDate = (checkOutValue ? parseYmd(checkOutValue) : null) ||
           parseDisplayedDate($checkoutDisplay, $checkoutMonth);
         const nights = checkInDate && checkOutDate
           ? Math.round((checkOutDate - checkInDate) / 86400000)
@@ -153,44 +149,17 @@
         });
       }
 
-      // Make cards clickable
-      if ($checkinCard) {
-        $checkinCard.setAttribute('tabindex', '0');
-        $checkinCard.setAttribute('role', 'button');
-        $checkinCard.setAttribute('aria-label', 'Choisir la date d’arrivée');
-        $checkinCard.addEventListener('click', () => {
-          if ($in._flatpickr) {
-            $in._flatpickr.open();
-          } else {
-            $in.focus();
-          }
-        });
-        $checkinCard.addEventListener('keydown', (e) => {
+      // Both date cards open the same calendar
+      [$checkinCard, $checkoutCard].forEach((card) => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            $in._flatpickr ? $in._flatpickr.open() : $in.focus();
+            card.click();
           }
         });
-      }
-
-      if ($checkoutCard) {
-        $checkoutCard.setAttribute('tabindex', '0');
-        $checkoutCard.setAttribute('role', 'button');
-        $checkoutCard.setAttribute('aria-label', 'Choisir la date de départ');
-        $checkoutCard.addEventListener('click', () => {
-          if ($out._flatpickr) {
-            $out._flatpickr.open();
-          } else {
-            $out.focus();
-          }
-        });
-        $checkoutCard.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            $out._flatpickr ? $out._flatpickr.open() : $out.focus();
-          }
-        });
-      }
+      });
 
       if ($adultsCard) {
         $adultsCard.setAttribute('tabindex', '0');
@@ -250,31 +219,22 @@
         });
       }
 
-      // 1) Flatpickr init using centralized helper
-      let outPicker = null;
-      let inPicker = null;
-      if (window.initFlatpickrChad) {
-        // Initialize checkout picker (no minDate initially)
-        outPicker = !$out._flatpickr && window.initFlatpickrChad($out, {
-          minDate: null // Will be set dynamically based on check-in
-        });
-        
-        // Initialize check-in picker with onChange handler
-        inPicker = !$in._flatpickr && window.initFlatpickrChad($in, {
-          onChange(selected) {
-            if (!selected[0]) return;
-            const next = new Date(selected[0]);
-            next.setDate(next.getDate() + 1);
-            // set checkout minDate and clear invalid value
-            const picker = $out._flatpickr;
-            if (picker) {
-              picker.set('minDate', next);
-              const co = picker.selectedDates[0];
-              if (co && co < next) picker.clear();
-            }
-          }
-        });
-      }
+      // 1) Calendar for the whole stay
+      const roomRates = Array.from(document.querySelectorAll('.room-details'))
+        .map((room) => Number(room.dataset.price)).filter((price) => price > 0);
+      const calendar = window.createStayCalendar({
+        anchor: qs('.booking-form-modern'),
+        triggers: { in: $checkinCard, out: $checkoutCard },
+        action: 'bookNow.checkAvailability',
+        onAction: () => $form.requestSubmit(),
+        onChange(checkIn, checkOut) {
+          // The search keeps its previous dates until the new stay is complete
+          if (!checkOut || ($in.value === checkIn && $out.value === checkOut)) return;
+          setInputValue($in, checkIn);
+          setInputValue($out, checkOut);
+        },
+        rate: () => (roomRates.length ? Math.min(...roomRates) : 0)
+      });
   
       // 2) Read URL params coming from Home/Availability
       const qp = {
@@ -292,16 +252,8 @@
   
       // 4) Apply to inputs
       setInputValue($in, checkIn);
-      // link minDate for checkout when we have a checkin
-      if (checkIn && $out._flatpickr) {
-        const min = parseYmd(checkIn);
-        if (min) {
-          const next = new Date(min);
-          next.setDate(next.getDate() + 1);
-          $out._flatpickr.set('minDate', next);
-        }
-      }
       setInputValue($out, checkOut);
+      calendar.setDates(checkIn, checkOut);
       if ($ad && adults != null && adults !== '') {
         // Never keep a guest count that no room can hold
         const maxGuests = Math.max(...Array.from($ad.options).map((option) => Number(option.value) || 0));
@@ -328,28 +280,21 @@
       // 7) Wire changes → storage & keep minDate in sync (with debouncing)
       // Debounced save function to avoid excessive storage writes
       const debouncedSave = window.debounce ? window.debounce(() => {
-        const ci = toYmd($in.value || $in._flatpickr?.input?.value);
-        const co = toYmd($out.value || $out._flatpickr?.input?.value);
+        const ci = toYmd($in.value);
+        const co = toYmd($out.value);
         const ad = getAdultsSafe($ad);
         saveState({ checkIn: ci, checkOut: co, adults: ad });
         if (typeof loadBookingSummary === 'function') loadBookingSummary();
       }, 300) : null;
 
       $in.addEventListener('change', () => {
-        const v = toYmd($in.value || $in._flatpickr?.input?.value);
-        // update checkout minDate on the fly
-        if (v && $out._flatpickr) {
-          const min = parseYmd(v);
-          const next = new Date(min);
-          next.setDate(next.getDate() + 1);
-          $out._flatpickr.set('minDate', next);
-        }
+        const v = toYmd($in.value);
         updateCardDisplays();
         // Use debounced save if available, otherwise save immediately
         if (debouncedSave) {
           debouncedSave();
         } else {
-          saveState({ checkIn: v, checkOut: toYmd($out.value || $out._flatpickr?.input?.value), adults: getAdultsSafe($ad) });
+          saveState({ checkIn: v, checkOut: toYmd($out.value), adults: getAdultsSafe($ad) });
           if (typeof loadBookingSummary === 'function') loadBookingSummary();
         }
       });
@@ -358,8 +303,8 @@
         if (debouncedSave) {
           debouncedSave();
         } else {
-          const v = toYmd($out.value || $out._flatpickr?.input?.value);
-          saveState({ checkIn: toYmd($in.value || $in._flatpickr?.input?.value), checkOut: v, adults: getAdultsSafe($ad) });
+          const v = toYmd($out.value);
+          saveState({ checkIn: toYmd($in.value), checkOut: v, adults: getAdultsSafe($ad) });
           if (typeof loadBookingSummary === 'function') loadBookingSummary();
         }
       });
@@ -368,7 +313,7 @@
         if (debouncedSave) {
           debouncedSave();
         } else {
-          saveState({ checkIn: toYmd($in.value || $in._flatpickr?.input?.value), checkOut: toYmd($out.value || $out._flatpickr?.input?.value), adults: getAdultsSafe($ad) });
+          saveState({ checkIn: toYmd($in.value), checkOut: toYmd($out.value), adults: getAdultsSafe($ad) });
           if (typeof loadBookingSummary === 'function') loadBookingSummary();
         }
       });
@@ -377,8 +322,8 @@
       if ($form) {
         $form.addEventListener('submit', (e) => {
           e.preventDefault();
-          const ci = toYmd($in.value || $in._flatpickr?.input?.value);
-          const co = toYmd($out.value || $out._flatpickr?.input?.value);
+          const ci = toYmd($in.value);
+          const co = toYmd($out.value);
           const g  = getAdultsSafe($ad);
   
           if (!ci || !co || !g) {
@@ -434,8 +379,8 @@
             return; // BLOCK the booking process
           }
   
-          const ci = toYmd($in.value || $in._flatpickr?.input?.value);
-          const co = toYmd($out.value || $out._flatpickr?.input?.value);
+          const ci = toYmd($in.value);
+          const co = toYmd($out.value);
           const g  = getAdultsSafe($ad);
   
           if (!ci || !co || !g) {
@@ -497,9 +442,7 @@
       });
       document.querySelectorAll('.check-availability-room-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const searchForm = document.getElementById('searchForm');
-          searchForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          $in?._flatpickr?.open();
+          calendar.open('in');
         });
       });
       window.handleSortChange = function(sortValue) {

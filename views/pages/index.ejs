@@ -44,14 +44,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="/css/flatpickr.css?v=20261225">
+    <link rel="stylesheet" href="/css/flatpickr.css?v=20261227">
 
     <!-- Canonical URL -->
     
     <link rel="stylesheet" href="/css/style.css?v=20261225">
     <link rel="stylesheet" href="/css/home.css?v=20261225">
     <link rel="stylesheet" href="/css/navbar.css?v=20261226">
-    <link rel="stylesheet" href="/css/availability.css?v=20261225">
+    <link rel="stylesheet" href="/css/availability.css?v=20261227">
     
     <!-- Additional SEO Tags -->
     <meta name="language" content="French">
@@ -214,48 +214,37 @@
         </div>
     </section>
 
-    <!-- <section class="book">
-        <div class="container flex_space">
-            <div class="form">
-                <form class="grid" id="availabilityForm">
-                    <h1 class="center-text"><span>Book Your Rooms</span></h1>
-                    <input type="date" name="arrivalDate" id="arrivalDate" placeholder="Check-in" required>
-                    <input type="date" name="departureDate" id="departureDate" placeholder="Check-out" required>
-                    <input type="number" name="adults" id="adults" placeholder="Adults" min="1" max="4" required>
-                    <input type="submit" value="CHECK AVAILABILITY">
-                </form>
+    <section class="book" aria-labelledby="bookTitle">
+      <div class="stay-bar" id="stayBar">
+        <h2 class="visually-hidden" id="bookTitle" data-i18n="booking.title">Réservez vos chambres</h2>
+        <form id="availabilityForm" novalidate>
+          <button type="button" class="stay-bar__field" id="arrivalField">
+            <span class="stay-bar__label" data-i18n="booking.checkIn">Arrivée</span>
+            <span class="stay-bar__value is-empty" id="arrivalText">Choisir</span>
+          </button>
+          <button type="button" class="stay-bar__field" id="departureField">
+            <span class="stay-bar__label" data-i18n="booking.checkOut">Départ</span>
+            <span class="stay-bar__value is-empty" id="departureText">Choisir</span>
+          </button>
+          <div class="stay-bar__field stay-bar__guests">
+            <div>
+              <span class="stay-bar__label" data-i18n="bookNow.travellers">Voyageurs</span>
+              <span class="stay-bar__value" id="guestsText" aria-live="polite">1 adulte</span>
+              <a href="tel:+23566425169" data-i18n="booking.group">Groupe ? Appelez-nous</a>
             </div>
-        </div>
-    </section> -->
-
-    <section class="book">
-      <div class="container flex_space">
-        <div class="form">
-          <form class="grid" id="availabilityForm">
-            <h2><span data-i18n="booking.title">Réservez vos chambres</span></h2>
-    
-            <div class="field">
-              <label class="field-label" for="arrivalDate" data-i18n="booking.checkIn">Arrivée</label>
-              <input type="text" name="arrivalDate" id="arrivalDate" data-i18n="[placeholder]booking.selectDate" placeholder="Date" required>
+            <div class="stay-bar__steps">
+              <button type="button" id="fewerGuests" data-i18n="[aria-label]a11y.fewerAdults" aria-label="Un voyageur de moins" disabled><i class="fas fa-minus" aria-hidden="true"></i></button>
+              <button type="button" id="moreGuests" data-i18n="[aria-label]a11y.moreAdults" aria-label="Un voyageur de plus"><i class="fas fa-plus" aria-hidden="true"></i></button>
             </div>
-    
-            <div class="field">
-              <label class="field-label" for="departureDate" data-i18n="booking.checkOut">Départ</label>
-              <input type="text" name="departureDate" id="departureDate" data-i18n="[placeholder]booking.selectDate" placeholder="Date" required>
-            </div>
-    
-            <div class="field">
-              <label class="field-label" for="adults" data-i18n="booking.adults">Adultes</label>
-              <input type="number" name="adults" id="adults" data-i18n="[placeholder]booking.adults" placeholder="Adultes" min="1" max="10" required>
-            </div>
-    
-            <input type="submit" data-i18n="[value]booking.checkAvailability" value="Vérifier la disponibilité">
-          </form>
-        </div>
+          </div>
+          <input type="hidden" id="arrivalDate">
+          <input type="hidden" id="departureDate">
+          <input type="hidden" id="adults" value="1">
+          <button type="submit" class="stay-bar__submit" data-i18n="booking.seeRooms">Voir les chambres</button>
+        </form>
       </div>
     </section>
-    
-    
+
     <section class="about top" id="about">
         <div class="container flex">
           <div class="left">
@@ -550,10 +539,11 @@
     <script src="/js/lib/utils.js?v=20261225"></script>
     <script src="/js/lib/dates.js?v=20261225"></script>
     <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/flatpickr-helpers.js?v=20261225"></script>
+    <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
+    <script src="/js/lib/stay-calendar.js?v=20261227"></script>
     
     <script src="/js/index.js?v=20261225"></script>
-    <script src="/js/pages/availability.js?v=20261225"></script>
+    <script src="/js/pages/availability.js?v=20261227"></script>
     <script>
         // Smooth scroll for Contact Us button
         document.querySelector('a[href="#contact"]').addEventListener('click', function(e) {
@@ -568,6 +558,6 @@
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261227"></script>
+    <script src="/js/i18n-client.js?v=20261228"></script>
 </body>
 </html>

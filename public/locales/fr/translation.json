@@ -102,16 +102,19 @@
     "title": "Réservez vos chambres",
     "checkIn": "Arrivée",
     "checkOut": "Départ",
-    "adults": "Adultes",
-    "checkAvailability": "Vérifier la disponibilité",
-    "selectDate": "Date",
-    "errors": {
-      "checkIn": "Veuillez choisir une date d’arrivée.",
-      "checkOut": "Veuillez choisir une date de départ.",
-      "adults": "Veuillez indiquer le nombre d’adultes.",
-      "format": "Date non valide. Choisissez vos dates dans le calendrier.",
-      "order": "La date de départ doit être après la date d’arrivée."
-    }
+    "choose": "Choisir",
+    "seeRooms": "Voir les chambres",
+    "group": "Groupe ? Appelez-nous",
+    "yourDates": "Vos dates",
+    "close": "Fermer",
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "pickCheckIn": "Choisissez votre arrivée",
+    "pickCheckOut": "Choisissez votre départ",
+    "nights_one": "{{count}} nuit",
+    "nights_other": "{{count}} nuits",
+    "from": "à partir de {{total}} FCFA",
+    "priceNote": "Hors taxes · paiement à l'arrivée"
   },
   "about": {
     "title": "Hôtel Le Process",

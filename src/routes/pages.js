@@ -106,6 +106,22 @@ router.get("/BookNow", async (req, res) => {
     }
 });
 
+// Lowest price and guest limit for the homepage booking bar
+router.get("/api/stay-options", async (req, res) => {
+    try {
+        const { data } = await axios.get(`${env.BACKEND_URL}/api/public/room-types`, { timeout: env.PAGE_DATA_TIMEOUT });
+        const rates = data.map(room => Number(room.baseRate)).filter(rate => rate > 0);
+        res.set('Cache-Control', 'public, max-age=300');
+        res.json({
+            maxGuests: Math.max(1, ...data.map(room => Number(room.capacity) || 0)),
+            fromRate: rates.length ? Math.min(...rates) : 0
+        });
+    } catch (error) {
+        console.error('Error loading stay options:', error.message);
+        res.status(503).json({ error: 'Room data unavailable' });
+    }
+});
+
 // GuestDetails page route
 router.get("/GuestDetails", (req, res) => { 
     res.render("pages/GuestDetails");

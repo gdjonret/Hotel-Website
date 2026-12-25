@@ -32,6 +32,8 @@
       disableMobile: true,
       minDate: todayChad,
       onDayCreate(dObj, dStr, fp, dayElem) {
+        dayElem.setAttribute('role', 'button');
+        dayElem.setAttribute('aria-pressed', String(dayElem.classList.contains('selected')));
         // Remove browser's today class and apply Chad's today
         if (todayChadStr && window.toYmd) {
           const dayStr = window.toYmd(dayElem.dateObj);

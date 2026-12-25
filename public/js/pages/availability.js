@@ -1,121 +1,77 @@
-// availability.js (plain script, no imports/exports)
+// Homepage booking bar: dates, guests, then on to the rooms
 document.addEventListener('DOMContentLoaded', function () {
-    // ---- guards -------------------------------------------------------------
-    if (typeof flatpickr !== 'function') {
-      console.error('Flatpickr not loaded before availability.js');
+  const form = document.getElementById('availabilityForm');
+  if (!form) return;
+
+  const adults = document.getElementById('adults');
+  const guests = document.getElementById('guestsText');
+  const fields = {
+    in: { input: document.getElementById('arrivalDate'), text: document.getElementById('arrivalText') },
+    out: { input: document.getElementById('departureDate'), text: document.getElementById('departureText') }
+  };
+  let maxGuests = 2;
+  let nightlyRate = 0;
+
+  function showDate({ input, text }, ymd) {
+    input.value = ymd || '';
+    text.classList.toggle('is-empty', !ymd);
+    text.textContent = ymd
+      ? new Intl.DateTimeFormat(document.documentElement.lang, { weekday: 'short', day: 'numeric', month: 'short' }).format(window.parseYmd(ymd))
+      : window.t('booking.choose') || text.textContent;
+  }
+
+  const calendar = window.createStayCalendar({
+    anchor: document.getElementById('stayBar'),
+    triggers: { in: document.getElementById('arrivalField'), out: document.getElementById('departureField') },
+    action: 'booking.seeRooms',
+    onAction: () => form.requestSubmit(),
+    onChange(checkIn, checkOut) {
+      showDate(fields.in, checkIn);
+      showDate(fields.out, checkOut);
+    },
+    rate: () => nightlyRate
+  });
+
+  function showGuests() {
+    const count = Number(adults.value);
+    guests.textContent = window.t('bookNow.adultCount', { count }) || guests.textContent;
+    document.getElementById('fewerGuests').disabled = count <= 1;
+    document.getElementById('moreGuests').disabled = count >= maxGuests;
+  }
+
+  function changeGuests(step) {
+    adults.value = Math.min(maxGuests, Math.max(1, Number(adults.value) + step));
+    showGuests();
+  }
+  document.getElementById('fewerGuests').addEventListener('click', () => changeGuests(-1));
+  document.getElementById('moreGuests').addEventListener('click', () => changeGuests(1));
+
+  window.onLanguage(() => {
+    showDate(fields.in, fields.in.input.value);
+    showDate(fields.out, fields.out.input.value);
+    showGuests();
+  });
+
+  // Starting price and guest limit. The bar works without them, only without a price.
+  fetch('/api/stay-options')
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+    .then((options) => {
+      maxGuests = options.maxGuests;
+      nightlyRate = options.fromRate;
+      changeGuests(0);
+      calendar.refresh();
+    })
+    .catch((error) => console.warn('Room prices unavailable:', error.message));
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const checkIn = fields.in.input.value;
+    const checkOut = fields.out.input.value;
+    if (!checkIn || !checkOut) {
+      calendar.askForDates();
       return;
     }
-    const $form   = document.getElementById('availabilityForm');
-    const $in     = document.getElementById('arrivalDate');
-    const $out    = document.getElementById('departureDate');
-    const $adults = document.getElementById('adults');
-    if (!$form || !$in || !$out || !$adults) return;
-  
-    // prevent double init on partial reloads
-    if ($form.dataset.initialized === '1') return;
-    $form.dataset.initialized = '1';
-  
-    // ---- Use centralized utilities ------------------------------------------
-    const toYmd = window.toYmd;
-    const parseYmd = window.parseYmd;
-    const getTodayChad = window.getTodayChad;
-  
-    // ---- Homepage always starts fresh (no prefill) --------------
-    // Note: We don't clear localStorage here as it's used across pages
-    const storedIn  = '';
-    const storedOut = '';
-    const storedG   = '';
-    
-    // Adults dropdown starts empty (no prefill)
-  
-    // ---- flatpickr init using centralized helper ---------------------------
-    const departurePicker = window.initFlatpickrChad ? window.initFlatpickrChad('#departureDate', {
-      minDate: null, // Will be set dynamically
-      defaultDate: null,
-      onReady: function(selectedDates, dateStr, instance) {
-        // Copy original input classes to alt input for consistent styling
-        const originalInput = instance.input;
-        const altInput = instance.altInput;
-        if (originalInput && altInput) {
-          altInput.className = originalInput.className;
-        }
-      }
-    }) : null;
-
-    const arrivalPicker = window.initFlatpickrChad ? window.initFlatpickrChad('#arrivalDate', {
-      defaultDate: null,
-      onReady: function(selectedDates, dateStr, instance) {
-        // Copy original input classes to alt input for consistent styling
-        const originalInput = instance.input;
-        const altInput = instance.altInput;
-        if (originalInput && altInput) {
-          altInput.className = originalInput.className;
-        }
-      },
-      onChange(selectedDates) {
-        if (!selectedDates[0]) return;
-        const nextDay = new Date(selectedDates[0]);
-        nextDay.setDate(nextDay.getDate() + 1);
-        if (departurePicker) {
-          departurePicker.set('minDate', nextDay);
-          // if existing checkout is < nextDay, clear it
-          const co = departurePicker.selectedDates[0];
-          if (co && co < nextDay) departurePicker.clear();
-        }
-      }
-    }) : null;
-    // ---- submit -------------------------------------------------------------
-    $form.addEventListener('submit', function (e) {
-      e.preventDefault();
-  
-      const inStr  = $in.value.trim();
-      const outStr = $out.value.trim();
-      const adults = $adults.value.trim();
-  
-      // Specific error messages for each field
-      if (!inStr) {
-        alert(window.t('booking.errors.checkIn'));
-        $in.focus();
-        return;
-      }
-      
-      if (!outStr) {
-        alert(window.t('booking.errors.checkOut'));
-        $out.focus();
-        return;
-      }
-      
-      if (!adults) {
-        alert(window.t('booking.errors.adults'));
-        $adults.focus();
-        return;
-      }
-  
-      // validate with TZ-safe parsing
-      const ci = parseYmd(inStr);
-      const co = parseYmd(outStr);
-      
-      if (!ci || !co) {
-        alert(window.t('booking.errors.format'));
-        return;
-      }
-      
-      if (co <= ci) {
-        alert(window.t('booking.errors.order'));
-        $out.focus();
-        return;
-      }
-  
-      // FIXED: persist for BookNow using ONLY localStorage
-      const bookingDates = JSON.stringify({ checkIn: inStr, checkOut: outStr });
-      sessionStorage.setItem('bookingDates', bookingDates);
-      sessionStorage.setItem('adults', adults);
-  
-      const params = new URLSearchParams({
-        checkIn: inStr,
-        checkOut: outStr,
-        adults
-      });
-      window.location.href = `/BookNow?${params.toString()}`;
-    });
+    window.saveBookingState({ checkIn, checkOut, adults: adults.value });
+    window.location.href = `/BookNow?${new URLSearchParams({ checkIn, checkOut, adults: adults.value })}`;
   });
+});
