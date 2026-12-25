@@ -13,25 +13,21 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head", { pageData, shareImage: photos[0] }) %>
-    <%- include("../partials/cream-styles") %>
+    <%- include("../partials/stone-styles") %>
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
-    <main class="restaurant" id="main">
-        <section class="rb-hero">
-            <div class="rb-frame rb-frame--tinted">
-                <div class="rb-frame-inner">
-                    <h1><% if (en) { %><%= name.replace(' Room', '') %> <em>Room</em><% } else { %>Chambre <em><%= name.replace('Chambre ', '') %></em><% } %></h1>
-                    <p><%= tr(`bookNow.${kind}Description`) %></p>
-                    <% if (price) { %><p class="page-price"><strong><%= amount(price) %> FCFA</strong> <%= tr('bookNow.perNightLong') %></p><% } %>
-                    <div class="rb-actions">
-                        <a href="/BookNow" class="rb-button"><%= tr('bookNow.checkAvailability') %></a>
-                        <a href="tel:+23566425169" class="rb-button rb-button--outline"><%= tr('nav.call') %></a>
-                    </div>
-                </div>
+    <main id="main">
+        <header class="rooms-head">
+            <h1><%= name %></h1>
+            <p><%= tr(`bookNow.${kind}Description`) %></p>
+            <% if (price) { %><p class="page-price"><strong><%= amount(price) %> FCFA</strong> <%= tr('bookNow.perNightLong') %></p><% } %>
+            <div class="rb-actions">
+                <a href="/BookNow" class="rb-button"><%= tr('bookNow.checkAvailability') %></a>
+                <a href="tel:+23566425169" class="rb-button rb-button--outline"><%= tr('nav.call') %></a>
             </div>
-        </section>
+        </header>
 
         <div class="page-photos<%= photos.length === 4 ? ' page-photos--four' : '' %>">
             <% photos.forEach((photo, i) => { %>

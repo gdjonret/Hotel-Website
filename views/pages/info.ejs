@@ -3,29 +3,25 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head", { pageData }) %>
-    <%- include("../partials/cream-styles") %>
+    <%- include("../partials/stone-styles") %>
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
-    <main class="restaurant" id="main">
-        <section class="rb-hero">
-            <div class="rb-frame rb-frame--tinted">
-                <div class="rb-frame-inner">
-                    <h1><%= page.title %> <em><%= page.accent %></em></h1>
-                    <p><%= page.subtitle %></p>
-                    <div class="rb-actions">
-                        <% page.actions.forEach(([label, link], i) => { %>
-                        <a href="<%= link %>" class="rb-button<%= i ? ' rb-button--outline' : '' %>"<%- link.startsWith('https') ? ' target="_blank" rel="noopener"' : '' %>><%= label %></a>
-                        <% }) %>
-                    </div>
-                </div>
+    <main id="main">
+        <header class="rooms-head">
+            <h1><%= page.title %> <%= page.accent %></h1>
+            <p><%= page.subtitle %></p>
+            <div class="rb-actions">
+                <% page.actions.forEach(([label, link], i) => { %>
+                <a href="<%= link %>" class="rb-button<%= i ? ' rb-button--outline' : '' %>"<%- link.startsWith('https') ? ' target="_blank" rel="noopener"' : '' %>><%= label %></a>
+                <% }) %>
             </div>
-        </section>
+        </header>
 
-        <div class="page-body page-list">
+        <div class="page-body page-body--narrow">
             <% page.sections.forEach((section) => { %>
-            <section>
+            <section class="rb-section">
                 <h2><%= section.title %></h2>
                 <div class="page-text">
                     <% section.text.forEach((paragraph) => { %><p><%= paragraph %></p>

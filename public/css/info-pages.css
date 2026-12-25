@@ -1,28 +1,28 @@
-/* Room, "Getting here" and FAQ pages. Colours and frames come from restaurant-bar-modern.css */
-
-.rb-hero .page-price {
-    margin-top: -14px;
-    color: var(--rb-text);
+/* Room, "Getting here" and FAQ pages.
+   Colours and title come from rooms.css; buttons, menu bar and cards from restaurant-stone.css */
+.rooms-head .page-price {
+    margin-top: 18px;
+    color: var(--ink);
+    font: 17px/1.4 var(--ui);
 }
 
 .page-price strong {
-    color: var(--rb-green);
-    font-weight: 500;
+    font: 400 30px/1.2 var(--display);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
 }
 
+.page-photos,
 .page-body {
-    max-width: 1100px;
+    width: min(1104px, 100% - 56px);
     margin: 0 auto;
-    padding: clamp(36px, 5vw, 72px) var(--rb-side) clamp(48px, 6vw, 88px);
 }
 
 .page-photos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 12px;
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 0 var(--rb-gutter);
+    padding-top: 44px;
 }
 
 .page-photos img {
@@ -32,30 +32,56 @@
     object-fit: cover;
 }
 
+.page-body {
+    padding: 36px 0 96px;
+}
+
 .page-text p {
     margin: 0 0 12px;
-    font-size: 18px;
-    line-height: 1.6;
+    font: 18px/1.6 var(--ui);
+}
+
+.page-text p:last-child {
+    margin-bottom: 0;
 }
 
 .page-text a {
-    color: var(--rb-green);
+    color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 4px;
 }
 
-.page-body .rb-section .page-text { text-align: center; }
-
-.page-list section {
-    padding: 30px 0 18px;
-    border-bottom: 1px solid var(--rb-line);
+.page-body .page-text {
+    text-align: center;
 }
 
-.page-list h2 {
+/* Questions and directions: one card, a line between the subjects */
+.page-body--narrow {
+    max-width: 860px;
+    margin: 44px auto 96px;
+    padding: 12px 56px;
+    border: 1px solid #cfc8bc;
+    background: var(--card);
+}
+
+.page-body--narrow .rb-section {
+    margin: 0;
+    padding: 34px 0;
+    border: 0;
+    background: none;
+}
+
+.page-body--narrow .rb-section + .rb-section {
+    border-top: 1px solid var(--line);
+}
+
+.rooms-page main .page-body--narrow h2 {
     margin-bottom: 12px;
-    color: var(--rb-green);
-    font-size: clamp(28px, 3vw, 38px);
-    line-height: 1.15;
+    font-size: 30px;
+}
+
+.page-body--narrow :is(h2, .page-text) {
+    text-align: left;
 }
 
 /* Even rows: 2 x 2, then 1 x 4, instead of one photo left alone */
@@ -65,4 +91,36 @@
 
 @media (min-width: 1100px) {
     .page-photos--four { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 860px) {
+    .page-photos,
+    .page-body {
+        width: calc(100% - 32px);
+    }
+
+    .page-photos {
+        padding-top: 22px;
+    }
+
+    .page-body {
+        padding: 20px 0 48px;
+    }
+
+    .page-body--narrow {
+        margin: 22px auto 48px;
+        padding: 4px 20px;
+    }
+
+    .page-body--narrow .rb-section {
+        padding: 26px 0;
+    }
+
+    .rooms-page main .page-body--narrow h2 {
+        font-size: 25px;
+    }
+
+    .page-text p {
+        font-size: 17px;
+    }
 }
