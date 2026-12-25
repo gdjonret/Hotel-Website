@@ -1,75 +1,23 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <%- include("../partials/seo-tags") %>
-
-    <!-- Preconnect for faster external resource loading -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <%- include("../partials/head") %>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
     <link rel="stylesheet" href="/css/flatpickr.css?v=20261227">
-
-    <link rel="stylesheet" href="/css/style.css?v=20261230">
-    <link rel="stylesheet" href="/css/home.css?v=20261225">
-    <link rel="stylesheet" href="/css/navbar.css?v=20261230">
-    <link rel="stylesheet" href="/css/availability.css?v=20261227">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
+    <link rel="stylesheet" href="/css/restaurant-stone.css?v=20261231">
+    <link rel="stylesheet" href="/css/home-stone.css?v=20261225">
 </head>
-<body>
+<body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
     <main id="main">
-    <section class="hero" aria-label="Hotel showcase carousel">
-        <div class="mySlides">
-            <div class="numbertext">1 / 2</div>
-            <div class="image-container">
-              <img src="/images/Homepage15.webp" srcset="/images/Homepage15-800.webp 800w, /images/Homepage15.webp 1920w" sizes="100vw" data-i18n="[alt]alt.welcome" alt="Accueil de l'Hôtel Le Process, avec une carte du Tchad en bois au mur" fetchpriority="high">
-              <div class="text">
-                <h1 data-i18n="hero.slide1.title">Hôtel à N'Djamena</h1>
-                <p data-i18n="hero.slide1.subtitle">Votre refuge de confort et de sérénité</p>
-                <div class="flex">
-                  <a href="/discover-chad">
-                    <button tabindex="-1" class="primary-btn" data-i18n="hero.slide1.discoverMore">Découvrir plus</button>
-                  </a>
-                  <a href="#contact">
-                    <button tabindex="-1" class="secondary-btn" data-i18n="hero.slide1.contactUs">Contactez-nous</button>
-                  </a>
-                </div>
-              </div>
-            </div>
-        </div>
-      
-        <div class="mySlides">
-            <div class="numbertext">2 / 2</div>
-            <div class="image-container">
-                <img src="/images/Hotel.webp" srcset="/images/Hotel-800.webp 800w, /images/Hotel.webp 1536w" sizes="100vw" data-i18n="[alt]alt.building" alt="Bâtiment de l'Hôtel Le Process à N'Djamena" loading="lazy">
-                <div class="text">
-                    <h2 data-i18n="hero.slide2.title">Réservez votre séjour aujourd'hui</h2>
-                    <p data-i18n="hero.slide2.subtitle">Un séjour, mille souvenirs.</p>
-                    <div class="flex">
-                        <a href="/BookNow">
-                            <button tabindex="-1" class="primary-btn" data-i18n="hero.slide2.bookNow">Réserver maintenant</button>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-      
-        <button type="button" class="prev" onclick="plusSlides(-1)" data-i18n="[aria-label]a11y.previousSlide" aria-label="Photo précédente">❮</button>
-        <button type="button" class="next" onclick="plusSlides(1)" data-i18n="[aria-label]a11y.nextSlide" aria-label="Photo suivante">❯</button>
-        <div style="text-align:center" class="my-4" role="group" aria-label="Slide navigation">
-            <button type="button" class="dot" onclick="currentSlide(1)" aria-label="Photo 1"></button> 
-            <button type="button" class="dot" onclick="currentSlide(2)" aria-label="Photo 2"></button> 
-        </div>
-    </section>
-
-    <section class="book" aria-labelledby="bookTitle">
+        <header class="home-head">
+            <h1 data-i18n="hero.slide1.title">Hôtel à N'Djamena</h1>
+            <p data-i18n="hero.slide1.subtitle">Votre refuge de confort et de sérénité</p>
+        </header>
+        <img class="home-photo" src="/images/Homepage15.webp" srcset="/images/Homepage15-800.webp 800w, /images/Homepage15.webp 1920w" sizes="100vw" data-i18n="[alt]alt.welcome" alt="Accueil de l'Hôtel Le Process, avec une carte du Tchad en bois au mur" fetchpriority="high">
+        <section class="home-book" aria-labelledby="bookTitle">
       <div class="stay-bar" id="stayBar">
         <h2 class="visually-hidden" id="bookTitle" data-i18n="booking.title">Réservez vos chambres</h2>
         <form id="availabilityForm" novalidate>
@@ -98,289 +46,69 @@
           <button type="submit" class="stay-bar__submit" data-i18n="booking.seeRooms">Voir les chambres</button>
         </form>
       </div>
-    </section>
+        </section>
 
-    <section class="about top" id="about">
-        <div class="container flex">
-          <div class="left">
-            <div class ="heading">
-              <h2 data-i18n="about.title">Hôtel Le Process</h2>
+        <section class="home-wrap home-about" id="about">
+            <div>
+                <h2 data-i18n="about.title">Hôtel Le Process</h2>
+                <p data-i18n="about.description">Bienvenue à l'Hôtel Le Process, votre destination de choix pour le confort au cœur de N'Djamena. Notre établissement offre un service attentionné et personnalisé afin de rendre votre séjour inoubliable. Que vous voyagiez pour affaires ou pour le repos, notre équipe dévouée veille à votre bien-être à chaque instant. Avec ses chambres spacieuses, son atmosphère accueillante et ses options de restauration raffinées, l'Hôtel Le Process à N'Djamena vous promet une expérience hôtelière authentique, harmonieuse et pleine de chaleur.</p>
+                <div class="home-links"><a href="/acces" data-i18n="about.gettingHere">Comment venir</a><a href="/discover-chad" data-i18n="discoverChad.title">Découvrir le Tchad</a></div>
             </div>
-            <div class="content">
-              <p data-i18n="about.description">Bienvenue à l'Hôtel Le Process, votre destination de choix pour le confort au cœur de N'Djamena. Notre établissement offre un service attentionné et personnalisé afin de rendre votre séjour inoubliable. Que vous voyagiez pour affaires ou pour le repos, notre équipe dévouée veille à votre bien-être à chaque instant. Avec ses chambres spacieuses, son atmosphère accueillante et ses options de restauration raffinées, l'Hôtel Le Process à N'Djamena vous promet une expérience hôtelière authentique, harmonieuse et pleine de chaleur.</p>
-              <a href="/acces" class="primary-btn about-btn" data-i18n="about.gettingHere">Comment venir</a>
+            <img src="/images/Hotel.webp" alt="" loading="lazy">
+        </section>
+
+        <section class="home-wrap home-stats">
+            <div><strong>2000+</strong><span data-i18n="stats.guestsServed">Clients servis</span></div>
+            <div><strong>95%</strong><span data-i18n="stats.satisfaction">Satisfaction des clients</span></div>
+            <div><strong>12+</strong><span data-i18n="stats.rooms">Chambres confortables</span></div>
+            <div><strong>15+</strong><span data-i18n="stats.excellence">Années d'excellence</span></div>
+        </section>
+
+        <section class="home-wrap" id="rooms">
+            <h2 class="home-title" data-i18n="rooms.title">Nos chambres</h2>
+            <div class="rooms-list">
+                <article class="stay-room"><a class="stay-room__photos" href="/chambres/deluxe" tabindex="-1" aria-hidden="true"><img src="/images/rooms/Deluxe/room.jpg" alt=""></a><div class="stay-room__body"><h3><a href="/chambres/deluxe" data-i18n="roomNames.deluxe">Chambre Deluxe</a></h3><p class="stay-room__text" data-i18n="bookNow.deluxeDescription">Une chambre plus spacieuse pour profiter pleinement de votre séjour.</p><div class="stay-room__price"><strong>25 000 FCFA</strong><span data-i18n="bookNow.perNightLong">par nuit</span></div><a href="/BookNow" class="rb-button" data-i18n="rooms.bookNow">Réserver</a></div></article>
+                <article class="stay-room"><a class="stay-room__photos" href="/chambres/standard" tabindex="-1" aria-hidden="true"><img src="/images/rooms/Standard/room2.jpg" alt=""></a><div class="stay-room__body"><h3><a href="/chambres/standard" data-i18n="roomNames.standard">Chambre Standard</a></h3><p class="stay-room__text" data-i18n="bookNow.standardDescription">Confort et simplicité pour votre séjour.</p><div class="stay-room__price"><strong>20 000 FCFA</strong><span data-i18n="bookNow.perNightLong">par nuit</span></div><a href="/BookNow" class="rb-button" data-i18n="rooms.bookNow">Réserver</a></div></article>
             </div>
-          </div>
-          <div class="right">
-            <img src="/images/reception.webp" data-i18n="[alt]alt.reception" alt="Réception de l'Hôtel Le Process" class="professional-image" loading="lazy">
-          </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="counter top">
-        <div class="container">
-          <div class="box">
-            <div class="stat-value">2000+</div>
-            <hr>
-            <span data-i18n="stats.guestsServed">Clients servis</span>
-          </div>
-          <div class="box">
-            <div class="stat-value">95%</div>
-            <hr>
-            <span data-i18n="stats.satisfaction">Satisfaction des clients</span>
-          </div>
-          <div class="box">
-            <div class="stat-value">12+</div>
-            <hr>
-            <span data-i18n="stats.rooms">Chambres confortables</span>
-          </div>
-          <div class="box">
-            <div class="stat-value">15+</div>
-            <hr>
-            <span data-i18n="stats.excellence">Années d'excellence</span>
-          </div>
-        </div>
-    </section>
-
-    <section class="rooms" id="rooms">
-        <div class="container top">
-          <div class="heading">
-            <p class="section-kicker" data-i18n="rooms.explore">EXPLORER</p>
-            <h2 data-i18n="rooms.title">Nos chambres</h2>
-            <p data-i18n="rooms.description">La Chambre Deluxe et Standard Single de l’Hôtel Le Process offre une parenthèse raffinée avec un lit confortable, Wi-Fi, TV connectée, climatisation individuelle, room service et petit-déjeuner inclus, pour une expérience intime et hautement confortable.</p>
-          </div>
-          
-          <div class="content mtop">
-            <div class="owl-carousel owl-carousel1 owl-theme">
-              <div class="item-wrap">
-                <h3 class="room-card-title"><a href="/chambres/deluxe" data-i18n="roomNames.deluxe">Chambre Deluxe</a></h3>
-                <div class="item">
-                  <div class="image">
-                    <img src="/images/rooms/Deluxe/room5.jpg" data-i18n="[alt]alt.deluxe" alt="Chambre Deluxe de l'Hôtel Le Process" loading="lazy">
-                  </div>
-                  <div class="text">
-                    <div class="button flex">
-                      <a href="/BookNow"><button tabindex="-1" class="primary-btn" data-i18n="rooms.bookNow">Réserver</button></a>
-                      <h3>25 000 FCFA<span><br> <span data-i18n="rooms.perNight">Par nuit</span></span></h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="item-wrap">
-                <h3 class="room-card-title"><a href="/chambres/standard" data-i18n="roomNames.standard">Chambre Standard</a></h3>
-                <div class="item">
-                  <div class="image">
-                    <img src="/images/rooms/Standard/room2.jpg" data-i18n="[alt]alt.standard" alt="Chambre Standard de l'Hôtel Le Process" loading="lazy">
-                  </div>
-                  <div class="text">
-                    <div class="button flex">
-                      <a href="/BookNow"><button tabindex="-1" class="primary-btn" data-i18n="rooms.bookNow">Réserver</button></a>
-                      <h3>20 000 FCFA<span><br> <span data-i18n="rooms.perNight">Par nuit</span></span></h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
+        <section class="home-wrap home-table">
+            <img src="/images/table1.webp" alt="Table dressée au restaurant de l'hôtel" loading="lazy">
+            <div>
+                <h2 data-i18n="services.subtitle">Nos services</h2>
+                <p data-i18n="services.description">Un accompagnement sur mesure et des prestations conçues pour votre confort.</p>
+                <ul>
+                    <li data-i18n="services.inHouseRestaurant">Restaurant sur place</li>
+                    <li data-i18n="services.deliciousFood">Saveurs gourmandes</li>
+                    <li data-i18n="services.conciergeService">Service conciergerie</li>
+                    <li data-i18n="services.reception247">Réception 24h/24</li>
+                </ul>
+                <a href="/restaurant-bar" class="rb-button rb-button--outline" data-i18n="restaurant.viewMenu">Voir la carte</a>
             </div>
-          </div>
-        </div>        
-      </section>
-    
-      <section class="gallery">
-        <div class="container top">
-          <div class="heading">
-            <h2 data-i18n="gallery.title">Notre galerie</h2>
-            <p data-i18n="gallery.description">Confort, saveurs et simplicité : explorez nos espaces pour imaginer votre prochaine expérience à N’Djamena.</p>
-          </div>
-        </div>
-      
-        <div class="content mtop">
-          <div class="owl-carousel owl-carousel2 owl-theme">
-            <div class="items">
-              <div class="img">
-                <img src="/images/Gallery1.webp" data-i18n="[alt]alt.exterior" alt="L'Hôtel Le Process vu de l'extérieur" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.exterior">Extérieur de l’hôtel</h3>
-              </div>
+        </section>
+
+        <section class="home-wrap">
+            <h2 class="home-title" data-i18n="gallery.title">Notre galerie</h2>
+            <div class="home-gallery" tabindex="0">
+                <figure><img src="/images/dining-room.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.dining">Salle à manger</figcaption></figure>
+                <figure><img src="/images/reception.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.lounge">Salon d’accueil</figcaption></figure>
+                <figure><img src="/images/barr.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.bar">Notre bar</figcaption></figure>
+                <figure><img src="/images/rooms/Deluxe/room1.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.deluxe">Chambre Deluxe</figcaption></figure>
+                <figure><img src="/images/rooms/Standard/room3.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.standard">Chambre Standard</figcaption></figure>
+                <figure><img src="/images/Dessert.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.dessert">Dessert du chef</figcaption></figure>
             </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/reception.webp" data-i18n="[alt]alt.reception" alt="Réception de l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.lounge">Salon d’accueil</h3>
-              </div>
+        </section>
+
+        <section class="home-wrap">
+            <h2 class="home-title" data-i18n="testimonials.title">Ce que disent nos clients</h2>
+            <div class="home-reviews">
+                <figure><p class="home-stars" aria-label="5/5">★★★★★</p><blockquote><p data-i18n="testimonials.quoteBernard">Accueil excellent. Le propriétaire-gérant est attentif aux détails, à l'écoute et prodigue des conseils précis. Il m'a recommandé un guide exceptionnel, disponible et très compétent. Le séjour a été mémorable grâce à toute l'équipe de Boniface.</p></blockquote><figcaption><b data-i18n="testimonials.authorBernard">Bernard</b><span data-i18n="testimonials.labelBernard">Invité Airbnb · Waltham, Massachusetts</span></figcaption></figure>
+                <figure><p class="home-stars" aria-label="5/5">★★★★★</p><blockquote><p data-i18n="testimonials.quoteVin">Excellente option pour tout voyageur à la recherche d'un bon rapport qualité-prix à N'Djamena (où tout est très cher !). C'est bien l'Hôtel Le Process (la localisation sur la carte est exacte). Merci à M. Saly pour ses conseils, l'organisation d'un transfert aéroport à un tarif raisonnable et sa réactivité pour régler de petits soucis dans la chambre. Je recommande !!</p></blockquote><figcaption><b data-i18n="testimonials.authorVin">Vin</b><span data-i18n="testimonials.labelAirbnb">Invité Airbnb</span></figcaption></figure>
+                <figure><p class="home-stars" aria-label="5/5">★★★★★</p><blockquote><p data-i18n="testimonials.quoteHuot">Un excellent hôtel avec un personnel et un propriétaire serviables. Ils m'ont récupéré et déposé à l'aéroport et ont organisé un chauffeur pour me conduire. Le restaurant proposait également une cuisine savoureuse et abordable.</p></blockquote><figcaption><b data-i18n="testimonials.authorHuot">Huot Iv</b><span data-i18n="testimonials.labelVerifiedGuest">Client vérifié</span></figcaption></figure>
             </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/rooms/Deluxe/room5.jpg" data-i18n="[alt]alt.deluxe" alt="Chambre Deluxe de l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="roomNames.deluxe">Chambre Deluxe</h3>
-              </div>
-            </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/rooms/Standard/room2.jpg" data-i18n="[alt]alt.standard" alt="Chambre Standard de l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="roomNames.standard">Chambre Standard</h3>
-              </div>
-            </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/Gallery2.webp" data-i18n="[alt]alt.breakfast" alt="Petit-déjeuner servi à l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.breakfast">Service du petit-déjeuner</h3>
-              </div>
-            </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/dining-room.webp" data-i18n="[alt]alt.dining" alt="Salle du restaurant de l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.dining">Salle à manger</h3>
-              </div>
-            </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/barr.webp" data-i18n="[alt]alt.bar" alt="Bar de l'Hôtel Le Process" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.bar">Notre bar</h3>
-              </div>
-            </div>
-            <div class="items">
-              <div class="img">
-                <img src="/images/Dessert.webp" data-i18n="[alt]alt.dessert" alt="Assiette de dessert du restaurant" loading="lazy">
-              </div>
-              <div class="overlay">
-                <span class="fa fa-plus"></span>
-                <h3 data-i18n="gallery.captions.dessert">Dessert du chef</h3>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-
-<section class="services top">
-  <div class="container">
-    <div class="heading">
-      <p class="section-kicker" data-i18n="services.title">SERVICES</p>
-      <h2 data-i18n="services.subtitle">Nos services</h2>
-      <p data-i18n="services.description">Un accompagnement sur mesure et des prestations conçues pour votre confort.</p>
-    </div>
-
-    <div class="content flex_space">
-      <div class="left grid2">
-
-        <div class="box">
-          <div class="text">
-            <i class="fa-solid fa-champagne-glasses"></i>
-            <h3 data-i18n="services.deliciousFood">Saveurs gourmandes</h3>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="text">
-            <i class="fa-solid fa-concierge-bell"></i>
-            <h3 data-i18n="services.conciergeService">Service conciergerie</h3>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="text">
-            <i class="fa-solid fa-utensils"></i>
-            <h3 data-i18n="services.inHouseRestaurant">Restaurant sur place</h3>
-          </div>
-        </div>
-
-        <div class="box">
-          <div class="text">
-            <i class="fa-solid fa-clock"></i>
-            <h3 data-i18n="services.reception247">Réception 24h/24</h3>
-          </div>
-        </div>
-
-      </div>
-      <div class="right">
-        <img src="/images/table1.webp" data-i18n="[alt]alt.table" alt="Table dressée au restaurant de l'hôtel" loading="lazy">
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<section class="customer top">
-  <div class="container">
-    <div class="section-header" style="margin-bottom: 50px;">
-      <h2 data-i18n="testimonials.title" style="font-family: var(--font-primary); font-size: clamp(2rem, 4vw, 2.5rem); color: var(--text-primary); margin-bottom: 12px;">Ce que disent nos clients</h2>
-      <p data-i18n="testimonials.subtitle" style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Des expériences authentiques vécues à l'Hôtel Le Process</p>
-    </div>
-    <div class="owl-carousel owl-carousel3 owl-theme">
-      <div class="item">
-        <i class="fa-solid fa-quote-left"></i>
-        <p data-i18n="testimonials.quoteBernard">Accueil excellent. Le propriétaire-gérant est attentif aux détails, à l'écoute et prodigue des conseils précis. Il m'a recommandé un guide exceptionnel, disponible et très compétent. Le séjour a été mémorable grâce à toute l'équipe de Boniface.</p>
-        <h3 data-i18n="testimonials.authorBernard">Bernard</h3>
-        <div class="rating" aria-label="5 out of 5 stars">
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-        </div>
-        <label data-i18n="testimonials.labelBernard">Invité Airbnb · Waltham, Massachusetts</label>
-      </div>
-
-      <div class="item">
-        <i class="fa-solid fa-quote-left"></i>
-        <p data-i18n="testimonials.quoteVin">Excellente option pour tout voyageur à la recherche d'un bon rapport qualité-prix à N'Djamena (où tout est très cher !). C'est bien l'Hôtel Le Process (la localisation sur la carte est exacte). Merci à M. Saly pour ses conseils, l'organisation d'un transfert aéroport à un tarif raisonnable et sa réactivité pour régler de petits soucis dans la chambre. Je recommande !!</p>
-        <h3 data-i18n="testimonials.authorVin">Vin</h3>
-        <div class="rating" aria-label="5 out of 5 stars">
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-        </div>
-        <label data-i18n="testimonials.labelAirbnb">Invité Airbnb</label>
-      </div>
-
-      <div class="item">
-        <i class="fa-solid fa-quote-left"></i>
-        <p data-i18n="testimonials.quoteHuot">Un excellent hôtel avec un personnel et un propriétaire serviables. Ils m'ont récupéré et déposé à l'aéroport et ont organisé un chauffeur pour me conduire. Le restaurant proposait également une cuisine savoureuse et abordable.</p>
-        <h3 data-i18n="testimonials.authorHuot">Huot Iv</h3>
-        <div class="rating" aria-label="5 out of 5 stars">
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-          <i class="fa-solid fa-star" aria-hidden="true"></i>
-        </div>
-        <label data-i18n="testimonials.labelVerifiedGuest">Client vérifié</label>
-      </div>
-    </div>
-  </div>
-</section>
+        </section>
     </main>
-
     <%- include("../partials/footer.ejs") %>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/fr.js"></script>
     
@@ -391,20 +119,7 @@
     <script src="/js/lib/flatpickr-helpers.js?v=20261227"></script>
     <script src="/js/lib/stay-calendar.js?v=20261227"></script>
     
-    <script src="/js/index.js?v=20261225"></script>
     <script src="/js/pages/availability.js?v=20261230"></script>
-    <script>
-        // Smooth scroll for Contact Us button
-        document.querySelector('a[href="#contact"]').addEventListener('click', function(e) {
-            e.preventDefault();
-            document.querySelector('#contact').scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    </script>
-    <!-- i18next for translations -->
-    <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261230"></script>
+    <%- include("../partials/language-scripts") %>
 </body>
 </html>
