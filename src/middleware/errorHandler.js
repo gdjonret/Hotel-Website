@@ -5,7 +5,6 @@ const errorHandler = (err, req, res, next) => {
     stack: err.stack,
     url: req.url,
     method: req.method,
-    body: req.body,
     params: req.params,
     query: req.query
   });

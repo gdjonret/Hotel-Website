@@ -46,26 +46,7 @@ const requestLogger = (req, res, next) => {
     req.id = Math.random().toString(36).substr(2, 9);
   }
 
-  // Log request body for POST/PUT requests (excluding sensitive data)
-  if (['POST', 'PUT', 'PATCH'].includes(req.method) && req.body) {
-    const sanitizedBody = { ...req.body };
-    
-    // Remove sensitive fields
-    const sensitiveFields = ['password', 'token', 'secret', 'key'];
-    sensitiveFields.forEach(field => {
-      if (sanitizedBody[field]) {
-        sanitizedBody[field] = '[REDACTED]';
-      }
-    });
-
-    console.log(`[${req.method}] ${req.url} - Request Body:`, sanitizedBody);
-  }
-
-  // Log query parameters for GET requests
-  if (req.method === 'GET' && Object.keys(req.query).length > 0) {
-    console.log(`[${req.method}] ${req.url} - Query Params:`, req.query);
-  }
-
+  // Request bodies are never logged: they contain guests' names, emails and messages
   next();
 };
 
@@ -79,7 +60,6 @@ const errorLogger = (err, req, res, next) => {
     stack: err.stack,
     requestId: req.id || req.headers['x-request-id'] || '-',
     userAgent: req.get('User-Agent') || '-',
-    body: req.body,
     params: req.params,
     query: req.query
   });

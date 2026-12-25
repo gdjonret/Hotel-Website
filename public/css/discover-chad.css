@@ -149,7 +149,7 @@
 .read-more {
     display: inline-block;
     padding: 0.75rem 1.5rem;
-    background-color: #28a745;
+    background-color: #1e7e34;
     color: white;
     text-decoration: none;
     border-radius: 5px;
@@ -159,7 +159,7 @@
 }
 
 .read-more:hover {
-    background-color: #218838;
+    background-color: #17652a;
     transform: translateY(-2px);
 }
 

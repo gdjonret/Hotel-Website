@@ -62,40 +62,37 @@ body {
     overflow: hidden;
 }
 
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: none;
-}
-
 .hero-content {
     position: relative;
     z-index: 2;
     text-align: center;
     max-width: 700px;
     padding: 0 30px;
-    animation: fadeInUp 1s ease-out;
 }
 
 .hero-content h1 {
     font-family: var(--rb-font-heading);
     font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 400;
-    color: #ffffff;
+    color: #2f3437;
     margin-bottom: 16px;
-    letter-spacing: 0.05em;
     line-height: 1.2;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h1::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin: 20px auto 0;
+    background: #a8691f;
 }
 
 .hero-subtitle {
-    font-size: clamp(0.95rem, 2vw, 1.1rem);
-    color: rgba(255, 255, 255, 0.85);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: #3d4347;
     margin-bottom: 0;
-    font-weight: 300;
-    letter-spacing: 0.08em;
     line-height: 1.6;
-    text-transform: uppercase;
 }
 
 @keyframes fadeInUp {
@@ -425,7 +422,7 @@ section:nth-child(even) {
 .item-price {
     font-size: 0.98rem;
     font-weight: 500;
-    color: var(--rb-accent);
+    color: #7a5a17;
     white-space: nowrap;
     flex-shrink: 0;
     letter-spacing: 0.02em;
@@ -497,7 +494,7 @@ section:nth-child(even) {
 .desserts-price {
     font-weight: 500;
     font-size: 1rem;
-    color: var(--rb-accent);
+    color: #7a5a17;
     letter-spacing: 0.02em;
 }
 
@@ -531,7 +528,7 @@ section:nth-child(even) {
 .wine-price {
     font-size: 0.98rem;
     font-weight: 500;
-    color: var(--rb-accent);
+    color: #7a5a17;
     white-space: nowrap;
     letter-spacing: 0.02em;
 }

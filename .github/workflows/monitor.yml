@@ -1,0 +1,22 @@
+# Checks the live website and booking system. When a run fails, GitHub emails the
+# repository owner. GitHub pauses scheduled runs after 60 days without any commit.
+name: Live site check
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Website and booking system respond
+        run: |
+          for attempt in 1 2 3 4; do
+            if curl -fsS -m 20 https://www.hotel-leprocess.com/health; then exit 0; fi
+            echo "Attempt $attempt failed"
+            sleep 20
+          done
+          echo "::error::The website or its booking system is down"
+          exit 1

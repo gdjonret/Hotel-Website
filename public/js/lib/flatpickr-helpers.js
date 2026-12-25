@@ -56,6 +56,9 @@
       });
       if (picker.altInput) {
         picker.altInput.placeholder = element.placeholder;
+        // The visible field is a copy made by flatpickr, so it needs the original's name
+        picker.altInput.setAttribute('aria-label',
+          element.getAttribute('aria-label') || element.labels?.[0]?.textContent.trim() || element.placeholder);
         if (picker.selectedDates[0]) {
           picker.altInput.value = picker.formatDate(picker.selectedDates[0], config.altFormat);
         }

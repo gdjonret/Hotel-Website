@@ -170,6 +170,17 @@
           },
         });
       }
+
+      // Names for screen readers: the carousel buttons only contain icons
+      window.onLanguage?.(() => {
+        document.querySelectorAll('.owl-prev, .owl-next').forEach(button => {
+          button.removeAttribute('role');
+          button.setAttribute('aria-label', i18next.t(button.matches('.owl-prev') ? 'a11y.previousItem' : 'a11y.nextItem'));
+        });
+        document.querySelectorAll('.owl-dots').forEach(dots => {
+          dots.querySelectorAll('.owl-dot').forEach((dot, i) => dot.setAttribute('aria-label', `${i18next.t('a11y.review')} ${i + 1}`));
+        });
+      });
     });
   })();
   

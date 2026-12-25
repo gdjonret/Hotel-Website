@@ -342,7 +342,21 @@
     "labelAirbnb": "Invité Airbnb",
     "labelVerifiedGuest": "Client vérifié"
   },
+  "a11y": {
+    "chooseDate": "Choisir une date",
+    "moreAdults": "Un voyageur de plus",
+    "fewerAdults": "Un voyageur de moins",
+    "previousItem": "Élément précédent",
+    "nextItem": "Élément suivant",
+    "review": "Avis",
+    "previousSlide": "Photo précédente",
+    "nextSlide": "Photo suivante"
+  },
+  "privacy": {
+    "formNote": "Vos informations servent uniquement à traiter votre demande."
+  },
   "footer": {
+    "privacy": "Confidentialité",
     "aboutTitle": "Hôtel Le Process",
     "aboutDescription": "Découvrez le confort et l'hospitalité au cœur de N'Djamena. Votre chez-vous loin de chez vous au Tchad.",
     "exploreTitle": "Explorer",

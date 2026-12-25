@@ -37,7 +37,7 @@
       fallbackLng: 'fr',
       debug: false,
       backend: {
-        loadPath: '/locales/{{lng}}/translation.json?v=20261224'
+        loadPath: '/locales/{{lng}}/translation.json?v=20261225'
       },
       // Performance settings
       load: 'languageOnly',
@@ -170,7 +170,7 @@
     
     try {
       const lang = i18next.language;
-      const response = await fetch(`/locales/${lang}/countries.json`);
+      const response = await fetch(`/locales/${lang}/countries.json?v=20261225`);
       const countries = await response.json();
       
       // Add countries to i18next resources

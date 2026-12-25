@@ -46,7 +46,7 @@ router.get("/BookNow", async (req, res) => {
         const checkOut = req.query.checkOut;
         const adults = req.query.adults;
         
-        const response = await axios.get(`${backendUrl}/api/public/room-types`);
+        const response = await axios.get(`${backendUrl}/api/public/room-types`, { timeout: env.PAGE_DATA_TIMEOUT });
         let roomTypes = response.data;
         let hasAvailabilityData = false;
 
@@ -58,7 +58,7 @@ router.get("/BookNow", async (req, res) => {
             try {
                 const availabilityResponse = await axios.get(
                     `${backendUrl}/api/public/availability`,
-                    { params: { checkIn, checkOut, adults: guestLimitExceeded ? maxGuests : adults } }
+                    { params: { checkIn, checkOut, adults: guestLimitExceeded ? maxGuests : adults }, timeout: env.PAGE_DATA_TIMEOUT }
                 );
                 hasAvailabilityData = true;
                 roomTypes = roomTypes.map(roomType => {
@@ -219,9 +219,9 @@ router.post("/contact", async (req, res) => {
             subject,
             message,
             recaptchaToken
-        });
+        }, { timeout: env.BACKEND_TIMEOUT });
         
-        console.log('Contact form submission sent to backend:', { name, email, subject });
+        console.log('Contact form submission sent to backend');
         
         // Render the contact page with success message
         res.render("pages/contact", { submitted: true, error: null });
@@ -257,6 +257,24 @@ router.post("/contact", async (req, res) => {
         
         // Render the contact page with error message
         res.render("pages/contact", { submitted: false, error: errorMessage, errorKey: `contact.errors.${errorKey}` });
+    }
+});
+
+// Privacy policy page route
+router.get("/privacy", (req, res) => {
+    res.render("pages/privacy");
+});
+
+// Health check for monitoring: the website is up, and the backend can read its database
+router.get("/health", async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    try {
+        const { data } = await axios.get(`${env.BACKEND_URL}/api/public/room-types`, { timeout: env.PAGE_DATA_TIMEOUT });
+        if (!Array.isArray(data)) throw new Error('unexpected response');
+        res.json({ website: 'ok', backend: 'ok' });
+    } catch (error) {
+        console.error('Health check failed:', error.message);
+        res.status(503).json({ website: 'ok', backend: 'unavailable' });
     }
 });
 

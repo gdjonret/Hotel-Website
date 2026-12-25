@@ -90,6 +90,11 @@ const env = {
     return parseInt(process.env.BACKEND_TIMEOUT) || 10000; // 10 seconds
   },
 
+  // Pages wait less than bookings: guests see the "contact us" message instead of a blank page
+  get PAGE_DATA_TIMEOUT() {
+    return parseInt(process.env.PAGE_DATA_TIMEOUT) || 6000; // 6 seconds
+  },
+
   // Validation helpers
   isProduction() {
     return this.NODE_ENV === 'production';

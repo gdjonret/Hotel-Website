@@ -16,6 +16,7 @@ function generateSitemap() {
     { url: '/discover-chad', changefreq: 'weekly', priority: '0.8' },
     { url: '/contact', changefreq: 'monthly', priority: '0.7' },
     { url: '/restaurant-bar', changefreq: 'weekly', priority: '0.8' },
+    { url: '/privacy', changefreq: 'yearly', priority: '0.2' },
   ];
 
   let sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n';

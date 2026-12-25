@@ -342,7 +342,21 @@
     "labelAirbnb": "Airbnb Guest",
     "labelVerifiedGuest": "Verified Guest"
   },
+  "a11y": {
+    "chooseDate": "Choose a date",
+    "moreAdults": "One more guest",
+    "fewerAdults": "One fewer guest",
+    "previousItem": "Previous item",
+    "nextItem": "Next item",
+    "review": "Review",
+    "previousSlide": "Previous photo",
+    "nextSlide": "Next photo"
+  },
+  "privacy": {
+    "formNote": "Your details are only used to handle your request."
+  },
   "footer": {
+    "privacy": "Privacy",
     "aboutTitle": "Hôtel Le Process",
     "aboutDescription": "Experience comfort and hospitality in the heart of N'Djamena. Your home away from home in Chad.",
     "exploreTitle": "Explore",

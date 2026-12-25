@@ -65,6 +65,7 @@ const seoByPath = {
   '/BookNow': { title: 'Réserver une chambre | Hôtel Le Process', description: 'Consultez les chambres et tarifs disponibles à l’Hôtel Le Process à N’Djamena.' },
   '/discover-chad': { title: 'Découvrir le Tchad | Hôtel Le Process', description: 'Préparez votre séjour et découvrez les sites, paysages et traditions du Tchad.' },
   '/restaurant-bar': { title: 'Restaurant et bar | Hôtel Le Process', description: 'Découvrez le restaurant et le bar de l’Hôtel Le Process à N’Djamena.' },
+  '/privacy': { title: 'Confidentialité | Hôtel Le Process', description: 'Comment l’Hôtel Le Process utilise et protège vos informations personnelles.' },
   '/contact': { title: 'Contact | Hôtel Le Process', description: 'Contactez l’Hôtel Le Process à N’Djamena pour toute question sur votre séjour.' }
 };
 app.use((req, res, next) => {

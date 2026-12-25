@@ -75,3 +75,41 @@ test('booking failures explain what happened', async (t) => {
   const unknown = await postBooking('44444444-4444-4444-8444-444444444444').expect(502);
   assert.equal(unknown.body.code, 'BOOKING_UNCONFIRMED');
 });
+
+const axios = require('axios');
+
+test('health check reports whether the backend works', async (t) => {
+  const get = t.mock.method(axios, 'get', async () => ({ data: [] }));
+  await request(app).get('/health').expect(200);
+  get.mock.mockImplementation(async () => { throw new Error('down'); });
+  const response = await request(app).get('/health').expect(503);
+  assert.equal(response.body.backend, 'unavailable');
+});
+
+test('booking page answers quickly when the backend hangs', async (t) => {
+  const get = t.mock.method(axios, 'get', async () => { throw new Error('timeout'); });
+  await request(app).get('/BookNow').expect(200);
+  assert.ok(get.mock.calls[0].arguments[1].timeout <= 10000);
+});
+
+test('guest details are never written to the logs', async (t) => {
+  const lines = [];
+  for (const method of ['log', 'error', 'warn']) t.mock.method(console, method, (...args) => lines.push(require('node:util').inspect(args, { depth: 9 })));
+  t.mock.method(axios, 'post', async () => { throw new Error('down'); });
+  t.mock.method(backendClient, 'get', async () => ({ data: [] }));
+  t.mock.method(backendClient, 'post', async () => { throw { status: 500, data: {} }; });
+  await request(app).post('/contact').type('form').send({ name: 'Secret Guest', email: 'secret@example.com', subject: 'x', message: 'private words' });
+  await request(app).post('/api/bookings').set('Idempotency-Key', '22222222-2222-4222-8222-222222222222').send({ ...validBooking(), guestName: 'Secret Guest', guestEmail: 'secret@example.com' });
+  await request(app).post('/api/bookings').type('json').send('{"guestName":"Secret Guest"');
+  assert.doesNotMatch(lines.join('\n'), /Secret Guest|secret@example|private words/);
+});
+
+test('every page renders with files that exist', async () => {
+  const fs = require('node:fs');
+  for (const page of ['/', '/restaurant-bar', '/discover-chad', '/contact', '/privacy', '/GuestDetails', '/Checkout', '/confirmation']) {
+    const { text } = await request(app).get(page).expect(200);
+    for (const [, file] of text.matchAll(/["'(\s](\/(?:css|js|images)\/[^"'?)\s]+)/g)) {
+      assert.ok(fs.existsSync(`public${decodeURI(file)}`), `${page} uses missing ${file}`);
+    }
+  }
+});
