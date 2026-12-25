@@ -10,7 +10,8 @@ function replayIdempotentResponse(req, res, next) {
   if (cached && cached.expiresAt > Date.now()) return res.status(cached.status).json(cached.body);
   const originalJson = res.json.bind(res);
   res.json = (body) => {
-    if (key && res.statusCode < 500) {
+    // Only successful bookings are replayed: a rejected request must be retryable once corrected.
+    if (key && res.statusCode >= 200 && res.statusCode < 300) {
       completedRequests.set(key, { status: res.statusCode, body, expiresAt: Date.now() + 86400000 });
       if (completedRequests.size > 1000) completedRequests.delete(completedRequests.keys().next().value);
     }

@@ -46,27 +46,23 @@ router.get("/BookNow", async (req, res) => {
         const checkOut = req.query.checkOut;
         const adults = req.query.adults;
         
-        let roomTypes = [];
-        let availability = [];
+        const response = await axios.get(`${backendUrl}/api/public/room-types`);
+        let roomTypes = response.data;
         let hasAvailabilityData = false;
-        
+
+        // No room holds more than this, so searching for more guests can never succeed.
+        const maxGuests = Math.max(1, ...roomTypes.map(room => Number(room.capacity) || 0));
+        const guestLimitExceeded = Number(adults) > maxGuests;
+
         if (checkIn && checkOut && adults) {
-            // Fetch real-time availability from backend
             try {
                 const availabilityResponse = await axios.get(
                     `${backendUrl}/api/public/availability`,
-                    { params: { checkIn, checkOut, adults } }
+                    { params: { checkIn, checkOut, adults: guestLimitExceeded ? maxGuests : adults } }
                 );
-                availability = availabilityResponse.data;
                 hasAvailabilityData = true;
-                
-                // Also fetch room types to merge with availability data
-                const roomTypesResponse = await axios.get(`${backendUrl}/api/public/room-types`);
-                const allRoomTypes = roomTypesResponse.data;
-                
-                // Merge availability data with room types
-                roomTypes = allRoomTypes.map(roomType => {
-                    const availData = availability.find(a => a.roomType === roomType.name);
+                roomTypes = roomTypes.map(roomType => {
+                    const availData = availabilityResponse.data.find(a => a.roomType === roomType.name);
                     return {
                         ...roomType,
                         available: availData ? availData.available : 0,
@@ -74,21 +70,17 @@ router.get("/BookNow", async (req, res) => {
                     };
                 });
             } catch (error) {
+                // Fall back to showing all room types without availability
                 console.error('Error fetching availability:', error.message);
-                // Fallback to showing all room types without availability
-                const response = await axios.get(`${backendUrl}/api/public/room-types`);
-                roomTypes = response.data;
             }
-        } else {
-            // No search parameters - show all room types
-            const response = await axios.get(`${backendUrl}/api/public/room-types`);
-            roomTypes = response.data;
         }
-        
+
         res.render("pages/BookNow", {
             defaultCheckIn,
             defaultCheckOut,
             defaultGuests,
+            maxGuests,
+            guestLimitExceeded,
             roomTypes,
             hasAvailabilityData,
             searchParams: { checkIn, checkOut, adults }
@@ -104,6 +96,8 @@ router.get("/BookNow", async (req, res) => {
             defaultCheckIn: todayChad,
             defaultCheckOut: tomorrowChad,
             defaultGuests: 1,
+            maxGuests: 2,
+            guestLimitExceeded: false,
             roomTypes: [],
             hasAvailabilityData: false,
             searchParams: {},
@@ -158,6 +152,7 @@ router.post("/contact", async (req, res) => {
         console.log('Spam detected: honeypot field filled');
         return res.render("pages/contact", { 
             submitted: false, 
+            errorKey: 'contact.errors.generic',
             error: 'Une erreur est survenue lors de l\'envoi de votre message.' 
         });
     }
@@ -172,7 +167,8 @@ router.post("/contact", async (req, res) => {
             console.log('Spam detected: form submitted too fast');
             return res.render("pages/contact", { 
                 submitted: false, 
-                error: 'Veuillez prendre le temps de remplir le formulaire correctement.' 
+                errorKey: 'contact.errors.tooFast',
+            error: 'Veuillez prendre le temps de remplir le formulaire correctement.' 
             });
         }
         
@@ -181,7 +177,8 @@ router.post("/contact", async (req, res) => {
             console.log('Form expired: timestamp too old');
             return res.render("pages/contact", { 
                 submitted: false, 
-                error: 'Le formulaire a expiré. Veuillez rafraîchir la page et réessayer.' 
+                errorKey: 'contact.errors.expired',
+            error: 'Le formulaire a expiré. Veuillez rafraîchir la page et réessayer.' 
             });
         }
     }
@@ -190,6 +187,7 @@ router.post("/contact", async (req, res) => {
     if (!name || !email || !subject || !message) {
         return res.render("pages/contact", { 
             submitted: false, 
+            errorKey: 'contact.errors.required',
             error: 'Tous les champs sont requis.' 
         });
     }
@@ -206,6 +204,7 @@ router.post("/contact", async (req, res) => {
         console.log('Spam detected: suspicious content patterns');
         return res.render("pages/contact", { 
             submitted: false, 
+            errorKey: 'contact.errors.suspicious',
             error: 'Votre message contient du contenu suspect.' 
         });
     }
@@ -230,29 +229,34 @@ router.post("/contact", async (req, res) => {
         console.error('Error submitting contact form:', error.message);
         
         // Show error message to user
+        let errorKey = 'generic';
         let errorMessage = 'Une erreur est survenue lors de l\'envoi de votre message. Veuillez réessayer.';
         
         if (error.response) {
             // Backend returned an error response
             switch (error.response.status) {
                 case 400:
+                    errorKey = 'invalid';
                     errorMessage = 'Les données du formulaire sont invalides. Veuillez vérifier votre saisie.';
                     break;
                 case 429:
+                    errorKey = 'tooMany';
                     errorMessage = 'Trop de tentatives d\'envoi. Veuillez attendre quelques minutes avant de réessayer.';
                     break;
                 case 500:
+                    errorKey = 'server';
                     errorMessage = 'Erreur serveur temporaire. Veuillez réessayer plus tard ou nous contacter directement.';
                     break;
                 default:
                     errorMessage = 'Erreur lors de l\'envoi du message. Veuillez réessayer.';
             }
         } else if (error.code === 'ECONNREFUSED') {
-            errorMessage = 'Impossible de se connecter au serveur. Veuillez réessayer plus tard.';
+            errorKey = 'unreachable';
+                    errorMessage = 'Impossible de se connecter au serveur. Veuillez réessayer plus tard.';
         }
         
         // Render the contact page with error message
-        res.render("pages/contact", { submitted: false, error: errorMessage });
+        res.render("pages/contact", { submitted: false, error: errorMessage, errorKey: `contact.errors.${errorKey}` });
     }
 });
 

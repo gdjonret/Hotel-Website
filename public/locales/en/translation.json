@@ -37,7 +37,40 @@
       "emailLabel": "Email address",
       "phoneLabel": "Phone number",
       "messageLabel": "Message",
-      "submit": "Send Message"
+      "submit": "Send Message",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Choose a subject",
+      "subjectRoom": "Book a room",
+      "subjectTable": "Reserve a restaurant table",
+      "subjectGroup": "Group or event request",
+      "subjectFeedback": "Comments / suggestions",
+      "subjectGeneral": "General question",
+      "messagePlaceholder": "Your message...",
+      "messageHelp": "10 to 5000 characters"
+    },
+    "pageHeading": "Get in touch",
+    "callLabel": "Call",
+    "writeLabel": "Email",
+    "visitLabel": "Visit us",
+    "directions": "Get directions",
+    "errors": {
+      "generic": "Something went wrong while sending your message. Please try again.",
+      "tooFast": "Please take a moment to fill in the form.",
+      "expired": "The form has expired. Please refresh the page and try again.",
+      "required": "All fields are required.",
+      "suspicious": "Your message contains suspicious content. Please edit it.",
+      "invalid": "Some form details are not valid. Please check them.",
+      "tooMany": "Too many attempts. Please wait a few minutes before trying again.",
+      "server": "Temporary server error. Please try again later or contact us directly.",
+      "unreachable": "Unable to reach the server. Please try again later.",
+      "nameRequired": "Name is required",
+      "nameLong": "Name must be 255 characters or fewer",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Email is not valid",
+      "subjectRequired": "Please choose a subject",
+      "messageShort": "Message must be at least 10 characters",
+      "messageLong": "Message must be 5000 characters or fewer",
+      "verification": "Verification error. Please try again."
     }
   },
   "navbar": {
@@ -69,7 +102,14 @@
     "checkOut": "Check-out",
     "adults": "Adults",
     "checkAvailability": "Check Availability",
-    "selectDate": "Select date"
+    "selectDate": "Date",
+    "errors": {
+      "checkIn": "Please select a check-in date.",
+      "checkOut": "Please select a check-out date.",
+      "adults": "Please enter the number of adults.",
+      "format": "Invalid date. Please pick your dates from the calendar.",
+      "order": "Check-out must be after check-in."
+    }
   },
   "about": {
     "title": "Hotel Le Process",
@@ -96,7 +136,15 @@
   "gallery": {
     "title": "Our Gallery",
     "description": "Comfort, flavors, and simplicity—explore our spaces to imagine your next experience in N’Djamena.",
-    "photoTitle": "Photo Title"
+    "photoTitle": "Photo Title",
+    "captions": {
+      "exterior": "Hotel exterior",
+      "lounge": "Welcome lounge",
+      "breakfast": "Breakfast service",
+      "dining": "Dining room",
+      "bar": "Signature bar",
+      "dessert": "Chef’s dessert"
+    }
   },
   "services": {
     "title": "SERVICES",
@@ -139,30 +187,102 @@
       "mains": {
         "title": "Savory selection",
         "items": [
-          { "name": "Kidneys à la provinciale", "price": "3,500 F" },
-          { "name": "Whole chicken", "price": "10,000 F" },
-          { "name": "Half chicken", "price": "5,000 F" },
-          { "name": "Grilled carp", "price": "5,000 F" },
-          { "name": "Carp with vegetables", "price": "5,000 F" },
-          { "name": "Captain fish steak", "price": "5,000 F" },
-          { "name": "Grilled captain fish", "price": "7,000 F" },
-          { "name": "Grilled mackerel", "price": "5,000 F" },
-          { "name": "Beef steak à la provinciale", "price": "5,000 F" },
-          { "name": "Beef tenderloin skewer", "price": "5,000 F" },
-          { "name": "Beef tenderloin steak", "price": "5,000 F" },
-          { "name": "Young pigeon", "price": "5,500 F" },
-          { "name": "Lamb chop", "price": "5,000 F" },
-          { "name": "Captain fish skewer", "price": "6,000 F" },
-          { "name": "French fries", "price": "1,000 F" },
-          { "name": "Plantain fries", "price": "1,000 F" },
-          { "name": "Fragrant rice", "price": "1,000 F" },
-          { "name": "Steamed sautéed potatoes", "price": "1,000 F" },
-          { "name": "Green beans", "price": "1,500 F" },
-          { "name": "Tuna salad", "price": "3,000 F" },
-          { "name": "Plain omelette", "price": "1,500 F" },
-          { "name": "Vegetable omelette", "price": "2,500 F" },
-          { "name": "Simple salad (Chadian style)", "price": "1,500 F" },
-          { "name": "Sweet corn salad", "price": "3,000 F" }
+          {
+            "name": "Kidneys à la provinciale",
+            "price": "3,500 F"
+          },
+          {
+            "name": "Whole chicken",
+            "price": "10,000 F"
+          },
+          {
+            "name": "Half chicken",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Grilled carp",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Carp with vegetables",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Captain fish steak",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Grilled captain fish",
+            "price": "7,000 F"
+          },
+          {
+            "name": "Grilled mackerel",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Beef steak à la provinciale",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Beef tenderloin skewer",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Beef tenderloin steak",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Young pigeon",
+            "price": "5,500 F"
+          },
+          {
+            "name": "Lamb chop",
+            "price": "5,000 F"
+          },
+          {
+            "name": "Captain fish skewer",
+            "price": "6,000 F"
+          },
+          {
+            "name": "French fries",
+            "price": "1,000 F"
+          },
+          {
+            "name": "Plantain fries",
+            "price": "1,000 F"
+          },
+          {
+            "name": "Fragrant rice",
+            "price": "1,000 F"
+          },
+          {
+            "name": "Steamed sautéed potatoes",
+            "price": "1,000 F"
+          },
+          {
+            "name": "Green beans",
+            "price": "1,500 F"
+          },
+          {
+            "name": "Tuna salad",
+            "price": "3,000 F"
+          },
+          {
+            "name": "Plain omelette",
+            "price": "1,500 F"
+          },
+          {
+            "name": "Vegetable omelette",
+            "price": "2,500 F"
+          },
+          {
+            "name": "Simple salad (Chadian style)",
+            "price": "1,500 F"
+          },
+          {
+            "name": "Sweet corn salad",
+            "price": "3,000 F"
+          }
         ]
       },
       "desserts": {
@@ -173,9 +293,18 @@
       "wines": {
         "title": "Wines",
         "items": [
-          { "name": "Red wine", "price": "12,500 F / 3,000 F" },
-          { "name": "White wine", "price": "11,500 F" },
-          { "name": "Rosé wine", "price": "10,500 F" }
+          {
+            "name": "Red wine",
+            "price": "12,500 F / 3,000 F"
+          },
+          {
+            "name": "White wine",
+            "price": "11,500 F"
+          },
+          {
+            "name": "Rosé wine",
+            "price": "10,500 F"
+          }
         ]
       }
     },
@@ -192,7 +321,13 @@
     "privateEventsBody": "Reserve exclusive spaces for celebrations, corporate receptions, and bespoke tastings with our dedicated events team.",
     "ctaTitle": "Reserve Your Table",
     "ctaSubtitle": "Connect with our concierge to craft an unforgettable dining journey tailored to your palate.",
-    "ctaButton": "Contact concierge"
+    "ctaButton": "Contact concierge",
+    "categories": {
+      "grills": "Grills & Meats",
+      "fish": "Fish",
+      "sides": "Sides",
+      "salads": "Salads & Light Dishes"
+    }
   },
   "testimonials": {
     "title": "What Our Guests Say",
@@ -256,7 +391,43 @@
     "notAvailable": "Not Available",
     "moreDetails": "More details",
     "alertAvailability": "Please check room availability first!",
-    "alertInstruction": "Click \"CHECK ROOMS\" at the top of the page to see available rooms for your selected dates."
+    "alertInstruction": "Click \"CHECK ROOMS\" at the top of the page to see available rooms for your selected dates.",
+    "heroTitle": "Book your stay",
+    "heroSubtitle": "Find the room that suits you",
+    "searchTitle": "Check availability",
+    "arrival": "Check-in",
+    "departure": "Check-out",
+    "travellers": "Guests",
+    "checkAvailability": "Check availability",
+    "checkRoom": "Check availability",
+    "adultCount_one": "{{count}} adult",
+    "adultCount_other": "{{count}} adults",
+    "roomTypes_one": "{{count}} room type",
+    "roomTypes_other": "{{count}} room types",
+    "roomTypesAvailable_one": "{{count}} room type available",
+    "roomTypesAvailable_other": "{{count}} room types available",
+    "capacity_one": "{{count}} person max.",
+    "capacity_other": "{{count}} people max.",
+    "viewDetails": "View details",
+    "perNightLong": "per night",
+    "chooseRoom": "Choose this room",
+    "unavailable": "Unavailable",
+    "availableLabel": "Available",
+    "feesNote": "Any taxes and fees are shown before confirmation",
+    "noRooms": "No rooms to show",
+    "noRoomsHelp": "Please try again later or contact us directly.",
+    "loadError": "Unable to load rooms. Please try again later or contact us directly.",
+    "guestLimit_one": "Our rooms hold up to {{count}} person. For a group, book several rooms or",
+    "guestLimit_other": "Our rooms hold up to {{count}} people. For a group, book several rooms or",
+    "contactUs": "contact us",
+    "standardDescription": "Comfort and simplicity for your stay.",
+    "deluxeDescription": "A more spacious room to make the most of your stay.",
+    "alertDates": "Please choose your dates and number of guests.",
+    "alertOrder": "Check-out must be after check-in.",
+    "flowSelectRoom": "Please choose your dates and an available room before continuing.",
+    "flowNoReservation": "No confirmed reservation was found.",
+    "staySummary_one": "Stay from {{from}} to {{to}} ({{count}} night): {{total}} FCFA",
+    "staySummary_other": "Stay from {{from}} to {{to}} ({{count}} nights): {{total}} FCFA"
   },
   "amenityNames": {
     "air_conditioning": "Air conditioning",
@@ -331,7 +502,10 @@
     "mirror": "Mirror",
     "trash_can": "Trash can",
     "cleaning_products": "Cleaning products",
-    "unknown": "Amenity"
+    "unknown": "Amenity",
+    "serviettes_et_draps": "Towels and bed linen",
+    "savon_et_papier_toilette": "Soap and toilet paper",
+    "eau_chaude": "Hot water"
   },
   "guestDetails": {
     "title": "Guest Information",
@@ -350,7 +524,14 @@
     "additionalNotes": "Additional Notes",
     "back": "Back",
     "confirm": "Confirm",
-    "selectCountry": "Select your country"
+    "selectCountry": "Select your country",
+    "requestsPlaceholder": "Special requests, dietary needs, accessibility or preferences (optional)",
+    "emailPlaceholder": "your.email@example.com",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Please enter a valid email address.",
+      "phone": "Please enter a valid phone number."
+    }
   },
   "bookingSummary": {
     "title": "Your Reservation",
@@ -358,7 +539,11 @@
     "checkOut": "CHECK-OUT",
     "numberOfPersons": "NUMBER OF PERSONS",
     "nights": "NIGHTS",
-    "totalLabel": "/Total"
+    "totalLabel": "Estimated total",
+    "room": "ROOM",
+    "rate": "RATE",
+    "perNight": "/ night",
+    "taxNote": "Excluding any taxes and fees"
   },
   "checkout": {
     "title": "Review Your Details",
@@ -371,7 +556,20 @@
     "creditCard": "Credit/Debit Card",
     "cash": "Cash",
     "back": "Back",
-    "submit": "Submit"
+    "submit": "Submit",
+    "confirm": "Confirm booking",
+    "confirming": "Confirming…",
+    "saving": "We are checking availability and saving your booking.",
+    "none": "None",
+    "chooseAnother": "Choose another room or other dates",
+    "errors": {
+      "incomplete": "Your booking is incomplete. Please go back to the previous step.",
+      "ROOM_UNAVAILABLE": "This room is no longer available for these dates. Your booking was not made.",
+      "INVALID_BOOKING": "Some details are not valid. Check your contact details and dates, then try again.",
+      "TOO_MANY_REQUESTS": "Too many attempts. Please wait a few minutes before trying again.",
+      "BOOKING_UNCONFIRMED": "We could not verify whether your booking went through. Please call us on +235 66425169 before trying again.",
+      "BOOKING_FAILED": "Your booking could not be saved. Please try again or call us on +235 66425169."
+    }
   },
   "confirmation": {
     "title": "Booking Confirmed",
@@ -397,7 +595,7 @@
     "hotelInfo": "Hotel Information",
     "hotelName": "Hotel Name:",
     "address": "Address:",
-        "checkInTime": "Check-in time: 12:00 PM (noon) on your arrival date",
+    "checkInTime": "Check-in time: 12:00 PM (noon) on your arrival date",
     "checkOutTime": "Check-out time: 12:00 PM (noon)",
     "bringId": "Please bring a valid ID for check-in",
     "contact": "For any questions, contact us at +235 66425169/ +235 68100796 or hotelleprocess@gmail.com",
@@ -419,7 +617,8 @@
     "paymentNoticeId": "Please bring a valid ID for registration.",
     "errorTitle": "Booking Failed:",
     "errorDefault": "An unexpected error occurred while processing your booking.",
-    "errorAlert": "There was an error confirming your booking"
+    "errorAlert": "There was an error confirming your booking",
+    "addressValue": "Quartier Dembé, BP 4553, N'Djamena, Chad"
   },
   "common": {
     "loading": "Loading..."
@@ -449,8 +648,22 @@
     },
     "gallery": {
       "dance": "Traditional Dance Performance",
-      "market": "Poudre de chebe pour les cheveux",
+      "market": "Chebe powder for hair",
       "gumArabic": "Traditional Gum Arabic Production"
     }
+  },
+  "roomNames": {
+    "standard": "Standard Room",
+    "deluxe": "Deluxe Room"
+  },
+  "roomModal": {
+    "title": "Room information",
+    "reception": "24-hour reception",
+    "parking": "Parking",
+    "restaurant": "Restaurant/Bar",
+    "equipmentTitle": "Room amenities",
+    "bedroom": "Bedroom",
+    "bathroom": "Bathroom",
+    "none": "Nothing listed"
   }
 }

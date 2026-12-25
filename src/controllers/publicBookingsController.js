@@ -9,6 +9,7 @@ const publicBookingsController = {
     } catch (error) {
       console.error('Controller Error:', error);
       res.status(error.status || 500).json({
+        code: error.code,
         error: error.message,
         details: error.details
       });

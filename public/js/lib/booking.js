@@ -55,7 +55,7 @@
 
     window.requireBookingState = function requireBookingState(destination = '/BookNow') {
       if (window.hasValidBookingState()) return true;
-      sessionStorage.setItem('bookingFlowMessage', 'Please select dates and an available room before continuing.');
+      sessionStorage.setItem('bookingFlowMessage', 'bookNow.flowSelectRoom');
       window.location.replace(destination);
       return false;
     };
@@ -190,8 +190,8 @@
       setText('numberOfGuests', String(adults));
       setText('numberOfNights', String(nights));
       setText('totalAmount', fmtMoney(total));
-      setText('summaryRoomType', roomType);
-      setText('summaryRoomRate', `${fmtMoney(pricePerNight)} / nuit`);
+      setText('summaryRoomType', window.roomDisplayName(roomType));
+      setText('summaryRoomRate', `${fmtMoney(pricePerNight)} ${window.t('bookingSummary.perNight') || '/ nuit'}`);
 
       // Legacy DOM updates for other pages
       setText('roomType', roomType);

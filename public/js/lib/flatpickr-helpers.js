@@ -27,11 +27,10 @@
     const defaultConfig = {
       dateFormat: 'Y-m-d',
       altInput: true,
-      altFormat: 'M j, Y',
+      altFormat: 'j M Y',
       allowInput: true,
       disableMobile: true,
       minDate: todayChad,
-      placeholder: '📅 Select date',
       onDayCreate(dObj, dStr, fp, dayElem) {
         // Remove browser's today class and apply Chad's today
         if (todayChadStr && window.toYmd) {
@@ -48,7 +47,22 @@
     // Merge user options with defaults
     const config = { ...defaultConfig, ...options };
 
-    return flatpickr(element, config);
+    const picker = flatpickr(element, config);
+    window.onLanguage?.(() => {
+      const french = document.documentElement.lang === 'fr' && flatpickr.l10ns.fr;
+      picker.set('locale', french ? 'fr' : 'default');
+      Array.from(picker.monthsDropdownContainer?.options || []).forEach(option => {
+        option.textContent = picker.l10n.months.longhand[Number(option.value)];
+      });
+      if (picker.altInput) {
+        picker.altInput.placeholder = element.placeholder;
+        if (picker.selectedDates[0]) {
+          picker.altInput.value = picker.formatDate(picker.selectedDates[0], config.altFormat);
+        }
+      }
+      picker.redraw();
+    });
+    return picker;
   };
 
   // Set input value safely (works with flatpickr or regular inputs)

@@ -2,15 +2,15 @@
 <div class="steps" aria-label="Progression de la réservation">
     <div class="step" id="step1">
         <span class="circle <%= currentStep > 1 ? 'completed' : currentStep == 1 ? 'active' : '' %>" <%- currentStep == 1 ? 'aria-current="step"' : '' %>><%= currentStep > 1 ? '✓' : '1' %></span>
-        <p data-i18n="progress.selectRoom">SELECT ROOM</p>
+        <p data-i18n="progress.selectRoom">SÉLECTIONNER LA CHAMBRE</p>
     </div>
     <div class="step" id="step2">
         <span class="circle <%= currentStep > 2 ? 'completed' : currentStep == 2 ? 'active' : '' %>" <%- currentStep == 2 ? 'aria-current="step"' : '' %>><%= currentStep > 2 ? '✓' : '2' %></span>
-        <p data-i18n="progress.guestDetails">GUEST DETAILS</p>
+        <p data-i18n="progress.guestDetails">DÉTAILS DU CLIENT</p>
     </div>
     <div class="step" id="step3">
         <span class="circle <%= currentStep > 3 ? 'completed' : currentStep == 3 ? 'active' : '' %>" <%- currentStep == 3 ? 'aria-current="step"' : '' %>><%= currentStep > 3 ? '✓' : '3' %></span>
-        <p data-i18n="progress.checkout">CHECKOUT</p>
+        <p data-i18n="progress.checkout">PAIEMENT</p>
     </div>
     <div class="step" id="step4">
         <span class="circle <%= currentStep == 4 ? 'active' : '' %>" <%- currentStep == 4 ? 'aria-current="step"' : '' %>>4</span>

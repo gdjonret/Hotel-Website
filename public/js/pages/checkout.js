@@ -17,15 +17,47 @@
     status.textContent = message;
   }
 
+  let statusKey = null;
+  function showStatus(key, type) {
+    statusKey = { key, type };
+    setStatus(window.t(key), type);
+    if (key === 'checkout.errors.ROOM_UNAVAILABLE') {
+      const link = document.createElement('a');
+      link.href = '/BookNow';
+      link.textContent = window.t('checkout.chooseAnother');
+      document.getElementById('checkoutStatus').append(' ', link);
+    }
+  }
+
+  // Reuse the key only when resending the very same booking, so a corrected one is treated as new.
+  function idempotencyKeyFor(payload) {
+    const { createdAt, ...content } = payload;
+    const fingerprint = JSON.stringify(content);
+    const saved = readJson('bookingAttempt');
+    if (saved?.fingerprint === fingerprint) return saved.key;
+    const key = crypto.randomUUID();
+    sessionStorage.setItem('bookingAttempt', JSON.stringify({ key, fingerprint }));
+    return key;
+  }
+
+  const ERROR_CODES = ['ROOM_UNAVAILABLE', 'INVALID_BOOKING', 'TOO_MANY_REQUESTS', 'BOOKING_UNCONFIRMED', 'BOOKING_FAILED'];
+
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('confirmReservationButton');
     if (!button) return;
+    window.onLanguage(() => { if (statusKey) showStatus(statusKey.key, statusKey.type); });
+
+    const setButtonText = (key) => {
+      const label = button.querySelector('span');
+      label.setAttribute('data-i18n', key);
+      label.textContent = window.t(key);
+    };
 
     button.addEventListener('click', async () => {
       const booking = readJson('bookingDetails');
       const guest = readJson('guestDetails');
       if (!window.hasValidBookingState?.() || !guest?.email) {
-        setStatus('Votre réservation est incomplète. Revenez à l’étape précédente.', 'error');
+        showStatus('checkout.errors.incomplete', 'error');
         return;
       }
 
@@ -51,16 +83,12 @@
         createdAt: new Date().toISOString()
       };
 
-      let idempotencyKey = sessionStorage.getItem('bookingIdempotencyKey');
-      if (!idempotencyKey) {
-        idempotencyKey = crypto.randomUUID();
-        sessionStorage.setItem('bookingIdempotencyKey', idempotencyKey);
-      }
+      const idempotencyKey = idempotencyKeyFor(payload);
 
       button.disabled = true;
       button.setAttribute('aria-busy', 'true');
-      button.querySelector('span').textContent = 'Confirmation en cours…';
-      setStatus('Nous vérifions la disponibilité et enregistrons votre réservation.', 'loading');
+      setButtonText('checkout.confirming');
+      showStatus('checkout.saving', 'loading');
 
       try {
         const response = await fetch('/api/bookings', {
@@ -74,17 +102,23 @@
           body: JSON.stringify(payload)
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.message || result.error || 'La réservation n’a pas pu être confirmée.');
+        if (!response.ok) {
+          throw Object.assign(new Error('Booking rejected'), {
+            code: response.status === 429 ? 'TOO_MANY_REQUESTS' : result.code || 'BOOKING_FAILED'
+          });
+        }
 
         sessionStorage.setItem('confirmedBooking', JSON.stringify(result));
         sessionStorage.setItem('confirmationSnapshot', JSON.stringify({ booking, guest, total }));
-        sessionStorage.removeItem('bookingIdempotencyKey');
+        sessionStorage.removeItem('bookingAttempt');
         window.location.assign('/confirmation');
       } catch (error) {
         button.disabled = false;
         button.removeAttribute('aria-busy');
-        button.querySelector('span').textContent = 'Confirmer la réservation';
-        setStatus(error.message || 'Une erreur est survenue. Veuillez réessayer.', 'error');
+        setButtonText('checkout.confirm');
+        // No code means the request itself failed, so the outcome is unknown
+        const code = ERROR_CODES.includes(error.code) ? error.code : 'BOOKING_UNCONFIRMED';
+        showStatus(`checkout.errors.${code}`, 'error');
       }
     });
   });

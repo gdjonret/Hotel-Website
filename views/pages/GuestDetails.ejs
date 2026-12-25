@@ -3,11 +3,11 @@
 <head>
     <%- include("../partials/head") %>
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css">
-    <link rel="stylesheet" href="/css/GuestDetails.css">
-    <link rel="stylesheet" href="/css/hotel-guestdetails.css">
-    <link rel="stylesheet" href="/css/progress-bar.css">
-    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261224">
+    <link rel="stylesheet" href="/css/GuestDetails.css?v=20261224">
+    <link rel="stylesheet" href="/css/hotel-guestdetails.css?v=20261224">
+    <link rel="stylesheet" href="/css/progress-bar.css?v=20261224">
+    <link rel="stylesheet" href="/css/navbar.css?v=20261224">
 </head>
 <body>
     <%- include("../partials/navbar.ejs") %>
@@ -27,31 +27,31 @@
             <div class="col-md-8">
                 <div class="hotel-guestdetails">
                     <div class="guestdetails-header">
-                        <h1 data-i18n="guestDetails.title">Guest Information</h1>
-                        <p data-i18n="guestDetails.subtitle">Please provide your details to complete the booking</p>
+                        <h1 data-i18n="guestDetails.title">Informations sur le client</h1>
+                        <p data-i18n="guestDetails.subtitle">Veuillez fournir vos coordonnées pour finaliser la réservation</p>
                     </div>
                     
                     <div class="guestdetails-body">
                     
-                    <form id="guestDetailsForm">
+                    <form id="guestDetailsForm" novalidate>
                         <!-- Personal Information Section -->
                         <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.personalInfo">Personal Information</h2>
+                            <h2 data-i18n="guestDetails.personalInfo">Informations personnelles</h2>
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="firstName" class="required-field">
-                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">First Name</span>
+                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">Prénom</span>
                                         </label>
-                                        <input type="text" id="firstName" class="form-control" autocomplete="given-name" required data-i18n="[placeholder]guestDetails.firstName" placeholder="Enter your first name">
+                                        <input type="text" id="firstName" maxlength="59" class="form-control" autocomplete="given-name" required data-i18n="[placeholder]guestDetails.firstName" placeholder="Prénom">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="lastName" class="required-field">
-                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Last Name</span>
+                                            <i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Nom de famille</span>
                                         </label>
-                                        <input type="text" id="lastName" class="form-control" autocomplete="family-name" required data-i18n="[placeholder]guestDetails.lastName" placeholder="Enter your last name">
+                                        <input type="text" id="lastName" maxlength="59" class="form-control" autocomplete="family-name" required data-i18n="[placeholder]guestDetails.lastName" placeholder="Nom de famille">
                                     </div>
                                 </div>
                             </div>
@@ -59,22 +59,22 @@
 
                         <!-- Contact Information Section -->
                         <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.contactInfo">Contact Information</h2>
+                            <h2 data-i18n="guestDetails.contactInfo">Coordonnées</h2>
                             <div class="form-row">
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="email" class="required-field">
-                                            <i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Email Address</span>
+                                            <i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Adresse e-mail</span>
                                         </label>
-                                        <input type="email" id="email" class="form-control" autocomplete="email" required placeholder="your.email@example.com">
+                                        <input type="email" id="email" class="form-control" autocomplete="email" required data-i18n="guestDetails.emailPlaceholder" placeholder="votre.email@exemple.com">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="phone" class="required-field">
-                                            <i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Phone Number</span>
+                                            <i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Numéro de téléphone</span>
                                         </label>
-                                        <input type="tel" id="phone" class="form-control" autocomplete="tel" required placeholder="+235 66 42 51 69">
+                                        <input type="tel" id="phone" maxlength="30" class="form-control" autocomplete="tel" required placeholder="+235 66 42 51 69">
                                     </div>
                                 </div>
                             </div>
@@ -82,33 +82,33 @@
 
                         <!-- Address Information Section -->
                         <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.addressInfo">Address Information</h2>
+                            <h2 data-i18n="guestDetails.addressInfo">Informations sur l'adresse</h2>
 
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="country">
-                                            <i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Country</span>
+                                            <i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Pays</span>
                                         </label>
                                         <select id="country" class="form-control" autocomplete="country-name" data-country-select>
-                                            <option value="" selected disabled data-i18n="guestDetails.selectCountry">Select your country</option>
+                                            <option value="" selected disabled data-i18n="guestDetails.selectCountry">Sélectionnez votre pays</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="city">
-                                            <i class="fas fa-city"></i> <span data-i18n="guestDetails.city">City</span>
+                                            <i class="fas fa-city"></i> <span data-i18n="guestDetails.city">Ville</span>
                                         </label>
-                                        <input type="text" id="city" class="form-control" autocomplete="address-level2" data-i18n="[placeholder]guestDetails.city" placeholder="Enter your city">
+                                        <input type="text" id="city" maxlength="100" class="form-control" autocomplete="address-level2" data-i18n="[placeholder]guestDetails.city" placeholder="Ville">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label for="zip">
-                                            <i class="fas fa-map-pin"></i> <span data-i18n="guestDetails.zip">ZIP/Postal Code</span>
+                                            <i class="fas fa-map-pin"></i> <span data-i18n="guestDetails.zip">Code postal</span>
                                         </label>
-                                        <input type="text" id="zip" class="form-control" autocomplete="postal-code" data-i18n="[placeholder]guestDetails.zip" placeholder="12345">
+                                        <input type="text" id="zip" maxlength="30" class="form-control" autocomplete="postal-code" data-i18n="[placeholder]guestDetails.zip" placeholder="Code postal">
                                     </div>
                                 </div>
                             </div>
@@ -116,21 +116,21 @@
 
                         <!-- Special Requests Section -->
                         <div class="guestdetails-section">
-                            <h2 data-i18n="guestDetails.specialRequests">Special Requests</h2>
+                            <h2 data-i18n="guestDetails.specialRequests">Demandes spéciales</h2>
                             <div class="form-group">
                                 <label for="specialRequests">
-                                    <i class="fas fa-comment-alt"></i> <span data-i18n="guestDetails.additionalNotes">Additional Notes</span>
+                                    <i class="fas fa-comment-alt"></i> <span data-i18n="guestDetails.additionalNotes">Notes supplémentaires</span>
                                 </label>
-                                <textarea id="specialRequests" class="form-control" rows="4" placeholder="Any special requests, dietary requirements, accessibility needs, or preferences? (Optional)"></textarea>
+                                <textarea id="specialRequests" maxlength="2000" class="form-control" rows="4" data-i18n="guestDetails.requestsPlaceholder" placeholder="Demandes particulières, régime alimentaire, accessibilité ou préférences (facultatif)"></textarea>
                             </div>
                         </div>
 
                         <div class="button-group">
                             <button type="button" onclick="goBackToRooms()">
-                                <i class="fas fa-arrow-left"></i> <span data-i18n="guestDetails.back">Back</span>
+                                <i class="fas fa-arrow-left"></i> <span data-i18n="guestDetails.back">Retour</span>
                             </button>
                             <button type="submit">
-                                <span data-i18n="guestDetails.confirm">Confirm</span> <i class="fas fa-arrow-right"></i>
+                                <span data-i18n="guestDetails.confirm">Confirmer</span> <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
                     </form>
@@ -146,10 +146,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
     
     <!-- Utility libraries (load before page scripts) -->
-    <script src="/js/lib/utils.js"></script>
-    <script src="/js/lib/dates.js"></script>
-    <script src="/js/lib/booking.js"></script>
-    <script src="/js/lib/flatpickr-helpers.js"></script>
+    <script src="/js/lib/utils.js?v=20261224"></script>
+    <script src="/js/lib/dates.js?v=20261224"></script>
+    <script src="/js/lib/booking.js?v=20261224"></script>
+    <script src="/js/lib/flatpickr-helpers.js?v=20261224"></script>
     <script>
         function loadGuestDetails() {
             try {
@@ -178,6 +178,7 @@
                 window.trackBookingStep('Guest Details Page');
             }
             
+            window.onLanguage(loadBookingSummary);
             loadBookingSummary();
             
             // Load saved guest details if any
@@ -192,52 +193,58 @@
                 setInputValue('lastName', guestDetails.lastName);
                 setInputValue('email', guestDetails.email);
                 setInputValue('phone', guestDetails.phone);
-                setInputValue('country', guestDetails.country);
+                // Country options load later; i18n-client restores this value once they exist
+                document.getElementById('country').dataset.value = guestDetails.country || '';
+                window.loadCountries?.();
                 setInputValue('city', guestDetails.city);
                 setInputValue('zip', guestDetails.zip);
                 setInputValue('specialRequests', guestDetails.specialRequests);
             }
         });
 
-        function validateRequiredFields(form) {
-            const requiredFields = form.querySelectorAll('[required]');
-            let isValid = true;
-            
-            requiredFields.forEach(field => {
-                // Remove existing error messages
-                const existingError = field.parentElement.querySelector('.invalid-feedback');
-                if (existingError) {
-                    existingError.remove();
-                }
-                
-                if (!field.value.trim()) {
-                    field.classList.add('is-invalid');
-                    
-                    // Add specific error message
-                    const errorMsg = document.createElement('div');
-                    errorMsg.className = 'invalid-feedback';
-                    errorMsg.style.display = 'block';
-                    
-                    // Get field label for better error message
-                    const label = field.parentElement.querySelector('label')?.textContent?.replace('*', '').trim() || 'This field';
-                    errorMsg.textContent = `${label} is required`;
-                    
-                    field.parentElement.appendChild(errorMsg);
-                    isValid = false;
-                } else {
-                    field.classList.remove('is-invalid');
-                }
+        function fieldErrorKey(field) {
+            const value = field.value.trim();
+            if (!value) return field.required ? 'guestDetails.errors.required' : null;
+            if (field.id === 'email' && !window.isValidEmail(value)) return 'guestDetails.errors.email';
+            if (field.id === 'phone' && !window.isValidPhone(value)) return 'guestDetails.errors.phone';
+            return null;
+        }
+
+        // Drop a field's error as soon as the guest corrects it
+        document.getElementById('guestDetailsForm').addEventListener('input', ({ target }) => {
+            if (!target.classList.contains('is-invalid') || fieldErrorKey(target)) return;
+            target.classList.remove('is-invalid');
+            target.removeAttribute('aria-invalid');
+            target.removeAttribute('aria-describedby');
+            document.getElementById(`${target.id}Error`)?.remove();
+        });
+
+        function validateForm(form) {
+            form.querySelectorAll('[required]').forEach(field => {
+                const errorId = `${field.id}Error`;
+                document.getElementById(errorId)?.remove();
+                const key = fieldErrorKey(field);
+                field.classList.toggle('is-invalid', Boolean(key));
+                field.toggleAttribute('aria-invalid', Boolean(key));
+                field.removeAttribute('aria-describedby');
+                if (!key) return;
+
+                const message = document.createElement('div');
+                message.id = errorId;
+                message.className = 'invalid-feedback';
+                message.style.display = 'block';
+                message.setAttribute('data-i18n', key);
+                message.textContent = window.t(key);
+                field.setAttribute('aria-describedby', errorId);
+                field.parentElement.appendChild(message);
             });
-            
-            if (!isValid) {
-                // Scroll to first error
-                const firstError = form.querySelector('.is-invalid');
-                if (firstError) {
-                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
+
+            const firstError = form.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.focus({ preventScroll: true });
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-            
-            return isValid;
+            return !firstError;
         }
 
         function goBackToRooms() {
@@ -247,40 +254,20 @@
         document.getElementById('guestDetailsForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            if (!validateRequiredFields(this)) {
+            if (!validateForm(this)) {
                 return;
             }
-
-            // Get sanitize function (if available)
-            const sanitize = window.sanitizeInput || ((str) => str);
 
             const guestDetails = {
-                firstName: sanitize(document.getElementById('firstName').value.trim()),
-                lastName: sanitize(document.getElementById('lastName').value.trim()),
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
                 email: document.getElementById('email').value.trim().toLowerCase(),
-                phone: sanitize(document.getElementById('phone').value.trim()),
-                country: sanitize(document.getElementById('country').value.trim()),
-                city: sanitize(document.getElementById('city').value.trim()),
-                zip: sanitize(document.getElementById('zip').value.trim()),
-                specialRequests: sanitize(document.getElementById('specialRequests').value.trim())
+                phone: document.getElementById('phone').value.trim(),
+                country: document.getElementById('country').value.trim(),
+                city: document.getElementById('city').value.trim(),
+                zip: document.getElementById('zip').value.trim(),
+                specialRequests: document.getElementById('specialRequests').value.trim()
             };
-
-            // Additional validation
-            const emailInput = document.getElementById('email');
-            const phoneInput = document.getElementById('phone');
-            emailInput.setCustomValidity('');
-            phoneInput.setCustomValidity('');
-            if (window.isValidEmail && !window.isValidEmail(guestDetails.email)) {
-                emailInput.setCustomValidity('Veuillez saisir une adresse e-mail valide.');
-                emailInput.reportValidity();
-                return;
-            }
-
-            if (window.isValidPhone && !window.isValidPhone(guestDetails.phone)) {
-                phoneInput.setCustomValidity('Veuillez saisir un numéro de téléphone valide.');
-                phoneInput.reportValidity();
-                return;
-            }
 
             saveGuestDetails(guestDetails);
             
@@ -296,6 +283,6 @@
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js"></script>
+    <script src="/js/i18n-client.js?v=20261224"></script>
 </body>
 </html>

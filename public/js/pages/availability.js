@@ -74,19 +74,19 @@ document.addEventListener('DOMContentLoaded', function () {
   
       // Specific error messages for each field
       if (!inStr) {
-        alert('Please select a check-in date');
+        alert(window.t('booking.errors.checkIn'));
         $in.focus();
         return;
       }
       
       if (!outStr) {
-        alert('Please select a check-out date');
+        alert(window.t('booking.errors.checkOut'));
         $out.focus();
         return;
       }
       
       if (!adults) {
-        alert('Please select number of guests');
+        alert(window.t('booking.errors.adults'));
         $adults.focus();
         return;
       }
@@ -96,12 +96,12 @@ document.addEventListener('DOMContentLoaded', function () {
       const co = parseYmd(outStr);
       
       if (!ci || !co) {
-        alert('Invalid date format. Please select dates from the calendar.');
+        alert(window.t('booking.errors.format'));
         return;
       }
       
       if (co <= ci) {
-        alert('Check-out date must be at least one day after check-in date');
+        alert(window.t('booking.errors.order'));
         $out.focus();
         return;
       }

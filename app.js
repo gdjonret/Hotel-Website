@@ -68,10 +68,11 @@ const seoByPath = {
   '/contact': { title: 'Contact | Hôtel Le Process', description: 'Contactez l’Hôtel Le Process à N’Djamena pour toute question sur votre séjour.' }
 };
 app.use((req, res, next) => {
+  res.locals.siteUrl = env.SITE_URL;
   const publicSeo = seoByPath[req.path];
   res.locals.seo = publicSeo ? {
     ...publicSeo,
-    canonical: `https://hotelleprocess.com${req.path === '/' ? '/' : req.path}`,
+    canonical: `${env.SITE_URL}${req.path === '/' ? '/' : req.path}`,
     robots: 'index,follow'
   } : { title: 'Hôtel Le Process', description: '', canonical: '', robots: 'noindex,nofollow' };
   next();

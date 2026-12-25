@@ -1,6 +1,10 @@
 const { body, header, validationResult } = require('express-validator');
 
+// Guest text ends up in HTML e-mails, so drop angle brackets but keep everything else readable.
+const stripTags = value => typeof value === 'string' ? value.replace(/[<>]/g, '') : value;
+
 const createBookingValidation = [
+  body(['guestName', 'guestPhone', 'specialRequests', 'city', 'zipCode', 'country']).customSanitizer(stripTags),
   header('Idempotency-Key').isUUID().withMessage('A valid Idempotency-Key header is required'),
   body('checkInDate').isISO8601({ strict: true }).withMessage('Valid check-in date is required'),
   body('checkOutDate').isISO8601({ strict: true }).withMessage('Valid check-out date is required')
@@ -25,6 +29,7 @@ const handleValidationErrors = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({
+      code: 'INVALID_BOOKING',
       error: 'Validation failed',
       details: errors.array().map(({ path, msg }) => ({ field: path, message: msg }))
     });

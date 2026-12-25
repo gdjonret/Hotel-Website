@@ -1,5 +1,33 @@
 const backendClient = require('./backendClient');
 
+// The backend answers a generic 5xx when a room has sold out, so check availability
+// to tell the guest what actually happened.
+async function isRoomUnavailable({ roomTypeId, checkInDate, checkOutDate, adults }) {
+  try {
+    const [types, availability] = await Promise.all([
+      backendClient.get('/api/public/room-types'),
+      backendClient.get('/api/public/availability', { params: { checkIn: checkInDate, checkOut: checkOutDate, adults } })
+    ]);
+    const type = types.data.find(item => Number(item.id) === Number(roomTypeId));
+    if (!type) return false;
+    const match = availability.data.find(item => item.roomType === type.name);
+    return !match || match.available <= 0;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function bookingFailure(error, bookingData) {
+  const status = error.status || 500;
+  if (status === 409) return { status, code: 'ROOM_UNAVAILABLE' };
+  if (status === 429) return { status, code: 'TOO_MANY_REQUESTS' };
+  if (status < 500) return { status, code: 'INVALID_BOOKING' };
+  // Timeouts and gateway errors leave the outcome unknown: the booking may or may not exist.
+  if (!error.data || [502, 503, 504].includes(status)) return { status: 502, code: 'BOOKING_UNCONFIRMED' };
+  if (await isRoomUnavailable(bookingData)) return { status: 409, code: 'ROOM_UNAVAILABLE' };
+  return { status, code: 'BOOKING_FAILED' };
+}
+
 const bookingsService = {
   // Create a new booking
   async createBooking(bookingData, idempotencyKey) {
@@ -15,7 +43,7 @@ const bookingsService = {
       throw {
         message: 'Failed to create booking',
         details: error.data || error.message,
-        status: error.status || 500
+        ...(await bookingFailure(error, bookingData))
       };
     }
   },

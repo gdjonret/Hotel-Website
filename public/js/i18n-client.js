@@ -19,15 +19,25 @@
   `;
   document.head.appendChild(style);
   
+  // ?lang=fr|en (advertised to search engines) wins over the saved choice
+  function initialLanguage() {
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    if (requested === 'fr' || requested === 'en') {
+      localStorage.setItem('language', requested);
+      return requested;
+    }
+    return localStorage.getItem('language') || 'fr';
+  }
+
   // Initialize i18next with optimizations
   i18next
     .use(i18nextHttpBackend)
     .init({
-      lng: localStorage.getItem('language') || 'fr',
+      lng: initialLanguage(),
       fallbackLng: 'fr',
       debug: false,
       backend: {
-        loadPath: '/locales/{{lng}}/translation.json'
+        loadPath: '/locales/{{lng}}/translation.json?v=20261224'
       },
       // Performance settings
       load: 'languageOnly',
@@ -52,6 +62,7 @@
       
       // Update content immediately after load
       updateContent();
+      if (document.querySelector('select[data-country-select]')) loadCountries();
     });
 
   // Optimized function to update translatable content
@@ -72,6 +83,13 @@
         const key = element.getAttribute('data-i18n');
         if (!key) return;
         
+        // Counted texts: data-i18n-count supplies {{count}} and the plural form
+        const count = element.getAttribute('data-i18n-count');
+        if (count !== null) {
+          element.textContent = i18next.t(key, { count: Number(count) });
+          return;
+        }
+
         // Use cache for translation lookups
         let translation = cache.get(key);
         if (!translation) {
@@ -92,6 +110,9 @@
           }
         }
         
+        // Unknown key (e.g. a new amenity from the back office): keep the original text
+        if (translation === key) return;
+
         // Update element content based on type
         if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
           if (element.hasAttribute('placeholder')) {
@@ -125,6 +146,11 @@
       // Remove updating indicator
       document.documentElement.classList.remove('i18n-updating');
       isUpdating = false;
+
+      // Let page scripts refresh the texts, dates and calendars they render themselves
+      document.documentElement.lang = i18next.language;
+      window.i18nReady = true;
+      document.dispatchEvent(new CustomEvent('i18n:updated'));
     });
   }
   
@@ -161,6 +187,7 @@
   // Update country selectors when countries are loaded
   function updateCountrySelectors() {
     document.querySelectorAll('select[data-country-select]').forEach(select => {
+      const selected = select.value || select.dataset.value || '';
       // Clear existing options except the first one
       while (select.children.length > 1) {
         select.removeChild(select.lastChild);
@@ -173,6 +200,7 @@
         option.textContent = name;
         select.appendChild(option);
       });
+      select.value = selected;
     });
   }
 

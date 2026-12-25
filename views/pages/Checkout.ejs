@@ -3,11 +3,11 @@
 <head>
     <%- include("../partials/head") %>
     <!-- Page specific CSS -->
-    <link rel="stylesheet" href="/css/BookNow.css">
-    <link rel="stylesheet" href="/css/GuestDetails.css">
-    <link rel="stylesheet" href="/css/Checkout.css">
-    <link rel="stylesheet" href="/css/hotel-checkout.css">
-    <link rel="stylesheet" href="/css/progress-bar.css">
+    <link rel="stylesheet" href="/css/BookNow.css?v=20261224">
+    <link rel="stylesheet" href="/css/GuestDetails.css?v=20261224">
+    <link rel="stylesheet" href="/css/Checkout.css?v=20261224">
+    <link rel="stylesheet" href="/css/hotel-checkout.css?v=20261224">
+    <link rel="stylesheet" href="/css/progress-bar.css?v=20261224">
     <style>
         .guest-details-review {
             padding: 20px 0;
@@ -146,24 +146,24 @@
             <div class="col-md-8">
                 <div class="hotel-checkout">
                     <div class="checkout-header">
-                        <h1 data-i18n="checkout.title">Review Your Details</h1>
-                        <p data-i18n="checkout.subtitle">Please confirm your information before proceeding</p>
+                        <h1 data-i18n="checkout.title">Vérifiez vos informations</h1>
+                        <p data-i18n="checkout.subtitle">Veuillez confirmer vos informations avant de continuer</p>
                     </div>
                     
                     <div class="checkout-body">
                         <!-- Personal Information -->
                         <div class="checkout-section">
-                            <h2 data-i18n="checkout.personalInfo">Personal Information</h2>
+                            <h2 data-i18n="checkout.personalInfo">Informations personnelles</h2>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">First Name</span></label>
+                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.firstName">Prénom</span></label>
                                         <p id="reviewFirstName">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Last Name</span></label>
+                                        <label><i class="fas fa-user"></i> <span data-i18n="guestDetails.lastName">Nom de famille</span></label>
                                         <p id="reviewLastName">—</p>
                                     </div>
                                 </div>
@@ -172,13 +172,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Email</span></label>
+                                        <label><i class="fas fa-envelope"></i> <span data-i18n="guestDetails.email">Adresse e-mail</span></label>
                                         <p id="reviewEmail">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Phone</span></label>
+                                        <label><i class="fas fa-phone"></i> <span data-i18n="guestDetails.phone">Numéro de téléphone</span></label>
                                         <p id="reviewPhone">—</p>
                                     </div>
                                 </div>
@@ -187,23 +187,23 @@
 
                         <!-- Address Information -->
                         <div class="checkout-section">
-                            <h2 data-i18n="checkout.addressInfo">Address Information</h2>
+                            <h2 data-i18n="checkout.addressInfo">Informations sur l'adresse</h2>
                             <div class="row">
                                 <div class="col-md-4">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-city"></i> <span data-i18n="guestDetails.city">City</span></label>
+                                        <label><i class="fas fa-city"></i> <span data-i18n="guestDetails.city">Ville</span></label>
                                         <p id="reviewCity">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Country</span></label>
+                                        <label><i class="fas fa-globe"></i> <span data-i18n="guestDetails.country">Pays</span></label>
                                         <p id="reviewCountry">—</p>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-mail-bulk"></i> <span data-i18n="guestDetails.zip">ZIP</span></label>
+                                        <label><i class="fas fa-mail-bulk"></i> <span data-i18n="guestDetails.zip">Code postal</span></label>
                                         <p id="reviewZip">—</p>
                                     </div>
                                 </div>
@@ -212,11 +212,11 @@
 
                         <!-- Additional Information -->
                         <div class="checkout-section">
-                            <h2 data-i18n="checkout.additionalInfo">Additional Information</h2>
+                            <h2 data-i18n="checkout.additionalInfo">Informations supplémentaires</h2>
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="detail-item">
-                                        <label><i class="fas fa-comment"></i> <span data-i18n="guestDetails.specialRequests">Special Requests</span></label>
+                                        <label><i class="fas fa-comment"></i> <span data-i18n="guestDetails.specialRequests">Demandes spéciales</span></label>
                                         <p id="reviewSpecialRequests">—</p>
                                     </div>
                                 </div>
@@ -225,12 +225,12 @@
                     
                         <!-- Payment Options Section -->
                         <div class="checkout-section">
-                            <h2 data-i18n="checkout.paymentOptions">Payment Options</h2>
+                            <h2 data-i18n="checkout.paymentOptions">Options de paiement</h2>
                             <div class="payment-info">
-                                <p><i class="fas fa-info-circle"></i> <span data-i18n="checkout.paymentInfo">Payment will be collected at check-in. You can pay using:</span></p>
+                                <p><i class="fas fa-info-circle"></i> <span data-i18n="checkout.paymentInfo">Le paiement sera collecté à l'arrivée. Vous pouvez payer en utilisant:</span></p>
                                 <ul>
-                                    <li data-i18n="checkout.creditCard">Credit/Debit Card</li>
-                                    <li data-i18n="checkout.cash">Cash</li>
+                                    <li data-i18n="checkout.creditCard">Carte de crédit/débit</li>
+                                    <li data-i18n="checkout.cash">Espèces</li>
                                 </ul>
                             </div>
                         </div>
@@ -238,10 +238,10 @@
                         <!-- Buttons -->
                         <div class="button-group">
                             <button type="button" onclick="goBackToGuestDetails()">
-                                <i class="fas fa-arrow-left"></i> <span data-i18n="checkout.back">Back</span>
+                                <i class="fas fa-arrow-left"></i> <span data-i18n="checkout.back">Retour</span>
                             </button>
                             <button type="button" id="confirmReservationButton" class="btn btn-primary">
-                                <span>Confirmer la réservation</span> <i class="fas fa-arrow-right"></i>
+                                <span data-i18n="checkout.confirm">Confirmer la réservation</span> <i class="fas fa-arrow-right"></i>
                             </button>
                         </div>
                         <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
@@ -257,11 +257,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
     
     <!-- Utility libraries (load before page scripts) -->
-    <script src="/js/lib/utils.js"></script>
-    <script src="/js/lib/dates.js"></script>
-    <script src="/js/lib/booking.js"></script>
-    <script src="/js/lib/flatpickr-helpers.js"></script>
-    <script src="/js/pages/checkout.js"></script>
+    <script src="/js/lib/utils.js?v=20261224"></script>
+    <script src="/js/lib/dates.js?v=20261224"></script>
+    <script src="/js/lib/booking.js?v=20261224"></script>
+    <script src="/js/lib/flatpickr-helpers.js?v=20261224"></script>
+    <script src="/js/pages/checkout.js?v=20261224"></script>
     <script>
         function loadGuestDetails() {
             try {
@@ -275,7 +275,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             if (!window.requireBookingState()) return;
             if (!loadGuestDetails()) {
-                sessionStorage.setItem('bookingFlowMessage', 'Please enter your guest details before reviewing the reservation.');
                 window.location.replace('/GuestDetails');
                 return;
             }
@@ -287,8 +286,16 @@
                 window.trackBookingStep('Checkout Page');
             }
             
-            loadBookingSummary();
-            loadGuestDetailsReview();
+            const render = () => {
+                loadBookingSummary();
+                loadGuestDetailsReview();
+            };
+            render();
+            window.onLanguage(async () => {
+                render();
+                await window.loadCountries();
+                loadGuestDetailsReview();
+            });
         });
 
         function loadGuestDetailsReview() {
@@ -302,7 +309,7 @@
             // Update review fields with null checks
             const setTextContent = (id, value) => {
                 const el = document.getElementById(id);
-                if (el) el.textContent = value || 'N/A';
+                if (el) el.textContent = value || '—';
             };
             
             setTextContent('reviewFirstName', guestDetails.firstName);
@@ -310,9 +317,10 @@
             setTextContent('reviewEmail', guestDetails.email);
             setTextContent('reviewPhone', guestDetails.phone);
             setTextContent('reviewCity', guestDetails.city);
-            setTextContent('reviewCountry', guestDetails.country);
+            const countryKey = `countries.${guestDetails.country}`;
+            setTextContent('reviewCountry', window.i18next?.exists(countryKey) ? window.t(countryKey) : guestDetails.country);
             setTextContent('reviewZip', guestDetails.zip);
-            setTextContent('reviewSpecialRequests', guestDetails.specialRequests || 'None');
+            setTextContent('reviewSpecialRequests', guestDetails.specialRequests || window.t('checkout.none'));
         }
 
         function goBackToGuestDetails() {
@@ -324,6 +332,6 @@
     <!-- i18next for translations -->
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js"></script>
+    <script src="/js/i18n-client.js?v=20261224"></script>
 </body>
 </html>

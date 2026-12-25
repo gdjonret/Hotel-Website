@@ -29,6 +29,11 @@ const env = {
     return process.env.FRONTEND_URL || `http://localhost:${this.FRONTEND_PORT}`;
   },
 
+  // Public address used in canonical, sharing and sitemap links
+  get SITE_URL() {
+    return (process.env.SITE_URL || 'https://www.hotel-leprocess.com').replace(/\/$/, '');
+  },
+
   // Security configuration
   get SESSION_SECRET() {
     return process.env.SESSION_SECRET || 'your-secret-key-change-in-production';

@@ -2436,15 +2436,21 @@ footer .footer-brand h2 {
 
 .booking-hero + .booking-page-shell .room-container {
     grid-template-columns: minmax(280px, 30%) minmax(0, 1fr);
-    height: 210px;
+    min-height: 210px;
     padding: 9px;
     border-radius: 16px;
 }
 
 .booking-hero + .booking-page-shell .room-container > .room-image,
 .booking-hero + .booking-page-shell .room-details {
-    height: 190px;
+    height: auto;
     min-height: 190px;
+}
+
+/* Let the card grow with its text (stay total) without the photo dictating the height */
+.booking-hero + .booking-page-shell .room-container > .room-image img {
+    position: absolute;
+    inset: 0;
 }
 
 .booking-hero + .booking-page-shell .room-details {
@@ -2593,3 +2599,20 @@ footer .footer-brand h2 {
     }
 }
 
+/* Tablets: price goes under the text, which is too narrow beside it */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .booking-hero + .booking-page-shell .room-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .booking-hero + .booking-page-shell .room-price-panel {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 0 4px;
+        border-top: 1px solid #eaded2;
+        border-left: 0;
+    }
+
+    .booking-hero + .booking-page-shell .room-price-panel button { width: auto; }
+}

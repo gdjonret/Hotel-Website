@@ -34,6 +34,16 @@
       };
     }
   
+    // Same key rules as amenityKey() in BookNow.ejs; unknown amenities keep their original text
+    function amenityName(text) {
+      const key = String(text).toLowerCase()
+        .replace(/wi[-\s]?fi/g, 'wifi')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '')
+        .replace(/^[0-9]/, (digit) => `n_${digit}`);
+      return window.i18next?.exists(`amenityNames.${key}`) ? window.t(`amenityNames.${key}`) : text;
+    }
+
     function stripQuery() {
       if (history.replaceState) history.replaceState({}, '', location.pathname);
     }
@@ -42,7 +52,8 @@
       const flowMessage = sessionStorage.getItem('bookingFlowMessage');
       const flowMessageElement = document.getElementById('bookingFlowMessage');
       if (flowMessage && flowMessageElement) {
-        flowMessageElement.textContent = flowMessage;
+        flowMessageElement.setAttribute('data-i18n', flowMessage);
+        flowMessageElement.textContent = window.t(flowMessage);
         flowMessageElement.hidden = false;
         sessionStorage.removeItem('bookingFlowMessage');
       }
@@ -77,7 +88,7 @@
           if (date) {
             $checkinDisplay.textContent = date.getDate();
             if ($checkinMonth) {
-              $checkinMonth.textContent = date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+              $checkinMonth.textContent = date.toLocaleDateString(document.documentElement.lang, { month: 'short', year: 'numeric' });
             }
           }
         }
@@ -89,7 +100,7 @@
           if (date) {
             $checkoutDisplay.textContent = date.getDate();
             if ($checkoutMonth) {
-              $checkoutMonth.textContent = date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
+              $checkoutMonth.textContent = date.toLocaleDateString(document.documentElement.lang, { month: 'short', year: 'numeric' });
             }
           }
         }
@@ -97,7 +108,7 @@
         // Update adults display
         if ($adultsDisplay && $ad.value) {
           const count = Number($ad.value);
-          $adultsDisplay.textContent = `${count} adulte${count === 1 ? '' : 's'}`;
+          $adultsDisplay.textContent = window.t('bookNow.adultCount', { count }) || `${count} adulte${count === 1 ? '' : 's'}`;
         }
 
         const selectedCheckIn = $in._flatpickr?.selectedDates?.[0] || null;
@@ -130,9 +141,14 @@
 
           const details = summary.closest('.room-details');
           const nightlyRate = Number(details?.dataset.price || 0);
-          const dateFormatter = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+          const dateFormatter = new Intl.DateTimeFormat(document.documentElement.lang, { day: 'numeric', month: 'short', year: 'numeric' });
           const amountFormatter = new Intl.NumberFormat('fr-FR');
-          summary.textContent = `Séjour du ${dateFormatter.format(checkInDate)} au ${dateFormatter.format(checkOutDate)} (${nights} nuits) : ${amountFormatter.format(nightlyRate * nights)} FCFA`;
+          summary.textContent = window.t('bookNow.staySummary', {
+            from: dateFormatter.format(checkInDate),
+            to: dateFormatter.format(checkOutDate),
+            count: nights,
+            total: amountFormatter.format(nightlyRate * nights)
+          });
           summary.hidden = false;
         });
       }
@@ -287,12 +303,14 @@
       }
       setInputValue($out, checkOut);
       if ($ad && adults != null && adults !== '') {
-        $ad.value = String(adults);
+        // Never keep a guest count that no room can hold
+        const maxGuests = Math.max(...Array.from($ad.options).map((option) => Number(option.value) || 0));
+        $ad.value = String(Math.min(Math.max(1, Number(adults) || 1), maxGuests));
         $ad.dispatchEvent(new Event('change', { bubbles: true }));
       }
   
       // 5) Persist for later pages
-      saveState({ checkIn, checkOut, adults });
+      saveState({ checkIn, checkOut, adults: getAdultsSafe($ad) });
 
       // 5.5) Update card displays after setting initial values
       updateCardDisplays(checkIn, checkOut);
@@ -302,6 +320,7 @@
       } else {
         window.addEventListener('load', refreshInitialStaySummary, { once: true });
       }
+      window.onLanguage(() => updateCardDisplays());
 
       // 6) Keep URL clean
       if (qp.checkIn || qp.checkOut || qp.adults != null) stripQuery();
@@ -363,12 +382,12 @@
           const g  = getAdultsSafe($ad);
   
           if (!ci || !co || !g) {
-            alert('Please fill in all required fields');
+            alert(window.t('bookNow.alertDates'));
             return;
           }
           const ciDt = parseYmd(ci), coDt = parseYmd(co);
           if (!ciDt || !coDt || coDt <= ciDt) {
-            alert('Check-out date must be after check-in date');
+            alert(window.t('bookNow.alertOrder'));
             return;
           }
           // Persist latest (so GuestDetails/Confirmation can read)
@@ -420,18 +439,19 @@
           const g  = getAdultsSafe($ad);
   
           if (!ci || !co || !g) {
-            alert('Please select check-in, check-out, and guests');
+            alert(window.t('bookNow.alertDates'));
             return;
           }
           const ciDt = parseYmd(ci), coDt = parseYmd(co);
           if (!ciDt || !coDt || coDt <= ciDt) {
-            alert('Check-out date must be after check-in date');
+            alert(window.t('bookNow.alertOrder'));
             return;
           }
   
           // room details
           const card = btn.closest('.room-details') || btn.closest('.room-card') || btn.closest('.col-md-6');
           const roomType =
+            btn.getAttribute('data-room-label') ||
             card?.querySelector('h2,h3')?.textContent?.trim() ||
             card?.querySelector('h2')?.textContent?.trim() ||
             'Standard Room';
@@ -679,12 +699,11 @@
               }
             }
 
-            // Update modal title
-            document.getElementById('roomDetailsModalLabel').textContent = 'Room Information';
+            document.getElementById('modalRoomName').textContent = window.roomDisplayName(roomName);
 
-            // Update room name and subtitle
-            document.getElementById('modalRoomName').textContent = roomName;
-            document.getElementById('modalRoomSubtitle').textContent = 'City view';
+            const capacityText = document.getElementById('modalRoomCapacity');
+            capacityText.setAttribute('data-i18n-count', capacity);
+            capacityText.textContent = window.t('bookNow.capacity', { count: Number(capacity) });
 
             // Populate carousel with images (show all available)
             const carouselInner = document.getElementById('carouselImages');
@@ -705,7 +724,7 @@
               const candidate = String(img);
               image.src = candidate.startsWith('/') || candidate.startsWith('https://') ? candidate : '/images/rooms/Standard/room2.jpg';
               image.className = 'd-block w-100';
-              image.alt = roomName;
+              image.alt = window.roomDisplayName(roomName);
               carouselItem.appendChild(image);
               carouselInner.appendChild(carouselItem);
             });
@@ -715,7 +734,7 @@
             const equipmentList = document.getElementById('modalEquipmentList');
             if (equipmentList) {
               equipmentList.replaceChildren();
-              const entries = equipment.length > 0 ? equipment : ['No equipment listed'];
+              const entries = equipment.length > 0 ? equipment.map(amenityName) : [window.t('roomModal.none')];
               entries.forEach(item => {
                 const li = document.createElement('li');
                 li.textContent = item;
@@ -728,7 +747,7 @@
             const amenitiesList = document.getElementById('modalAmenitiesList');
             if (amenitiesList) {
               amenitiesList.replaceChildren();
-              const entries = amenities.length > 0 ? amenities : ['No amenities listed'];
+              const entries = amenities.length > 0 ? amenities.map(amenityName) : [window.t('roomModal.none')];
               entries.forEach(item => {
                 const li = document.createElement('li');
                 li.textContent = item;

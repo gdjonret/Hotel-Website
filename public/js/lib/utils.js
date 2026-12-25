@@ -2,6 +2,24 @@
 // General utility functions
 
 (function() {
+  // Translate a key once i18next is ready ('' before that)
+  window.t = function t(key, options) {
+    return window.i18next?.isInitialized ? window.i18next.t(key, options) : '';
+  };
+
+  // Run now if translations are ready, and again after every language change
+  window.onLanguage = function onLanguage(callback) {
+    document.addEventListener('i18n:updated', callback);
+    if (window.i18nReady) callback();
+  };
+
+  // Name shown for a stored room type; the stored value itself stays unchanged for the hotel
+  window.roomDisplayName = function roomDisplayName(name) {
+    const value = String(name || '').toLowerCase();
+    const key = value.includes('deluxe') ? 'roomNames.deluxe' : value.includes('standard') ? 'roomNames.standard' : null;
+    return (key && window.t(key)) || name;
+  };
+
   // Debounce function - delays execution until after wait time has elapsed
   window.debounce = function debounce(func, wait) {
     let timeout;

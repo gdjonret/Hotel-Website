@@ -3,8 +3,10 @@
  * Generates XML sitemap for search engines
  */
 
+const env = require('./env');
+
 function generateSitemap() {
-  const baseUrl = 'https://hotelleprocess.com';
+  const baseUrl = env.SITE_URL;
   const currentDate = new Date().toISOString().split('T')[0];
   
   // Define all pages with their priority and change frequency

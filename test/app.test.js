@@ -8,7 +8,7 @@ test('homepage renders with hardened headers and one title', async () => {
   assert.match(response.headers['content-security-policy'], /default-src 'self'/);
   assert.equal(response.headers['x-powered-by'], undefined);
   assert.equal((response.text.match(/<title>/g) || []).length, 1);
-  assert.match(response.text, /rel="canonical" href="https:\/\/hotelleprocess.com\/"/);
+  assert.match(response.text, /rel="canonical" href="https:\/\/www.hotel-leprocess.com\/"/);
 });
 
 test('unknown browser page renders a branded 404', async () => {
@@ -33,4 +33,45 @@ test('admin page is hidden when credentials are not configured', async () => {
 
 test('cross-site mutations are rejected', async () => {
   await request(app).post('/contact').set('Origin', 'https://attacker.example').send({}).expect(403);
+});
+
+const backendClient = require('../src/services/backendClient');
+const addDays = days => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+const validBooking = () => ({
+  checkInDate: addDays(10), checkOutDate: addDays(12), adults: 2, roomType: 'Chambre Standard', roomTypeId: 2,
+  guestName: 'Test & Co', guestEmail: 'test@example.com', guestPhone: '+235 66000000', currency: 'XAF'
+});
+const postBooking = key => request(app).post('/api/bookings').set('Idempotency-Key', key).send(validBooking());
+
+test('a rejected booking can be retried, a successful one is replayed', async (t) => {
+  const post = t.mock.method(backendClient, 'post', async () => { throw { status: 409, data: {} }; });
+  const key = '11111111-1111-4111-8111-111111111111';
+  const rejected = await postBooking(key).expect(409);
+  assert.equal(rejected.body.code, 'ROOM_UNAVAILABLE');
+
+  post.mock.mockImplementation(async (_url, payload) => ({ data: { ...payload, bookingReference: 'REF1' } }));
+  const created = await postBooking(key).expect(201);
+  assert.equal(created.body.guestName, 'Test & Co');
+  await postBooking(key).expect(201);
+  assert.equal(post.mock.callCount(), 2);
+});
+
+test('booking failures explain what happened', async (t) => {
+  let failure = { status: 500, data: { error: 'Internal Server Error' } };
+  let available = 0;
+  t.mock.method(backendClient, 'post', async () => { throw failure; });
+  t.mock.method(backendClient, 'get', async url => ({
+    data: url.includes('availability') ? [{ roomType: 'STANDARD SINGLE ', available }] : [{ id: 2, name: 'STANDARD SINGLE ' }]
+  }));
+
+  const soldOut = await postBooking('22222222-2222-4222-8222-222222222222').expect(409);
+  assert.equal(soldOut.body.code, 'ROOM_UNAVAILABLE');
+
+  available = 3;
+  const failed = await postBooking('33333333-3333-4333-8333-333333333333').expect(500);
+  assert.equal(failed.body.code, 'BOOKING_FAILED');
+
+  failure = { status: 500, message: 'timeout' };
+  const unknown = await postBooking('44444444-4444-4444-8444-444444444444').expect(502);
+  assert.equal(unknown.body.code, 'BOOKING_UNCONFIRMED');
 });

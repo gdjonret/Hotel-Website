@@ -26,20 +26,24 @@
     const confirmed = readJson('confirmedBooking');
     const snapshot = readJson('confirmationSnapshot');
     if (!confirmed || !snapshot?.booking || !snapshot?.guest) {
-      sessionStorage.setItem('bookingFlowMessage', 'No confirmed reservation was found.');
+      sessionStorage.setItem('bookingFlowMessage', 'bookNow.flowNoReservation');
       window.location.replace('/BookNow');
       return;
     }
 
     const { booking, guest, total } = snapshot;
-    setText('bookingReference', confirmed.bookingReference || confirmed.confirmationNumber || confirmed.id || '—');
-    setText('confirmRoomType', confirmed.roomType || booking.roomType);
-    setText('checkIn', formatDate(confirmed.checkInDate || booking.checkInDate));
-    setText('checkOut', formatDate(confirmed.checkOutDate || booking.checkOutDate));
-    setText('guestName', confirmed.guestName || `${guest.firstName || ''} ${guest.lastName || ''}`.trim());
-    setText('guestEmail', confirmed.guestEmail || guest.email);
-    setText('guestPhone', confirmed.guestPhone || guest.phone);
-    setText('confirmTotalAmount', formatMoney(confirmed.totalPrice ?? total));
+    const render = () => {
+      setText('bookingReference', confirmed.bookingReference || confirmed.confirmationNumber || confirmed.id || '—');
+      setText('confirmRoomType', window.roomDisplayName(confirmed.roomType || booking.roomType));
+      setText('checkIn', formatDate(confirmed.checkInDate || booking.checkInDate));
+      setText('checkOut', formatDate(confirmed.checkOutDate || booking.checkOutDate));
+      setText('guestName', confirmed.guestName || `${guest.firstName || ''} ${guest.lastName || ''}`.trim());
+      setText('guestEmail', confirmed.guestEmail || guest.email);
+      setText('guestPhone', confirmed.guestPhone || guest.phone);
+      setText('confirmTotalAmount', formatMoney(confirmed.totalPrice ?? total));
+    };
+    render();
+    window.onLanguage(render);
 
     sessionStorage.removeItem('bookingDetails');
     sessionStorage.removeItem('bookingDates');

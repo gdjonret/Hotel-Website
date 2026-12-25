@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <link rel="stylesheet" href="/css/restaurant-bar-modern.css">
+    <link rel="stylesheet" href="/css/restaurant-bar-modern.css?v=20261224">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -28,7 +28,7 @@
                     <div class="menu-category" data-aos="fade-up" data-aos-duration="800">
                         <div class="category-header">
                             <span class="category-icon">🔥</span>
-                            <h3 class="category-title">Grillades & Viandes</h3>
+                            <h3 class="category-title" data-i18n="restaurant.categories.grills">Grillades &amp; Viandes</h3>
                         </div>
                         <div class="menu-items">
                             <div class="menu-item">
@@ -78,7 +78,7 @@
                     <div class="menu-category" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
                         <div class="category-header">
                             <span class="category-icon">🐟</span>
-                            <h3 class="category-title">Poissons</h3>
+                            <h3 class="category-title" data-i18n="restaurant.categories.fish">Poissons</h3>
                         </div>
                         <div class="menu-items">
                             <div class="menu-item">
@@ -118,7 +118,7 @@
                     <div class="menu-category" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
                         <div class="category-header">
                             <span class="category-icon">🥗</span>
-                            <h3 class="category-title">Garnitures & Accompagnements</h3>
+                            <h3 class="category-title" data-i18n="restaurant.categories.sides">Garnitures &amp; Accompagnements</h3>
                         </div>
                         <div class="menu-items menu-items--compact">
                             <div class="menu-item">
@@ -153,7 +153,7 @@
                     <div class="menu-category" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
                         <div class="category-header">
                             <span class="category-icon">🥙</span>
-                            <h3 class="category-title">Salades & Plats Légers</h3>
+                            <h3 class="category-title" data-i18n="restaurant.categories.salads">Salades &amp; Plats Légers</h3>
                         </div>
                         <div class="menu-items menu-items--compact">
                             <div class="menu-item">
@@ -224,8 +224,8 @@
 
         <section class="reservation-footer">
             <div class="container">
-                <p class="reservation-text" data-i18n="restaurant.hoursBody">Breakfast 6:30 - 10:30 · Lunch 12:00 - 15:00 · Dinner 18:30 - 22:30 · Bar until late</p>
-                <a href="/contact" class="reservation-button" data-i18n="restaurant.ctaHero">Reserve a table</a>
+                <p class="reservation-text" data-i18n="restaurant.hoursBody">Petit-déjeuner 6h30 - 10h30 · Déjeuner 12h00 - 15h00 · Dîner 18h30 - 22h30 · Bar jusqu'à tard</p>
+                <a href="/contact" class="reservation-button" data-i18n="restaurant.ctaHero">Réserver une table</a>
             </div>
         </section>
     </main>
@@ -240,6 +240,6 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js"></script>
+    <script src="/js/i18n-client.js?v=20261224"></script>
 </body>
 </html>

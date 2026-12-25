@@ -37,7 +37,40 @@
       "emailLabel": "Adresse e-mail",
       "phoneLabel": "Numéro de téléphone",
       "messageLabel": "Message",
-      "submit": "Envoyer"
+      "submit": "Envoyer",
+      "subjectLabel": "Objet",
+      "subjectPlaceholder": "Choisissez un objet",
+      "subjectRoom": "Réserver une chambre",
+      "subjectTable": "Réserver une table au restaurant",
+      "subjectGroup": "Demande de groupe ou d’évènement",
+      "subjectFeedback": "Commentaires / suggestions",
+      "subjectGeneral": "Question ou information générale",
+      "messagePlaceholder": "Votre message...",
+      "messageHelp": "Minimum 10 caractères, maximum 5000 caractères"
+    },
+    "pageHeading": "Entrons en contact",
+    "callLabel": "Appeler",
+    "writeLabel": "Écrire",
+    "visitLabel": "Nous rendre visite",
+    "directions": "Voir l’itinéraire",
+    "errors": {
+      "generic": "Une erreur est survenue lors de l’envoi de votre message. Veuillez réessayer.",
+      "tooFast": "Veuillez prendre le temps de remplir le formulaire.",
+      "expired": "Le formulaire a expiré. Veuillez rafraîchir la page et réessayer.",
+      "required": "Tous les champs sont requis.",
+      "suspicious": "Votre message contient du contenu suspect. Veuillez le modifier.",
+      "invalid": "Les données du formulaire sont invalides. Veuillez vérifier votre saisie.",
+      "tooMany": "Trop de tentatives d’envoi. Veuillez attendre quelques minutes avant de réessayer.",
+      "server": "Erreur serveur temporaire. Veuillez réessayer plus tard ou nous contacter directement.",
+      "unreachable": "Impossible de se connecter au serveur. Veuillez réessayer plus tard.",
+      "nameRequired": "Le nom est requis",
+      "nameLong": "Le nom ne doit pas dépasser 255 caractères",
+      "emailRequired": "L’email est requis",
+      "emailInvalid": "L’email n’est pas valide",
+      "subjectRequired": "Veuillez sélectionner un objet",
+      "messageShort": "Le message doit contenir au moins 10 caractères",
+      "messageLong": "Le message ne doit pas dépasser 5000 caractères",
+      "verification": "Erreur de vérification. Veuillez réessayer."
     }
   },
   "navbar": {
@@ -69,7 +102,14 @@
     "checkOut": "Départ",
     "adults": "Adultes",
     "checkAvailability": "Vérifier la disponibilité",
-    "selectDate": "Sélectionner la date"
+    "selectDate": "Date",
+    "errors": {
+      "checkIn": "Veuillez choisir une date d’arrivée.",
+      "checkOut": "Veuillez choisir une date de départ.",
+      "adults": "Veuillez indiquer le nombre d’adultes.",
+      "format": "Date non valide. Choisissez vos dates dans le calendrier.",
+      "order": "La date de départ doit être après la date d’arrivée."
+    }
   },
   "about": {
     "title": "Hôtel Le Process",
@@ -96,7 +136,15 @@
   "gallery": {
     "title": "Notre galerie",
     "description": "Confort, saveurs et simplicité : explorez nos espaces pour imaginer votre prochaine expérience à N’Djamena.",
-    "photoTitle": "Titre de la photo"
+    "photoTitle": "Titre de la photo",
+    "captions": {
+      "exterior": "Extérieur de l’hôtel",
+      "lounge": "Salon d’accueil",
+      "breakfast": "Service du petit-déjeuner",
+      "dining": "Salle à manger",
+      "bar": "Notre bar",
+      "dessert": "Dessert du chef"
+    }
   },
   "services": {
     "title": "SERVICES",
@@ -139,30 +187,102 @@
       "mains": {
         "title": "La carte salée",
         "items": [
-          { "name": "Rognon à la provinciale", "price": "3 500 F" },
-          { "name": "Poulet entier", "price": "10 000 F" },
-          { "name": "Demi-Poulet", "price": "5 000 F" },
-          { "name": "Carpe grillée", "price": "5 000 F" },
-          { "name": "Carpe aux légumes", "price": "5 000 F" },
-          { "name": "Pavé de Capitaine", "price": "5 000 F" },
-          { "name": "Capitaine grillé", "price": "7 000 F" },
-          { "name": "Maquereau grillé", "price": "5 000 F" },
-          { "name": "Steak de Bœuf à la provinciale", "price": "5 000 F" },
-          { "name": "Brochette de filet de Bœuf", "price": "5 000 F" },
-          { "name": "Steak de filet de Bœuf", "price": "5 000 F" },
-          { "name": "Pigeonneaux", "price": "5 500 F" },
-          { "name": "Côtelette de Mouton", "price": "5 000 F" },
-          { "name": "Brochette de capitaine", "price": "6 000 F" },
-          { "name": "Frites de pomme de terre", "price": "1 000 F" },
-          { "name": "Frites de plantain", "price": "1 000 F" },
-          { "name": "Riz parfumé", "price": "1 000 F" },
-          { "name": "Pomme de terre sautée à la vapeur", "price": "1 000 F" },
-          { "name": "Haricots verts", "price": "1 500 F" },
-          { "name": "Salade au Thon", "price": "3 000 F" },
-          { "name": "Omelette nature", "price": "1 500 F" },
-          { "name": "Omelette aux légumes", "price": "2 500 F" },
-          { "name": "Salade simple (salade à la tchadienne)", "price": "1 500 F" },
-          { "name": "Salade de Maïs doux", "price": "3 000 F" }
+          {
+            "name": "Rognon à la provinciale",
+            "price": "3 500 F"
+          },
+          {
+            "name": "Poulet entier",
+            "price": "10 000 F"
+          },
+          {
+            "name": "Demi-Poulet",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Carpe grillée",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Carpe aux légumes",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Pavé de Capitaine",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Capitaine grillé",
+            "price": "7 000 F"
+          },
+          {
+            "name": "Maquereau grillé",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Steak de Bœuf à la provinciale",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Brochette de filet de Bœuf",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Steak de filet de Bœuf",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Pigeonneaux",
+            "price": "5 500 F"
+          },
+          {
+            "name": "Côtelette de Mouton",
+            "price": "5 000 F"
+          },
+          {
+            "name": "Brochette de capitaine",
+            "price": "6 000 F"
+          },
+          {
+            "name": "Frites de pomme de terre",
+            "price": "1 000 F"
+          },
+          {
+            "name": "Frites de plantain",
+            "price": "1 000 F"
+          },
+          {
+            "name": "Riz parfumé",
+            "price": "1 000 F"
+          },
+          {
+            "name": "Pomme de terre sautée à la vapeur",
+            "price": "1 000 F"
+          },
+          {
+            "name": "Haricots verts",
+            "price": "1 500 F"
+          },
+          {
+            "name": "Salade au Thon",
+            "price": "3 000 F"
+          },
+          {
+            "name": "Omelette nature",
+            "price": "1 500 F"
+          },
+          {
+            "name": "Omelette aux légumes",
+            "price": "2 500 F"
+          },
+          {
+            "name": "Salade simple (salade à la tchadienne)",
+            "price": "1 500 F"
+          },
+          {
+            "name": "Salade de Maïs doux",
+            "price": "3 000 F"
+          }
         ]
       },
       "desserts": {
@@ -173,9 +293,18 @@
       "wines": {
         "title": "Vins",
         "items": [
-          { "name": "Vin rouge", "price": "12 500 F / 3 000 F" },
-          { "name": "Vin blanc", "price": "11 500 F" },
-          { "name": "Vin rosé", "price": "10 500 F" }
+          {
+            "name": "Vin rouge",
+            "price": "12 500 F / 3 000 F"
+          },
+          {
+            "name": "Vin blanc",
+            "price": "11 500 F"
+          },
+          {
+            "name": "Vin rosé",
+            "price": "10 500 F"
+          }
         ]
       }
     },
@@ -192,7 +321,13 @@
     "privateEventsBody": "Réservez des espaces exclusifs pour vos célébrations, réceptions professionnelles et dégustations sur mesure avec notre équipe dédiée.",
     "ctaTitle": "Réservez votre table",
     "ctaSubtitle": "Contactez notre conciergerie pour créer une expérience gastronomique inoubliable adaptée à vos envies.",
-    "ctaButton": "Contacter la conciergerie"
+    "ctaButton": "Contacter la conciergerie",
+    "categories": {
+      "grills": "Grillades & Viandes",
+      "fish": "Poissons",
+      "sides": "Garnitures & Accompagnements",
+      "salads": "Salades & Plats Légers"
+    }
   },
   "testimonials": {
     "title": "Ce que disent nos clients",
@@ -256,7 +391,43 @@
     "notAvailable": "Non disponible",
     "moreDetails": "Plus de détails",
     "alertAvailability": "Veuillez d'abord vérifier la disponibilité des chambres !",
-    "alertInstruction": "Cliquez sur \"VÉRIFIER LES CHAMBRES\" en haut de la page pour voir les chambres disponibles pour vos dates sélectionnées."
+    "alertInstruction": "Cliquez sur \"VÉRIFIER LES CHAMBRES\" en haut de la page pour voir les chambres disponibles pour vos dates sélectionnées.",
+    "heroTitle": "Réservez votre séjour",
+    "heroSubtitle": "Trouvez la chambre qui vous convient",
+    "searchTitle": "Vérifier la disponibilité",
+    "arrival": "Arrivée",
+    "departure": "Départ",
+    "travellers": "Voyageurs",
+    "checkAvailability": "Vérifier les disponibilités",
+    "checkRoom": "Vérifier la disponibilité",
+    "adultCount_one": "{{count}} adulte",
+    "adultCount_other": "{{count}} adultes",
+    "roomTypes_one": "{{count}} type de chambre",
+    "roomTypes_other": "{{count}} types de chambres",
+    "roomTypesAvailable_one": "{{count}} type de chambre disponible",
+    "roomTypesAvailable_other": "{{count}} types de chambres disponibles",
+    "capacity_one": "{{count}} personne max.",
+    "capacity_other": "{{count}} personnes max.",
+    "viewDetails": "Voir les détails",
+    "perNightLong": "par nuit",
+    "chooseRoom": "Choisir cette chambre",
+    "unavailable": "Indisponible",
+    "availableLabel": "Disponible",
+    "feesNote": "Taxes et frais éventuels indiqués avant confirmation",
+    "noRooms": "Aucune chambre à afficher",
+    "noRoomsHelp": "Veuillez réessayer plus tard ou nous contacter directement.",
+    "loadError": "Impossible de charger les chambres. Veuillez réessayer plus tard ou nous contacter directement.",
+    "guestLimit_one": "Nos chambres accueillent {{count}} personne au maximum. Pour un groupe, réservez plusieurs chambres ou",
+    "guestLimit_other": "Nos chambres accueillent {{count}} personnes au maximum. Pour un groupe, réservez plusieurs chambres ou",
+    "contactUs": "contactez-nous",
+    "standardDescription": "Confort et simplicité pour votre séjour.",
+    "deluxeDescription": "Une chambre plus spacieuse pour profiter pleinement de votre séjour.",
+    "alertDates": "Veuillez choisir vos dates et le nombre de voyageurs.",
+    "alertOrder": "La date de départ doit être après la date d’arrivée.",
+    "flowSelectRoom": "Veuillez choisir vos dates et une chambre disponible avant de continuer.",
+    "flowNoReservation": "Aucune réservation confirmée n’a été trouvée.",
+    "staySummary_one": "Séjour du {{from}} au {{to}} ({{count}} nuit) : {{total}} FCFA",
+    "staySummary_other": "Séjour du {{from}} au {{to}} ({{count}} nuits) : {{total}} FCFA"
   },
   "amenityNames": {
     "air_conditioning": "Climatisation",
@@ -331,7 +502,10 @@
     "mirror": "Miroir",
     "trash_can": "Poubelle",
     "cleaning_products": "Produits de nettoyage",
-    "unknown": "Équipement"
+    "unknown": "Équipement",
+    "serviettes_et_draps": "Serviettes et draps",
+    "savon_et_papier_toilette": "Savon et papier toilette",
+    "eau_chaude": "Eau chaude"
   },
   "guestDetails": {
     "title": "Informations sur le client",
@@ -350,7 +524,14 @@
     "additionalNotes": "Notes supplémentaires",
     "back": "Retour",
     "confirm": "Confirmer",
-    "selectCountry": "Sélectionnez votre pays"
+    "selectCountry": "Sélectionnez votre pays",
+    "requestsPlaceholder": "Demandes particulières, régime alimentaire, accessibilité ou préférences (facultatif)",
+    "emailPlaceholder": "votre.email@exemple.com",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Veuillez saisir une adresse e-mail valide.",
+      "phone": "Veuillez saisir un numéro de téléphone valide."
+    }
   },
   "bookingSummary": {
     "title": "Votre réservation",
@@ -358,7 +539,11 @@
     "checkOut": "DÉPART",
     "numberOfPersons": "NOMBRE DE PERSONNES",
     "nights": "NUITS",
-    "totalLabel": "/Total"
+    "totalLabel": "Total estimé",
+    "room": "CHAMBRE",
+    "rate": "TARIF",
+    "perNight": "/ nuit",
+    "taxNote": "Hors taxes et frais éventuels"
   },
   "checkout": {
     "title": "Vérifiez vos informations",
@@ -371,7 +556,20 @@
     "creditCard": "Carte de crédit/débit",
     "cash": "Espèces",
     "back": "Retour",
-    "submit": "Soumettre"
+    "submit": "Soumettre",
+    "confirm": "Confirmer la réservation",
+    "confirming": "Confirmation en cours…",
+    "saving": "Nous vérifions la disponibilité et enregistrons votre réservation.",
+    "none": "Aucune",
+    "chooseAnother": "Choisir une autre chambre ou d’autres dates",
+    "errors": {
+      "incomplete": "Votre réservation est incomplète. Revenez à l’étape précédente.",
+      "ROOM_UNAVAILABLE": "Cette chambre n’est plus disponible pour ces dates. Votre réservation n’a pas été enregistrée.",
+      "INVALID_BOOKING": "Certaines informations ne sont pas valides. Vérifiez vos coordonnées et vos dates, puis réessayez.",
+      "TOO_MANY_REQUESTS": "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+      "BOOKING_UNCONFIRMED": "Nous n’avons pas pu vérifier si votre réservation a été enregistrée. Appelez-nous au +235 66425169 avant de réessayer.",
+      "BOOKING_FAILED": "La réservation n’a pas pu être enregistrée. Réessayez ou appelez-nous au +235 66425169."
+    }
   },
   "confirmation": {
     "title": "Réservation confirmée",
@@ -397,7 +595,7 @@
     "hotelInfo": "Informations sur l'hôtel",
     "hotelName": "Nom de l'hôtel:",
     "address": "Adresse:",
-        "checkInTime": "Heure d'arrivée: 12h00 le jour de votre arrivée",
+    "checkInTime": "Heure d'arrivée: 12h00 le jour de votre arrivée",
     "checkOutTime": "Heure de départ: 12h00 (midi)",
     "bringId": "Veuillez apporter une pièce d'identité valide pour l'enregistrement",
     "contact": "Pour toute question, contactez-nous au +235 66425169/ +235 68100796 ou hotelleprocess@gmail.com",
@@ -419,7 +617,8 @@
     "emailSent": "Un e-mail de confirmation a été envoyé à {{email}}",
     "errorTitle": "Échec de la réservation:",
     "errorDefault": "Une erreur inattendue s'est produite lors du traitement de votre réservation.",
-    "errorAlert": "Une erreur s'est produite lors de la confirmation de votre réservation"
+    "errorAlert": "Une erreur s'est produite lors de la confirmation de votre réservation",
+    "addressValue": "Quartier Dembé, BP 4553, N'Djamena, Tchad"
   },
   "common": {
     "loading": "Chargement..."
@@ -452,5 +651,19 @@
       "market": "Poudre de chebe pour les cheveux",
       "gumArabic": "Production traditionnelle de gomme arabique"
     }
+  },
+  "roomNames": {
+    "standard": "Chambre Standard",
+    "deluxe": "Chambre Deluxe"
+  },
+  "roomModal": {
+    "title": "Informations sur la chambre",
+    "reception": "Réception 24h/24",
+    "parking": "Parking",
+    "restaurant": "Restaurant/Bar",
+    "equipmentTitle": "Équipements de la chambre",
+    "bedroom": "Chambre",
+    "bathroom": "Toilettes",
+    "none": "Aucun équipement indiqué"
   }
 }
