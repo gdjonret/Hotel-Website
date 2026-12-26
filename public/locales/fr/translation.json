@@ -399,6 +399,7 @@
   "footer": {
     "privacy": "Confidentialité",
     "aboutTitle": "Hôtel Le Process",
+    "aboutDescription": "Découvrez le confort et l’hospitalité au cœur de N’Djamena. Votre chez-vous loin de chez vous au Tchad.",
     "exploreTitle": "Explorer",
     "servicesTitle": "Services",
     "contactTitle": "Contact",
@@ -413,7 +414,7 @@
     "developedBy": "Site réalisé par",
     "faq": "Questions fréquentes",
     "airbnb": "Nous voir sur Airbnb",
-    "address": "Quartier Dembé, BP 4553, N’Djamena, Tchad"
+    "address": "Quartier Dembé, BP 4553, N’Djamena, Tchad"
   },
   "progress": {
     "selectRoom": "SÉLECTIONNER LA CHAMBRE",
