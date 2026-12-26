@@ -335,14 +335,6 @@ ul.page-text {
 }
 
 /* Discover Chad: the rest comes from home-stone.css */
-.chad-photo {
-    display: block;
-    width: min(1104px, 100% - 56px);
-    height: 480px;
-    margin: 0 auto;
-    object-fit: cover;
-}
-
 .home-wrap:has(.chad-grid) {
     padding-top: 32px;
 }
@@ -435,11 +427,6 @@ ul.page-text {
 
     .rooms-page main .contact-card h2 {
         font-size: 26px;
-    }
-
-    .chad-photo {
-        width: 100%;
-        height: 240px;
     }
 
     .chad-culture p {
