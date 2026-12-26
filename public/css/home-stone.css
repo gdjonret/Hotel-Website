@@ -46,12 +46,12 @@ main > .home-wrap:last-child { padding-bottom: 104px; }
 .stay-room h3 a { color: var(--ink); }
 .stay-room .stay-room__text { margin-bottom: 0; }
 .stay-room .stay-room__price { justify-content: flex-start; }
-/* on the home page, a card is laid over the foot of each photo */
+/* on the home page, the room details sit under each photo, straight on the page */
 #rooms .stay-room { border: 0; background: none; }
 #rooms .stay-room:hover { box-shadow: none; }
-#rooms .stay-room__photos { height: 460px; }
+#rooms .stay-room__photos { height: 400px; }
 #rooms .stay-room__photos img { object-position: 50% 62%; }
-#rooms .stay-room__body { position: relative; display: grid; grid-template: auto 1fr auto / 1fr auto; gap: 0 16px; margin: -72px 28px 0; padding: 26px 28px 28px; background: var(--card); }
+#rooms .stay-room__body { display: grid; grid-template: auto 1fr auto / 1fr auto; gap: 0 16px; padding: 24px 0 0; }
 #rooms .stay-room__body > :is(h3, p) { grid-column: 1 / -1; }
 #rooms .stay-room__text { margin: 4px 0 20px; }
 #rooms .stay-room__price { align-self: center; margin: 0; padding: 0; }
@@ -61,6 +61,7 @@ main > .home-wrap:last-child { padding-bottom: 104px; }
 .home-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
 .home-gallery figure, .home-reviews figure { margin: 0; }
 .home-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-gallery img.is-low { object-position: 50% 85%; }
 .home-gallery figcaption { padding-top: 10px; color: var(--muted); font: 15px/1.4 var(--ui); }
 /* reviews */
 .home-reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -76,8 +77,8 @@ main > .home-wrap:last-child { padding-bottom: 104px; }
   .rooms-page .stay-bar .stay-bar__guests { border-top: 1px solid var(--line); border-left: 0; }
   .rooms-page main .stay-bar__submit { min-height: 58px; }
   .home-about { gap: 32px; }
-  #rooms .stay-room__photos { height: 380px; }
-  #rooms .stay-room__body { margin-inline: 14px; padding: 22px 20px 24px; }
+  #rooms .stay-room__photos { height: 320px; }
+  #rooms .stay-room__body { padding-top: 20px; }
   #rooms .stay-room__price strong { font-size: 26px; }
   #rooms .rb-button { padding-inline: 18px; }
   .home-table img { height: 600px; }
@@ -106,13 +107,14 @@ main > .home-wrap:last-child { padding-bottom: 104px; }
   .home-stats strong { font-size: 34px; }
   .stay-room .stay-room__photos { height: 250px; }
   .stay-room h3 { font-size: 26px; }
-  #rooms .stay-room__photos { height: 320px; }
+  #rooms .rooms-list { gap: 44px; }
+  #rooms .stay-room__photos { height: 270px; }
   .home-gallery { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; gap: 12px; margin: 0 -16px; padding: 0 16px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; }
   .home-gallery figure { scroll-snap-align: start; }
   .home-reviews figure { padding: 24px 20px; }
 }
 @media (max-width: 379.98px), (min-width: 768px) and (max-width: 859.98px) {
-  #rooms .stay-room__body { margin-inline: 8px; padding-inline: 16px; column-gap: 10px; }
+  #rooms .stay-room__body { column-gap: 10px; }
   #rooms .stay-room__price strong { font-size: 23px; }
   #rooms .rb-button { padding-inline: 13px; }
 }

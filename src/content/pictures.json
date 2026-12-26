@@ -60,6 +60,46 @@
       1000
     ]
   },
+  "/images/gallery/dining-room.jpg": {
+    "name": "restaurant-buffet-hotel-le-process-ndjamena",
+    "width": 1152,
+    "height": 862,
+    "widths": [
+      480,
+      800,
+      1152
+    ]
+  },
+  "/images/gallery/bar.jpg": {
+    "name": "bar-restaurant-hotel-le-process-ndjamena",
+    "width": 1152,
+    "height": 862,
+    "widths": [
+      480,
+      800,
+      1152
+    ]
+  },
+  "/images/gallery/deluxe-room.jpg": {
+    "name": "chambre-deluxe-lit-ndjamena",
+    "width": 862,
+    "height": 1152,
+    "widths": [
+      480,
+      800,
+      862
+    ]
+  },
+  "/images/gallery/standard-room.jpg": {
+    "name": "chambre-standard-lit-ndjamena",
+    "width": 862,
+    "height": 1152,
+    "widths": [
+      480,
+      800,
+      862
+    ]
+  },
   "/images/Dessert.webp": {
     "name": "dessert-restaurant-hotel-le-process",
     "width": 1000,
