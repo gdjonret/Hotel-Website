@@ -69,7 +69,7 @@
                 <%# Prices are checked against the booking system by availability.js %>
                 <% [['standard', 'Chambre Standard', 'Confort et simplicité pour votre séjour.', 20000], ['deluxe', 'Chambre Deluxe', 'Une chambre plus spacieuse pour profiter pleinement de votre séjour.', 25000]].forEach(([kind, name, text, rate]) => { %>
                 <article class="stay-room">
-                    <a class="stay-room__photos" href="/chambres/<%= kind %>" tabindex="-1" aria-hidden="true"><img src="/images/rooms/<%= kind === 'deluxe' ? 'Deluxe' : 'Standard' %>/room3.jpg" alt=""></a>
+                    <a class="stay-room__photos" href="/chambres/<%= kind %>" tabindex="-1" aria-hidden="true"><img src="/images/rooms/<%= kind === 'deluxe' ? 'Deluxe/room.jpg' : 'Standard/room2.jpg' %>" alt=""></a>
                     <div class="stay-room__body">
                         <h3><a href="/chambres/<%= kind %>" data-i18n="roomNames.<%= kind %>"><%= name %></a></h3>
                         <p class="stay-room__text" data-i18n="bookNow.<%= kind %>Description"><%= text %></p>
@@ -103,8 +103,8 @@
                 <figure><img src="/images/dining-room.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.dining">Salle à manger</figcaption></figure>
                 <figure><img src="/images/Hotel.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.lounge">Salon d’accueil</figcaption></figure>
                 <figure><img src="/images/barr.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.bar">Notre bar</figcaption></figure>
-                <figure><img src="/images/rooms/Deluxe/room2.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.deluxe">Chambre Deluxe</figcaption></figure>
-                <figure><img src="/images/rooms/Standard/room2.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.standard">Chambre Standard</figcaption></figure>
+                <figure><img src="/images/rooms/Deluxe/room1.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.deluxe">Chambre Deluxe</figcaption></figure>
+                <figure><img src="/images/rooms/Standard/room3.jpg" alt="" loading="lazy"><figcaption data-i18n="roomNames.standard">Chambre Standard</figcaption></figure>
                 <figure><img src="/images/Dessert.webp" alt="" loading="lazy"><figcaption data-i18n="gallery.captions.dessert">Dessert du chef</figcaption></figure>
             </div>
         </section>
