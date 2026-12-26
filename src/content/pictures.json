@@ -100,6 +100,16 @@
       862
     ]
   },
+  "/images/gallery/standard-bed.jpg": {
+    "name": "lit-chambre-standard-hotel-le-process",
+    "width": 880,
+    "height": 660,
+    "widths": [
+      480,
+      800,
+      880
+    ]
+  },
   "/images/Dessert.webp": {
     "name": "dessert-restaurant-hotel-le-process",
     "width": 1000,

@@ -20,6 +20,7 @@ const photos = {
   'gallery/bar.jpg': 'bar-restaurant-hotel-le-process-ndjamena',
   'gallery/deluxe-room.jpg': 'chambre-deluxe-lit-ndjamena',
   'gallery/standard-room.jpg': 'chambre-standard-lit-ndjamena',
+  'gallery/standard-bed.jpg': 'lit-chambre-standard-hotel-le-process',
   'Dessert.webp': 'dessert-restaurant-hotel-le-process',
   'chad/Ennedi.jpg': 'massif-ennedi-tchad',
   'chad/Zakouma.jpg': 'elephants-parc-zakouma-tchad',

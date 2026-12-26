@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="/css/flatpickr.css?v=20270103">
     <link rel="stylesheet" href="/css/rooms.css?v=20270103">
     <link rel="stylesheet" href="/css/restaurant-stone.css?v=20270103">
-    <link rel="stylesheet" href="/css/home-stone.css?v=20270108">
+    <link rel="stylesheet" href="/css/home-stone.css?v=20270109">
 </head>
 <body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
@@ -69,7 +69,7 @@
                 <%# Prices are checked against the booking system by availability.js %>
                 <% [['deluxe', 'Chambre Deluxe', 'Une chambre plus spacieuse pour profiter pleinement de votre séjour.', 25000], ['standard', 'Chambre Standard', 'Confort et simplicité pour votre séjour.', 20000]].forEach(([kind, name, text, rate]) => { %>
                 <article class="stay-room">
-                    <a class="stay-room__photos" href="/chambres/<%= kind %>" tabindex="-1" aria-hidden="true"><img <%- picture(kind === 'deluxe' ? '/images/rooms/Deluxe/room.jpg' : '/images/rooms/Standard/room3.jpg', '(max-width: 860px) 100vw, 540px') %> data-i18n="[alt]alt.<%= kind %>" alt="<%= name %> de l’Hôtel Le Process" loading="lazy"></a>
+                    <a class="stay-room__photos" href="/chambres/<%= kind %>" tabindex="-1" aria-hidden="true"><img <%- picture(kind === 'deluxe' ? '/images/rooms/Deluxe/room.jpg' : '/images/gallery/standard-room.jpg', '(max-width: 860px) 100vw, 540px') %> data-i18n="[alt]alt.<%= kind %>" alt="<%= name %> de l’Hôtel Le Process" loading="lazy"></a>
                     <div class="stay-room__body">
                         <h3><a href="/chambres/<%= kind %>" data-i18n="roomNames.<%= kind %>"><%= name %></a></h3>
                         <p class="stay-room__text" data-i18n="bookNow.<%= kind %>Description"><%= text %></p>
@@ -104,7 +104,7 @@
                 <figure><img <%- picture('/images/Hotel.webp', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.sittingRoom" alt="Salon de l’Hôtel Le Process" loading="lazy"><figcaption data-i18n="gallery.captions.lounge">Salon d’accueil</figcaption></figure>
                 <figure><img <%- picture('/images/gallery/bar.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.bar" alt="Bar de l’Hôtel Le Process" loading="lazy"><figcaption data-i18n="gallery.captions.bar">Notre bar</figcaption></figure>
                 <figure><img <%- picture('/images/gallery/deluxe-room.jpg', '(max-width: 860px) 82vw, 360px') %> class="is-low" data-i18n="[alt]alt.deluxe" alt="Chambre Deluxe de l’Hôtel Le Process" loading="lazy"><figcaption data-i18n="roomNames.deluxe">Chambre Deluxe</figcaption></figure>
-                <figure><img <%- picture('/images/gallery/standard-room.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.standard" alt="Chambre Standard de l’Hôtel Le Process" loading="lazy"><figcaption data-i18n="roomNames.standard">Chambre Standard</figcaption></figure>
+                <figure><img <%- picture('/images/gallery/standard-bed.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.standard" alt="Chambre Standard de l’Hôtel Le Process" loading="lazy"><figcaption data-i18n="roomNames.standard">Chambre Standard</figcaption></figure>
                 <figure><img <%- picture('/images/Dessert.webp', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.dessert" alt="Assiette de dessert du restaurant" loading="lazy"><figcaption data-i18n="gallery.captions.dessert">Dessert du chef</figcaption></figure>
             </div>
         </section>
