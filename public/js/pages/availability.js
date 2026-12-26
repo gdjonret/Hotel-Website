@@ -34,7 +34,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function showGuests() {
     const count = Number(adults.value);
-    guests.textContent = window.t('bookNow.adultCount', { count }) || guests.textContent;
+    guests.setAttribute('data-i18n-count', count);
+    guests.textContent = window.adultCount(count);
     document.getElementById('fewerGuests').disabled = count <= 1;
     document.getElementById('moreGuests').disabled = count >= maxGuests;
   }
@@ -59,6 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
       maxGuests = options.maxGuests;
       nightlyRate = options.fromRate;
       changeGuests(0);
+      document.querySelectorAll('[data-rate]').forEach((price) => {
+        const rate = options.rates[price.dataset.rate];
+        if (rate) price.textContent = `${new Intl.NumberFormat(document.documentElement.lang).format(rate)} FCFA`;
+      });
       calendar.refresh();
     })
     .catch((error) => console.warn('Room prices unavailable:', error.message));

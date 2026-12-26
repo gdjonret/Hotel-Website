@@ -1,10 +1,10 @@
+<% seo.titleKey = 'tabs.review'; %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
-    <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
+    <link rel="stylesheet" href="/css/rooms.css?v=20270103">
+    <link rel="stylesheet" href="/css/booking-steps.css?v=20270103">
 </head>
 <body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
@@ -35,10 +35,10 @@
                 </section>
                 <section>
                     <h2 data-i18n="bookingSteps.payment">Paiement</h2>
-                    <p class="stay-text" data-i18n="bookingSteps.paymentText">Le paiement se fait à votre arrivée à l'hôtel, en espèces ou par carte de crédit ou débit.</p>
+                    <p class="stay-text" data-i18n="bookingSteps.paymentText">Le paiement se fait à votre arrivée à l’hôtel, en espèces ou par carte de crédit ou débit.</p>
                 </section>
                 <div class="stay-actions">
-                    <a href="/GuestDetails" data-i18n="checkout.back">Retour</a>
+                    <a href="/GuestDetails" data-i18n="checkout.back">Retour à vos coordonnées</a>
                     <button type="button" class="rooms-btn" id="confirmReservationButton"><span data-i18n="checkout.confirm">Confirmer la réservation</span></button>
                 </div>
                 <div id="checkoutStatus" class="checkout-status" role="status" aria-live="polite"></div>
@@ -49,13 +49,13 @@
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="/js/lib/utils.js?v=20261230"></script>
-    <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/stay-card.js?v=20261230"></script>
-    <script src="/js/pages/checkout.js?v=20261230"></script>
+    <script src="/js/lib/utils.js?v=20270103"></script>
+    <script src="/js/lib/booking.js?v=20270103"></script>
+    <script src="/js/lib/stay-card.js?v=20270103"></script>
+    <script src="/js/pages/checkout.js?v=20270103"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261230"></script>
+    <script src="/js/i18n-client.js?v=20270103"></script>
 </body>
 </html>

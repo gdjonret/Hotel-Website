@@ -1,59 +1,35 @@
-<footer id="contact">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <h2 data-i18n="footer.aboutTitle">Hôtel Le Process</h2>
-        <p data-i18n="footer.aboutDescription">Découvrez le confort et l'hospitalité au cœur de N'Djamena. Votre chez-vous loin de chez vous au Tchad.</p>
-        <div class="footer-social">
-          <a href="https://www.airbnb.com/rooms/23313019" target="_blank" rel="noopener" data-i18n="[aria-label]footer.airbnb" aria-label="Voir sur Airbnb"><span class="fab fa-airbnb"></span></a>
-        </div>
-      </div>
-
-      <div class="footer-links-grid">
-        <div class="footer-column">
-          <h3 data-i18n="footer.exploreTitle">Explorer</h3>
-          <ul>
-            <li><a href="/" data-i18n="nav.home">Accueil</a></li>
-            <li><a href="/restaurant-bar" data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
-            <li><a href="/chambres/standard" data-i18n="roomNames.standard">Chambre Standard</a></li>
-            <li><a href="/chambres/deluxe" data-i18n="roomNames.deluxe">Chambre Deluxe</a></li>
-            <li><a href="/acces" data-i18n="nav.directions">Itinéraire</a></li>
-            <li><a href="/questions-frequentes" data-i18n="footer.faq">Questions fréquentes</a></li>
-            <li><a href="/discover-chad" data-i18n="discoverChad.title">Découvrir le Tchad</a></li>
-            <li><a href="/contact" data-i18n="nav.contact">Contact</a></li>
-            <li><a href="/BookNow" data-i18n="nav.bookNow">Réserver</a></li>
-            <li><a href="/privacy" data-i18n="footer.privacy">Confidentialité</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-column">
-          <h3 data-i18n="footer.contactTitle">Contact</h3>
-          <div class="contact-info">
-            <div class="contact-item">
-              <span class="fas fa-map-marker-alt"></span>
-              <span data-i18n="footer.location">Quartier Dembé · BP 4553, N'Djamena</span>
-            </div>
-            <div class="contact-item">
-              <span class="fas fa-phone-alt"></span>
-              <a href="tel:+23566425169" data-i18n="footer.phone">+235 66425169/ +235 68100796</a>
-            </div>
-            <div class="contact-item">
-              <span class="fas fa-envelope"></span>
-              <a href="mailto:hotelleprocess@gmail.com" data-i18n="footer.email">hotelleprocess@gmail.com</a>
-            </div>
-          </div>
-        </div>
-      </div>
+<footer class="site-footer" id="contact">
+  <div class="site-footer__columns">
+    <div>
+      <h2>Hôtel Le Process</h2>
+      <p data-i18n="footer.address">Quartier Dembé, BP 4553, N’Djamena, Tchad</p>
+      <a class="site-footer__airbnb" href="https://www.airbnb.com/rooms/23313019" target="_blank" rel="noopener" data-i18n="footer.airbnb">Nous voir sur Airbnb</a>
     </div>
-    <div class="bottom">
-      <center>
-        <div class="copyright-line">
-          <span class="fas fa-copyright"></span>
-          <span> <%= new Date().getFullYear() %> Hôtel Le Process. </span>
-          <span data-i18n="footer.rights">Tous droits réservés.</span>
-        </div>
-        <div class="developer-credit">
-          <span data-i18n="footer.developedBy">Développé par</span> <a href="https://www.gloria-djonret.com/" target="_blank" rel="noopener">Gloria Djonret</a>
-        </div>
-      </center>
+    <div>
+      <h3 data-i18n="footer.exploreTitle">Explorer</h3>
+      <ul class="site-footer__links">
+        <li><a href="/BookNow" data-i18n="nav.rooms">Chambres</a></li>
+        <li><a href="/restaurant-bar" data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
+        <li><a href="/chambres/standard" data-i18n="roomNames.standard">Chambre Standard</a></li>
+        <li><a href="/chambres/deluxe" data-i18n="roomNames.deluxe">Chambre Deluxe</a></li>
+        <li><a href="/acces" data-i18n="about.gettingHere">Comment venir</a></li>
+        <li><a href="/questions-frequentes" data-i18n="footer.faq">Questions fréquentes</a></li>
+        <li><a href="/discover-chad" data-i18n="discoverChad.title">Découvrir le Tchad</a></li>
+        <li><a href="/contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
     </div>
-  </footer>
+    <div>
+      <h3 data-i18n="footer.contactTitle">Contact</h3>
+      <ul>
+        <li><a href="tel:+23566425169">+235 66 42 51 69</a></li>
+        <li><a href="tel:+23568100796">+235 68 10 07 96</a></li>
+        <li><a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="site-footer__legal">
+    <span>© <%= new Date().getFullYear() %> Hôtel Le Process</span>
+    <a href="/privacy" data-i18n="footer.privacy">Confidentialité</a>
+    <span><span data-i18n="footer.developedBy">Site réalisé par</span> <a href="https://www.gloria-djonret.com/" target="_blank" rel="noopener">Gloria Djonret</a></span>
+  </p>
+</footer>

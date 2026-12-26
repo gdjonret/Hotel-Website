@@ -11,7 +11,7 @@
     border-radius: 18px 18px 0 0;
     background: #fff;
     color: var(--text-primary);
-    font-family: Arial, sans-serif;
+    font-family: 'Jost', Arial, sans-serif;
     overflow-y: auto;
 }
 
@@ -81,8 +81,7 @@ html:has(.stay-cal:modal) {
 }
 
 .stay-cal__summary.is-error {
-    color: #b42318;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .stay-cal__go {
@@ -164,7 +163,7 @@ html:has(.stay-cal:modal) {
 
 .stay-cal .flatpickr-current-month span.cur-month {
     margin: 0 6px 0 0;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .stay-cal .flatpickr-current-month span.cur-month:hover {
@@ -177,7 +176,7 @@ html:has(.stay-cal:modal) {
 
 .stay-cal .flatpickr-current-month input.cur-year {
     padding: 0;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .stay-cal .flatpickr-months :is(.flatpickr-prev-month, .flatpickr-next-month) {
@@ -240,7 +239,7 @@ html:has(.stay-cal:modal) {
 }
 
 .stay-cal .flatpickr-day:is(.prevMonthDay, .nextMonthDay) {
-    color: #7a8780;
+    color: #5d564b;
 }
 
 .stay-cal .flatpickr-day.prevMonthDay.flatpickr-disabled {
@@ -267,7 +266,7 @@ html:has(.stay-cal:modal) {
     background: var(--primary);
     box-shadow: none;
     color: #fff;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .stay-cal .flatpickr-day:focus-visible {

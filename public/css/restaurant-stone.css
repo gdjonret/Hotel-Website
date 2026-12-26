@@ -6,13 +6,9 @@
 
 /* The full menu bar, in this page's colours */
 .rooms-page .site-nav {
-    --primary: var(--ink);
-    --primary-dark: var(--ink);
     --text-primary: var(--ink);
     --text-secondary: var(--ink);
     --border-light: var(--line);
-    --radius-md: 0;
-    --radius-sm: 0;
 }
 
 .rooms-page .site-nav :is(.site-nav__menu, .site-nav__lang-list) {
@@ -97,7 +93,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px 34px;
-    margin-bottom: 32px;
+    margin-bottom: 18px;
 }
 
 .rooms-page main .rb-tab {
@@ -116,6 +112,13 @@
     border-color: var(--ink);
     color: var(--ink);
     font-weight: 500;
+}
+
+.rb-currency {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font: 15px/1.5 var(--ui);
+    text-align: center;
 }
 
 .rb-section,
@@ -141,7 +144,7 @@
 .rooms-page main h2 {
     margin: 0 0 28px;
     color: var(--ink);
-    font: 400 46px/1.15 var(--display);
+    font: 400 40px/1.15 var(--display);
     letter-spacing: -0.01em;
 }
 
@@ -179,7 +182,7 @@
 }
 
 .rb-price {
-    color: var(--muted);
+    color: var(--ink);
     font: 17px/1.4 var(--ui);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -221,7 +224,7 @@
 
     .rb-tabs {
         gap: 2px 24px;
-        margin-bottom: 22px;
+        margin-bottom: 14px;
     }
 
     .rb-section {
@@ -230,7 +233,7 @@
 
     .rooms-page main h2 {
         margin-bottom: 18px;
-        font-size: 34px;
+        font-size: 30px;
     }
 
     .rb-list,
@@ -250,10 +253,6 @@
 }
 
 @media (max-width: 420px) {
-    .rooms-page .rooms-head h1 {
-        font-size: clamp(46px, 14.5vw, 58px);
-    }
-
     .rb-button {
         width: 100%;
         padding: 8px 16px;

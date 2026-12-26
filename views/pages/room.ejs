@@ -24,22 +24,23 @@
             <p><%= tr(`bookNow.${kind}Description`) %></p>
             <% if (price) { %><p class="page-price"><strong><%= amount(price) %> FCFA</strong> <%= tr('bookNow.perNightLong') %></p><% } %>
             <div class="rb-actions">
-                <a href="/BookNow" class="rb-button"><%= tr('bookNow.checkAvailability') %></a>
+                <a href="/BookNow?room=<%= kind %>" class="rb-button"><%= tr('bookNow.checkAvailability') %></a>
                 <a href="tel:+23566425169" class="rb-button rb-button--outline"><%= tr('nav.call') %></a>
             </div>
         </header>
 
-        <div class="page-photos<%= photos.length === 4 ? ' page-photos--four' : '' %>">
+        <div class="page-photos<%= photos.length === 4 ? ' page-photos--four' : '' %>" id="roomPhotos" tabindex="0" role="group" aria-label="<%= en ? 'Photos of the room' : 'Photos de la chambre' %>">
             <% photos.forEach((photo, i) => { %>
-            <img src="<%= photo %>" alt="<%= name %>, <%= en ? "Hotel Le Process, N'Djamena, photo" : "Hôtel Le Process, N'Djamena, photo" %> <%= i + 1 %>"<%- i > 1 ? ' loading="lazy"' : '' %>>
+            <img src="<%= photo %>" alt="<%= name %>, <%= en ? "Hôtel Le Process, N’Djamena, photo" : "Hôtel Le Process, N’Djamena, photo" %> <%= i + 1 %>"<%- i > 1 ? ' loading="lazy"' : '' %>>
             <% }) %>
         </div>
+        <p class="page-photos__count" id="photoCount" data-of="<%= en ? 'of' : 'sur' %>">1 <%= en ? 'of' : 'sur' %> <%= photos.length %></p>
 
         <div class="page-body">
             <section class="rb-section">
                 <h2><%= en ? 'In the room' : 'Dans la chambre' %></h2>
                 <ul class="rb-list">
-                    <li><span class="rb-name"><%= en ? `Up to ${capacity} ${capacity > 1 ? 'people' : 'person'}` : `Jusqu'à ${capacity} personne${capacity > 1 ? 's' : ''}` %></span></li>
+                    <li><span class="rb-name"><%= en ? `Up to ${capacity} ${capacity > 1 ? 'people' : 'person'}` : `Jusqu’à ${capacity} personne${capacity > 1 ? 's' : ''}` %></span></li>
                     <% amenities.forEach((amenity) => { %>
                     <li><span class="rb-name"><%= amenity %></span></li>
                     <% }) %>
@@ -48,7 +49,7 @@
             <section class="rb-section">
                 <h2><%= en ? 'Good to know' : 'Bon à savoir' %></h2>
                 <div class="page-text">
-                    <p><%= en ? 'Check-in is from 12:00 noon and check-out is by 12:00 noon. You pay on arrival, in cash or by card.' : "Arrivée à partir de 12h00, départ avant 12h00. Vous payez à l'arrivée, en espèces ou par carte." %></p>
+                    <p><%= en ? 'Check-in is from 12:00 noon and check-out is by 12:00 noon. You pay on arrival, in cash or by card.' : "Arrivée à partir de 12h00, départ avant 12h00. Vous payez à l’arrivée, en espèces ou par carte." %></p>
                     <p><a href="/chambres/<%= other %>"><%= en ? 'See the' : 'Voir la' %> <%= tr(`roomNames.${other}`) %></a> · <a href="/acces"><%= tr('about.gettingHere') %></a> · <a href="/questions-frequentes"><%= tr('footer.faq') %></a></p>
                 </div>
             </section>
@@ -57,5 +58,18 @@
 
     <%- include("../partials/footer.ejs") %>
     <%- include("../partials/language-scripts") %>
+    <script>
+        // Phones: the photos are one row to swipe; say which one is showing
+        (function () {
+            const row = document.getElementById('roomPhotos');
+            const count = document.getElementById('photoCount');
+            row.addEventListener('scroll', function () {
+                const step = row.children[1].offsetLeft - row.children[0].offsetLeft;
+                const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+                const current = atEnd ? row.children.length : Math.round(row.scrollLeft / step) + 1;
+                count.textContent = [current, count.dataset.of, row.children.length].join(' ');
+            }, { passive: true });
+        })();
+    </script>
 </body>
 </html>

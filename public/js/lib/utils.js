@@ -16,6 +16,20 @@
     if (window.i18nReady) callback();
   };
 
+  // "2 adults", also before the translations have loaded
+  window.adultCount = (count) => window.t('bookNow.adultCount', { count })
+    || `${count} ${document.documentElement.lang === 'en' ? 'adult' : 'adulte'}${count > 1 ? 's' : ''}`;
+
+  // Make the hotel's number in a message one touch away
+  window.linkPhone = function linkPhone(element) {
+    const [before, after] = element.textContent.split('+235 66 42 51 69');
+    if (after === undefined) return;
+    const link = document.createElement('a');
+    link.href = 'tel:+23566425169';
+    link.textContent = '+235 66 42 51 69';
+    element.replaceChildren(before, link, after);
+  };
+
   // Name shown for a stored room type; the stored value itself stays unchanged for the hotel
   window.roomDisplayName = function roomDisplayName(name) {
     const value = String(name || '').toLowerCase();

@@ -52,6 +52,11 @@ router.get("/BookNow", async (req, res) => {
         let roomTypes = response.data;
         let hasAvailabilityData = false;
 
+        // The room the guest chose on another page comes first
+        const wanted = String(req.query.room || '').toLowerCase();
+        const isWanted = room => wanted !== '' && String(room.name).toLowerCase().includes(wanted);
+        roomTypes = [...roomTypes].sort((a, b) => isWanted(b) - isWanted(a));
+
         // No room holds more than this, so searching for more guests can never succeed.
         const maxGuests = Math.max(1, ...roomTypes.map(room => Number(room.capacity) || 0));
         const guestLimitExceeded = Number(adults) > maxGuests;
@@ -102,8 +107,7 @@ router.get("/BookNow", async (req, res) => {
             guestLimitExceeded: false,
             roomTypes: [],
             hasAvailabilityData: false,
-            searchParams: {},
-            error: 'Unable to load room types. Please try again later or contact us directly.'
+            searchParams: {}
         });
     }
 });
@@ -116,7 +120,8 @@ router.get("/api/stay-options", async (req, res) => {
         res.set('Cache-Control', 'public, max-age=300');
         res.json({
             maxGuests: Math.max(1, ...data.map(room => Number(room.capacity) || 0)),
-            fromRate: rates.length ? Math.min(...rates) : 0
+            fromRate: rates.length ? Math.min(...rates) : 0,
+            rates: Object.fromEntries(Object.keys(roomPhotos).map(kind => [kind, Number(data.find(room => String(room.name).toLowerCase().includes(kind))?.baseRate) || 0]))
         });
     } catch (error) {
         console.error('Error loading stay options:', error.message);
@@ -151,9 +156,9 @@ router.get("/restaurant-bar", (req, res) => {
 
 // One page per room, with its photos and current price
 const roomPhotos = {
-    standard: ['room1', 'room2', 'room3', 'room4'].map(name => `/images/rooms/Standard/${name}.jpg`),
+    standard: ['room3', 'room2', 'room1', 'room4'].map(name => `/images/rooms/Standard/${name}.jpg`),
     // room5.jpg is left out: it is a collage of the others
-    deluxe: ['room', 'room1', 'room2', 'room3', 'room4', 'room6'].map(name => `/images/rooms/Deluxe/${name}.jpg`)
+    deluxe: ['room3', 'room2', 'room', 'room6', 'room4', 'room1'].map(name => `/images/rooms/Deluxe/${name}.jpg`)
 };
 for (const kind of Object.keys(roomPhotos)) {
     router.get(`/chambres/${kind}`, async (req, res) => {
@@ -172,80 +177,55 @@ router.get("/questions-frequentes", (req, res) => {
 
 // Contact page route
 router.get("/contact", (req, res) => {
-    res.render("pages/contact", { submitted: false });
+    // "Reserve a table" opens the form with that subject already chosen
+    const values = req.query.subject === 'table' ? { subject: 'Réserver une table au restaurant' } : {};
+    res.render("pages/contact", { values });
 });
 
 // Contact form submission handler
 router.post("/contact", async (req, res) => {
     const { name, email, subject, message, website, recaptchaToken, form_timestamp } = req.body;
-    
-    // Server-side spam protection checks
-    
+    // The guest gets the form back as it was typed, with the reason
+    const refuse = (errorKey) => res.render("pages/contact", { errorKey: `contact.errors.${errorKey}`, values: { name, email, subject, message } });
+
     // 1. Honeypot check - if filled, it's a bot
     if (website && website.trim() !== '') {
         console.log('Spam detected: honeypot field filled');
-        return res.render("pages/contact", { 
-            submitted: false, 
-            errorKey: 'contact.errors.generic',
-            error: 'Une erreur est survenue lors de l\'envoi de votre message.' 
-        });
+        return refuse('generic');
     }
-    
+
     // 2. Check form submission speed (must take at least 3 seconds)
     if (form_timestamp) {
-        const loadTime = parseInt(form_timestamp);
-        const submitTime = Date.now();
-        const timeDiff = (submitTime - loadTime) / 1000; // in seconds
-        
+        const timeDiff = (Date.now() - parseInt(form_timestamp)) / 1000; // in seconds
         if (timeDiff < 3) {
             console.log('Spam detected: form submitted too fast');
-            return res.render("pages/contact", { 
-                submitted: false, 
-                errorKey: 'contact.errors.tooFast',
-            error: 'Veuillez prendre le temps de remplir le formulaire correctement.' 
-            });
+            return refuse('tooFast');
         }
-        
         // Also reject if timestamp is too old (more than 1 hour)
         if (timeDiff > 3600) {
             console.log('Form expired: timestamp too old');
-            return res.render("pages/contact", { 
-                submitted: false, 
-                errorKey: 'contact.errors.expired',
-            error: 'Le formulaire a expiré. Veuillez rafraîchir la page et réessayer.' 
-            });
+            return refuse('expired');
         }
     }
-    
+
     // 3. Basic validation
-    if (!name || !email || !subject || !message) {
-        return res.render("pages/contact", { 
-            submitted: false, 
-            errorKey: 'contact.errors.required',
-            error: 'Tous les champs sont requis.' 
-        });
-    }
-    
-    // 4. Check for spam patterns in message
+    if (!name || !email || !subject || !message) return refuse('required');
+
+    // 4. Check for spam patterns in message (keep the same rules as in contact.ejs)
     const spamPatterns = [
         /\b(viagra|cialis|casino|poker|lottery|winner|prize)\b/i,
         /(.)\1{10,}/, // Repeated characters
         /[A-Z]{30,}/, // Too many uppercase
     ];
-    
     const urlMatches = message.match(/https?:\/\//gi);
     if ((urlMatches && urlMatches.length > 2) || spamPatterns.some(p => p.test(message))) {
         console.log('Spam detected: suspicious content patterns');
-        return res.render("pages/contact", { 
-            submitted: false, 
-            errorKey: 'contact.errors.suspicious',
-            error: 'Votre message contient du contenu suspect.' 
-        });
+        return refuse('suspicious');
     }
-    
+
     try {
         const backendUrl = process.env.BACKEND_URL || 'http://localhost:8080';
-        
+
         // Send contact message to backend with reCAPTCHA token
         await axios.post(`${backendUrl}/api/public/contact`, {
             name,
@@ -254,43 +234,13 @@ router.post("/contact", async (req, res) => {
             message,
             recaptchaToken
         }, { timeout: env.BACKEND_TIMEOUT });
-        
+
         console.log('Contact form submission sent to backend');
-        
-        // Render the contact page with success message
-        res.render("pages/contact", { submitted: true, error: null });
+        res.render("pages/contact", { sentTo: { name, email }, values: {} });
     } catch (error) {
         console.error('Error submitting contact form:', error.message);
-        
-        // Show error message to user
-        let errorKey = 'generic';
-        let errorMessage = 'Une erreur est survenue lors de l\'envoi de votre message. Veuillez réessayer.';
-        
-        if (error.response) {
-            // Backend returned an error response
-            switch (error.response.status) {
-                case 400:
-                    errorKey = 'invalid';
-                    errorMessage = 'Les données du formulaire sont invalides. Veuillez vérifier votre saisie.';
-                    break;
-                case 429:
-                    errorKey = 'tooMany';
-                    errorMessage = 'Trop de tentatives d\'envoi. Veuillez attendre quelques minutes avant de réessayer.';
-                    break;
-                case 500:
-                    errorKey = 'server';
-                    errorMessage = 'Erreur serveur temporaire. Veuillez réessayer plus tard ou nous contacter directement.';
-                    break;
-                default:
-                    errorMessage = 'Erreur lors de l\'envoi du message. Veuillez réessayer.';
-            }
-        } else if (error.code === 'ECONNREFUSED') {
-            errorKey = 'unreachable';
-                    errorMessage = 'Impossible de se connecter au serveur. Veuillez réessayer plus tard.';
-        }
-        
-        // Render the contact page with error message
-        res.render("pages/contact", { submitted: false, error: errorMessage, errorKey: `contact.errors.${errorKey}` });
+        const reasons = { 400: 'invalid', 429: 'tooMany', 500: 'server' };
+        refuse(error.code === 'ECONNREFUSED' ? 'unreachable' : reasons[error.response?.status] || 'generic');
     }
 });
 

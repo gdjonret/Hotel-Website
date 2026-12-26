@@ -4,31 +4,31 @@
     "about": "About",
     "contact": "Contact",
     "discover": "Discover More",
-    "bookNow": "Book Now",
+    "bookNow": "Book now",
     "search": "Search...",
     "restaurantBar": "Restaurant & Bar",
     "rooms": "Rooms",
     "call": "Call",
     "directions": "Directions",
     "help": "Need help?",
-    "language": "Language"
+    "language": "Language",
+    "maps": "Google Maps"
   },
   "contact": {
     "pageTitle": "Contact - Hôtel Le Process",
-    "heroTitle": "Contact Hotel Le Process",
-    "heroSubtitle": "We are here to help plan your stay in N'Djamena.",
+    "heroTitle": "Contact Hôtel Le Process",
+    "heroSubtitle": "We are here to help plan your stay in N’Djamena.",
     "cta": "Send us a message",
     "availability": "Available 24/7 for enquiries",
-    "locationHighlight": "Situated in the heart of N'Djamena",
+    "locationHighlight": "Situated in the heart of N’Djamena",
     "mapBadge": "Hotel location",
     "mapDirections": "View on Google Maps",
     "summaryLabel": "Call or email us directly",
     "modalCancel": "Cancel",
-    "successMessage": "Thank you! Our team will get back to you shortly.",
     "detailsTitle": "Get in touch",
     "detailsSubtitle": "Reach us directly using the channels below.",
     "addressLabel": "Address",
-    "address": "Quartier Dembé - Bp.4553, N'Djamena",
+    "address": "Quartier Dembé - Bp.4553, N’Djamena",
     "phoneLabel": "Phone",
     "phone": "+235 66425169/ +235 68100796",
     "emailLabel": "Email",
@@ -41,7 +41,7 @@
       "emailLabel": "Email address",
       "phoneLabel": "Phone number",
       "messageLabel": "Message",
-      "submit": "Send Message",
+      "submit": "Send message",
       "subjectLabel": "Subject",
       "subjectPlaceholder": "Choose a subject",
       "subjectRoom": "Book a room",
@@ -50,40 +50,47 @@
       "subjectFeedback": "Comments / suggestions",
       "subjectGeneral": "General question",
       "messagePlaceholder": "Your message...",
-      "messageHelp": "10 to 5000 characters"
+      "sending": "Sending…",
+      "tableHint": "Day, time and number of guests"
     },
     "pageHeading": "Get in touch",
     "callLabel": "Call",
     "writeLabel": "Email",
     "visitLabel": "Visit us",
-    "directions": "Get directions",
+    "directions": "Open in Google Maps",
     "errors": {
-      "generic": "Something went wrong while sending your message. Please try again.",
+      "generic": "Your message was not sent. Try again or call us on +235 66 42 51 69.",
       "tooFast": "Please take a moment to fill in the form.",
       "expired": "The form has expired. Please refresh the page and try again.",
       "required": "All fields are required.",
-      "suspicious": "Your message contains suspicious content. Please edit it.",
+      "suspicious": "We couldn’t send this message. Please call us on +235 66 42 51 69.",
       "invalid": "Some form details are not valid. Please check them.",
-      "tooMany": "Too many attempts. Please wait a few minutes before trying again.",
-      "server": "Temporary server error. Please try again later or contact us directly.",
-      "unreachable": "Unable to reach the server. Please try again later.",
-      "nameRequired": "Name is required",
-      "nameLong": "Name must be 255 characters or fewer",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Email is not valid",
-      "subjectRequired": "Please choose a subject",
-      "messageShort": "Message must be at least 10 characters",
-      "messageLong": "Message must be 5000 characters or fewer",
-      "verification": "Verification error. Please try again."
+      "tooMany": "You have already sent several messages. Please call us on +235 66 42 51 69.",
+      "server": "Your message was not sent. Try again or call us on +235 66 42 51 69.",
+      "unreachable": "Your message was not sent. Try again or call us on +235 66 42 51 69.",
+      "nameRequired": "Enter your name.",
+      "nameLong": "This name is too long.",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter an address like name@example.com.",
+      "subjectRequired": "Choose a subject.",
+      "messageShort": "Write at least 10 characters.",
+      "messageLong": "Write 5,000 characters at most.",
+      "verification": "We couldn’t check your message. Try again or call us on +235 66 42 51 69."
     },
-    "mapTitle": "Map: Hotel Le Process in N'Djamena"
+    "mapTitle": "Map: Hôtel Le Process in N’Djamena",
+    "captcha": "Protected by reCAPTCHA. Google’s",
+    "captchaPrivacy": "Privacy Policy",
+    "captchaAnd": "and",
+    "captchaTerms": "Terms",
+    "sentTitle": "Message sent",
+    "sentText": "Thank you, {{name}}. We’ll reply to {{email}}."
   },
   "navbar": {
-    "hotelName": "Hotel Le Process"
+    "hotelName": "Hôtel Le Process"
   },
   "hero": {
     "slide1": {
-      "title": "Hotel in N'Djamena",
+      "title": "Hotel in N’Djamena",
       "subtitle": "Your haven of comfort and serenity",
       "discoverMore": "Discover More",
       "contactUs": "Contact Us"
@@ -95,7 +102,7 @@
     },
     "slide3": {
       "title": "Get in Touch",
-      "subtitle": "We're here to help you",
+      "subtitle": "We’re here to help you",
       "contactUs": "Contact Us"
     }
   },
@@ -115,33 +122,33 @@
     "nights_one": "{{count}} night",
     "nights_other": "{{count}} nights",
     "from": "from {{total}} FCFA",
-    "priceNote": "Before tax · pay on arrival",
+    "priceNote": "You pay on arrival",
     "apply": "Apply"
   },
   "about": {
-    "title": "Hotel Le Process",
-    "description": "Welcome to Hotel Le Process, your preferred destination for comfort in the heart of N'Djamena. Our property delivers attentive, personalized service to make your stay unforgettable. Whether you travel for business or relaxation, our dedicated team looks after your well-being at every moment. With spacious rooms, a welcoming atmosphere, and refined dining options, Hotel Le Process in N'Djamena promises an authentic, harmonious, and genuinely warm hotel experience.",
-    "gettingHere": "How to get here"
+    "title": "Hôtel Le Process",
+    "description": "A 4-star hotel in the Dembé district of N’Djamena. Air-conditioned rooms, free Wi-⁠Fi, a restaurant and a reception open day and night.",
+    "gettingHere": "Getting here"
   },
   "stats": {
-    "guestsServed": "Guests Served",
-    "satisfaction": "Guest Satisfaction",
-    "rooms": "Comfortable Rooms",
-    "excellence": "Years of Excellence"
+    "guestsServed": "Guests served",
+    "satisfaction": "Guest satisfaction",
+    "rooms": "Comfortable rooms",
+    "excellence": "Years of excellence"
   },
   "rooms": {
     "explore": "EXPLORE",
-    "title": "Our Rooms",
-    "description": "The Deluxe and Standard Single rooms at Hotel Le Process offer a refined retreat with a plush bed, Wi-Fi, smart TV, individual air conditioning, room service, and breakfast included for an intimate, highly comfortable stay.",
+    "title": "Our rooms",
+    "description": "The Deluxe and Standard Single rooms at Hôtel Le Process offer a refined retreat with a plush bed, Wi-Fi, smart TV, individual air conditioning, room service, and breakfast included for an intimate, highly comfortable stay.",
     "deluxeRoom": "Deluxe Room",
     "premiumSuite": "Premium Suite",
     "familyRoom": "Family Room",
     "executiveSuite": "Executive Suite",
     "perNight": "Per Night",
-    "bookNow": "Book Now"
+    "bookNow": "Book now"
   },
   "gallery": {
-    "title": "Our Gallery",
+    "title": "Our gallery",
     "description": "Comfort, flavors, and simplicity—explore our spaces to imagine your next experience in N’Djamena.",
     "photoTitle": "Photo Title",
     "captions": {
@@ -149,18 +156,19 @@
       "lounge": "Welcome lounge",
       "breakfast": "Breakfast service",
       "dining": "Dining room",
-      "bar": "Signature bar",
+      "bar": "Our bar",
       "dessert": "Chef’s dessert"
     }
   },
   "services": {
     "title": "SERVICES",
-    "subtitle": "Our Services",
-    "description": "Tailored support and thoughtful amenities to elevate your stay.",
-    "deliciousFood": "Gourmet Flavors",
-    "conciergeService": "Concierge Service",
-    "inHouseRestaurant": "In-house Restaurant",
-    "reception247": "Reception 24/7"
+    "subtitle": "Our services",
+    "description": "Everything you need for a simple, comfortable stay.",
+    "conciergeService": "Concierge service",
+    "inHouseRestaurant": "Restaurant",
+    "reception247": "Reception 24/7",
+    "bar": "Bar",
+    "wifi": "Free Wi-Fi"
   },
   "restaurant": {
     "title": "Restaurant & Bar",
@@ -213,11 +221,11 @@
             "price": "5,000 F"
           },
           {
-            "name": "Captain fish steak",
+            "name": "Nile perch (capitaine) steak",
             "price": "5,000 F"
           },
           {
-            "name": "Grilled captain fish",
+            "name": "Grilled Nile perch (capitaine)",
             "price": "7,000 F"
           },
           {
@@ -245,7 +253,7 @@
             "price": "5,000 F"
           },
           {
-            "name": "Captain fish skewer",
+            "name": "Nile perch (capitaine) skewer",
             "price": "6,000 F"
           },
           {
@@ -329,10 +337,10 @@
     "ctaSubtitle": "Connect with our concierge to craft an unforgettable dining journey tailored to your palate.",
     "ctaButton": "Contact concierge",
     "categories": {
-      "grills": "Grills & Meats",
+      "grills": "Grills & meats",
       "fish": "Fish",
       "sides": "Sides",
-      "salads": "Salads & Light Dishes",
+      "salads": "Salads & light dishes",
       "desserts": "Desserts",
       "wines": "Wines"
     },
@@ -357,20 +365,21 @@
         "name": "Bar",
         "time": "until late"
       }
-    }
+    },
+    "currency": "Prices in CFA francs (FCFA)"
   },
   "testimonials": {
-    "title": "What Our Guests Say",
-    "subtitle": "Real experiences from travelers who chose Hotel Le Process",
-    "quoteVin": "Great option for anyone looking for a good value stay in N'Djamena (which is otherwise very expensive!). This is actually Hotel Le Process (location on maps is accurate). Many thanks to Mr Saly who was very helpful in providing advice, arranging an airport transfer for a reasonable price and very responsive in fixing some small issues in the room. Recommend!!",
+    "title": "What our guests say",
+    "subtitle": "Real experiences from travelers who chose Hôtel Le Process",
+    "quoteVin": "Great option for anyone looking for a good value stay in N’Djamena (which is otherwise very expensive!). This is actually Hôtel Le Process (location on maps is accurate). Many thanks to Mr Saly who was very helpful in providing advice, arranging an airport transfer for a reasonable price and very responsive in fixing some small issues in the room. Recommend!!",
     "authorVin": "Vin",
     "quoteBernard": "Excellent reception. The proprietor-manager pays attention to details, listens with interest, and provides accurate assistance. He recommended a guide who was exceptional, available, and very knowledgeable. The stay was memorable thanks to the entire Boniface team.",
     "authorBernard": "Bernard",
-    "labelBernard": "Airbnb Guest · Waltham, Massachusetts",
+    "labelBernard": "Airbnb guest · Waltham, Massachusetts",
     "quoteHuot": "A great hotel with helpful staff and owner. They picked me up and dropped me off at the airport and arranged a driver to drive me around. Restaurant also had affordable and tasty food.",
     "authorHuot": "Huot Iv",
-    "labelAirbnb": "Airbnb Guest",
-    "labelVerifiedGuest": "Verified Guest"
+    "labelAirbnb": "Airbnb guest",
+    "labelVerifiedGuest": "Verified guest"
   },
   "a11y": {
     "chooseDate": "Choose a date",
@@ -390,12 +399,10 @@
   "footer": {
     "privacy": "Privacy",
     "aboutTitle": "Hôtel Le Process",
-    "aboutDescription": "Experience comfort and hospitality in the heart of N'Djamena. Your home away from home in Chad.",
     "exploreTitle": "Explore",
     "servicesTitle": "Services",
     "contactTitle": "Contact",
-    "location": "Quartier Dembé · BP 4553, N'Djamena",
-    "phone": "+235 66425169/ +235 68100796",
+    "location": "Quartier Dembé · BP 4553, N’Djamena",
     "email": "hotelleprocess@gmail.com",
     "accommodation": "Accommodation",
     "dining": "Dining",
@@ -403,9 +410,10 @@
     "concierge": "Concierge",
     "linksTitle": "Quick Links",
     "rights": "All rights reserved.",
-    "developedBy": "Developed by",
-    "faq": "Common questions",
-    "airbnb": "See on Airbnb"
+    "developedBy": "Website by",
+    "faq": "Frequent questions",
+    "airbnb": "See us on Airbnb",
+    "address": "Quartier Dembé, BP 4553, N’Djamena, Chad"
   },
   "progress": {
     "selectRoom": "SELECT ROOM",
@@ -460,13 +468,10 @@
     "chooseRoom": "Choose this room",
     "unavailable": "Unavailable",
     "availableLabel": "Available",
-    "feesNote": "Any taxes and fees are shown before confirmation",
+    "feesNote": "You pay when you arrive, in cash or by card.",
     "noRooms": "No rooms to show",
     "noRoomsHelp": "Please try again later or contact us directly.",
-    "loadError": "Unable to load rooms. Please try again later or contact us directly.",
-    "guestLimit_one": "Our rooms hold up to {{count}} person. For a group, book several rooms or",
-    "guestLimit_other": "Our rooms hold up to {{count}} people. For a group, book several rooms or",
-    "contactUs": "contact us",
+    "loadError": "We can’t show the rooms right now.",
     "standardDescription": "Comfort and simplicity for your stay.",
     "deluxeDescription": "A more spacious room to make the most of your stay.",
     "alertDates": "Please choose your dates and number of guests.",
@@ -479,15 +484,21 @@
     "maxPerRoom_one": "Up to {{count}} person per room",
     "maxPerRoom_other": "Up to {{count}} people per room",
     "introAll": "Our rooms, with air conditioning, free Wi-Fi and 24-hour reception.",
-    "introNone": "No rooms available for these dates. Try other dates or call us.",
-    "introOne": "One room available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
-    "introTwo": "Two rooms available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
-    "introMany": "{{count}} rooms available for your dates, with air conditioning, free Wi-Fi and 24-hour reception.",
+    "introOne": "Only one of our room types is free for your dates.",
+    "introTwo": "Both room types are free for your dates.",
+    "introMany": "{{count}} room types are free for your dates.",
     "upTo_one": "Up to {{count}} person",
     "upTo_other": "Up to {{count}} people",
     "bookRoom": "Book this room",
     "priceLine": "{{nights}} · {{rate}} FCFA per night",
-    "checkFailed": "We can't check availability right now. Try again or call us."
+    "checkFailed": "We can’t check availability right now.",
+    "group": "For {{guests}} guests, you’ll need {{rooms}} rooms. Call us and we’ll arrange it.",
+    "soldOutTitle": "No rooms free {{dates}}",
+    "soldOutText": "Try other dates, or call us: we may be able to help.",
+    "changeDates": "Change dates",
+    "call": "Call",
+    "retry": "Try again",
+    "checking": "Checking your dates…"
   },
   "amenityNames": {
     "air_conditioning": "Air conditioning",
@@ -571,15 +582,15 @@
     "title": "Guest Information",
     "subtitle": "Please provide your details to complete the booking",
     "personalInfo": "Personal Information",
-    "firstName": "First Name",
-    "lastName": "Last Name",
+    "firstName": "First name",
+    "lastName": "Last name",
     "contactInfo": "Contact Information",
-    "email": "Email Address",
-    "phone": "Phone Number",
+    "email": "Email address",
+    "phone": "Phone number",
     "addressInfo": "Address Information",
     "country": "Country",
     "city": "City",
-    "zip": "ZIP/Postal Code",
+    "zip": "ZIP or postal code",
     "specialRequests": "Special Requests",
     "additionalNotes": "Additional Notes",
     "back": "Back",
@@ -615,7 +626,7 @@
     "paymentInfo": "Payment will be collected at check-in. You can pay using:",
     "creditCard": "Credit/Debit Card",
     "cash": "Cash",
-    "back": "Back",
+    "back": "Back to your details",
     "submit": "Submit",
     "confirm": "Confirm booking",
     "confirming": "Confirming…",
@@ -626,14 +637,14 @@
       "incomplete": "Your booking is incomplete. Please go back to the previous step.",
       "ROOM_UNAVAILABLE": "This room is no longer available for these dates. Your booking was not made.",
       "INVALID_BOOKING": "Some details are not valid. Check your contact details and dates, then try again.",
-      "TOO_MANY_REQUESTS": "Too many attempts. Please wait a few minutes before trying again.",
-      "BOOKING_UNCONFIRMED": "We could not verify whether your booking went through. Please call us on +235 66425169 before trying again.",
-      "BOOKING_FAILED": "Your booking could not be saved. Please try again or call us on +235 66425169."
+      "TOO_MANY_REQUESTS": "You’ve already made several bookings. To add more, please call us on +235 66 42 51 69.",
+      "BOOKING_UNCONFIRMED": "We could not verify whether your booking went through. Please call us on +235 66 42 51 69 before trying again.",
+      "BOOKING_FAILED": "Your booking could not be saved. Please try again or call us on +235 66 42 51 69."
     }
   },
   "confirmation": {
-    "title": "Booking Confirmed",
-    "subtitle": "Thank you for choosing Hotel Le Process",
+    "title": "Booking confirmed",
+    "subtitle": "Thank you for choosing Hôtel Le Process",
     "bookingReference": "Booking Reference:",
     "receiptNumber": "Receipt Number:",
     "bookingDate": "Booking Date:",
@@ -651,7 +662,7 @@
     "subtotal": "Subtotal:",
     "totalAmount": "Total Amount:",
     "paymentMethod": "Payment Method:",
-    "payOnArrival": "Pay on Arrival",
+    "payOnArrival": "Pay on arrival",
     "hotelInfo": "Hotel Information",
     "hotelName": "Hotel Name:",
     "address": "Address:",
@@ -659,8 +670,8 @@
     "checkOutTime": "Check-out time: 12:00 PM (noon)",
     "bringId": "Please bring a valid ID for check-in",
     "contact": "For any questions, contact us at +235 66425169/ +235 68100796 or hotelleprocess@gmail.com",
-    "print": "Print Confirmation",
-    "returnHome": "Return to Homepage",
+    "print": "Print confirmation",
+    "returnHome": "Back to the home page",
     "successMessage": "Success! Your booking has been confirmed and submitted to our system!",
     "emailSent": "A confirmation email has been sent to {{email}}",
     "statusLabel": "Booking Status:",
@@ -678,39 +689,41 @@
     "errorTitle": "Booking Failed:",
     "errorDefault": "An unexpected error occurred while processing your booking.",
     "errorAlert": "There was an error confirming your booking",
-    "addressValue": "Quartier Dembé, BP 4553, N'Djamena, Chad"
+    "addressValue": "Quartier Dembé, BP 4553, N’Djamena, Chad",
+    "bookedOn": "Booked on"
   },
   "common": {
     "loading": "Loading..."
   },
   "discoverChad": {
     "title": "Discover Chad",
-    "subtitle": "Experience the untold beauty of Africa's heart",
+    "subtitle": "Experience the untold beauty of Africa’s heart",
     "ennedi": {
       "title": "Ennedi Massif",
       "description": "Explore the stunning natural rock formations and ancient rock art in this UNESCO World Heritage site.",
-      "learnMore": "Learn More"
+      "learnMore": "More about Ennedi"
     },
     "zakouma": {
       "title": "Zakouma National Park",
       "description": "Witness diverse wildlife including elephants, lions, and hundreds of bird species in their natural habitat.",
-      "learnMore": "Learn More"
+      "learnMore": "More about Zakouma"
     },
     "lakeChad": {
       "title": "Lake Chad",
-      "description": "Experience the unique ecosystem of one of Africa's largest freshwater bodies and its surrounding villages.",
-      "learnMore": "Learn More"
+      "description": "Experience the unique ecosystem of one of Africa’s largest freshwater bodies and its surrounding villages.",
+      "learnMore": "More about Lake Chad"
     },
     "culture": {
-      "title": "Rich Cultural Heritage",
-      "paragraph1": "Chad is home to over 200 ethnic groups, each with its own unique traditions, languages, and customs. From the nomadic Tubu people of the north to the Sara people of the south, Chad's cultural diversity is as vast as its landscape.",
+      "title": "Rich cultural heritage",
+      "paragraph1": "Chad is home to over 200 ethnic groups, each with its own unique traditions, languages, and customs. From the nomadic Tubu people of the north to the Sara people of the south, Chad’s cultural diversity is as vast as its landscape.",
       "paragraph2": "Experience traditional music, dance, crafts, and cuisine that have been preserved through generations, offering visitors a genuine glimpse into African cultural heritage."
     },
     "gallery": {
-      "dance": "Traditional Dance Performance",
+      "dance": "Traditional dance performance",
       "market": "Chebe powder for hair",
-      "gumArabic": "Traditional Gum Arabic Production"
-    }
+      "gumArabic": "Traditional gum arabic production"
+    },
+    "newTab": "(new tab)"
   },
   "roomNames": {
     "standard": "Standard Room",
@@ -728,19 +741,20 @@
   },
   "notFound": {
     "title": "Page not found",
-    "text": "This page does not exist or has moved.",
-    "home": "Back to the home page"
+    "text": "This page has moved or no longer exists.",
+    "home": "Go to the home page",
+    "rooms": "See our rooms"
   },
   "alt": {
-    "welcome": "Reception at Hotel Le Process, with a wooden map of Chad on the wall",
-    "building": "The Hotel Le Process building in N'Djamena",
-    "reception": "Reception at Hotel Le Process",
-    "deluxe": "Deluxe Room at Hotel Le Process",
-    "standard": "Standard Room at Hotel Le Process",
-    "exterior": "Hotel Le Process seen from outside",
-    "breakfast": "Breakfast served at Hotel Le Process",
-    "dining": "Dining room at Hotel Le Process",
-    "bar": "The bar at Hotel Le Process",
+    "welcome": "Reception at Hôtel Le Process, with a wooden map of Chad on the wall",
+    "building": "The Hôtel Le Process building in N’Djamena",
+    "reception": "Reception at Hôtel Le Process",
+    "deluxe": "Deluxe Room at Hôtel Le Process",
+    "standard": "Standard Room at Hôtel Le Process",
+    "exterior": "Hôtel Le Process seen from outside",
+    "breakfast": "Breakfast served at Hôtel Le Process",
+    "dining": "Dining room at Hôtel Le Process",
+    "bar": "The bar at Hôtel Le Process",
     "dessert": "Dessert plate from the restaurant",
     "table": "Table set in the hotel restaurant",
     "ennedi": "The Ennedi Massif in Chad",
@@ -771,16 +785,29 @@
     "yourInfo": "Your information",
     "edit": "Edit",
     "name": "Name",
-    "notGiven": "Not given",
     "payment": "Payment",
     "paymentText": "You pay when you arrive at the hotel, in cash or by credit or debit card.",
-    "total_one": "Estimated total, {{count}} night",
-    "total_other": "Estimated total, {{count}} nights",
-    "rate": "{{rate}} per night, before any taxes and fees",
+    "total_one": "Total, {{count}} night",
+    "total_other": "Total, {{count}} nights",
+    "rate": "{{rate}} per night. You pay on arrival.",
     "reference": "Booking reference",
     "beforeArrival": "Before you arrive",
     "times": "Check-in from 12:00 noon, check-out by 12:00 noon.",
     "bringId": "Bring a valid ID.",
     "question": "Any questions?"
+  },
+  "tooMany": {
+    "title": "One moment, please",
+    "text": "You have sent several messages in a row. Try again in a few minutes, or call us."
+  },
+  "photos": {
+    "count": "{{current}} of {{total}}"
+  },
+  "tabs": {
+    "details": "Your details | Hôtel Le Process",
+    "review": "Review your booking | Hôtel Le Process",
+    "confirmation": "Confirmation | Hôtel Le Process",
+    "notFound": "Page not found | Hôtel Le Process",
+    "tooMany": "One moment | Hôtel Le Process"
   }
 }

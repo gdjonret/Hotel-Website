@@ -1,0 +1,22 @@
+<% seo.titleKey = 'tabs.tooMany'; %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <%- include('../partials/head') %>
+  <%- include('../partials/stone-styles') %>
+</head>
+<body class="rooms-page">
+  <%- include('../partials/navbar') %>
+  <main id="main">
+    <header class="rooms-head rooms-head--alone">
+      <h1 data-i18n="tooMany.title">Un instant, s’il vous plaît</h1>
+      <p data-i18n="tooMany.text">Vous avez envoyé plusieurs messages de suite. Réessayez dans quelques minutes, ou appelez-nous.</p>
+      <div class="rb-actions">
+        <a href="tel:+23566425169" class="rb-button"><span data-i18n="bookNow.call">Appeler le</span> +235 66 42 51 69</a>
+      </div>
+    </header>
+  </main>
+  <%- include('../partials/footer') %>
+  <%- include('../partials/language-scripts') %>
+</body>
+</html>

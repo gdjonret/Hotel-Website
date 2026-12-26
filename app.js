@@ -128,7 +128,10 @@ const formLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,
   standardHeaders: 'draft-8',
-  legacyHeaders: false
+  legacyHeaders: false,
+  // Only messages sent count: guests on the hotel's Wi-Fi share one address
+  skip: req => req.method !== 'POST',
+  handler: (req, res) => res.status(429).render('pages/too-many')
 });
 app.use('/api', apiLimiter);
 app.use('/contact', formLimiter);

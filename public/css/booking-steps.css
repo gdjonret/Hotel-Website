@@ -1,11 +1,7 @@
 /* Booking steps after the room is chosen: details, review, confirmation.
    Colours, title, buttons and page width come from rooms.css */
-.rooms-page .rooms-head h1 {
-    font-size: 72px;
-}
-
 .rooms-head {
-    padding: 56px 10px 44px;
+    padding: 56px 0 44px;
 }
 
 .stay-steps {
@@ -55,7 +51,7 @@
 .rooms-page main h2 {
     margin: 0 0 20px;
     color: var(--ink);
-    font: 400 31px/1.2 var(--display);
+    font: 400 30px/1.2 var(--display);
 }
 
 .stay-panel a {
@@ -172,6 +168,10 @@
     font: 16px/1.5 var(--ui);
 }
 
+.stay-list div[hidden] {
+    display: none;
+}
+
 .stay-list dt {
     flex: none;
     max-width: 50%;
@@ -233,8 +233,35 @@
     color: inherit;
 }
 
-.rooms-page main .rooms-btn[aria-busy="true"] {
+/* Working: still dark and readable, with a turning ring */
+.rooms-page main :is(.rooms-btn, .rb-button)[aria-busy="true"]:disabled {
+    background: var(--ink-hover);
+    color: #fff;
+    opacity: 1;
     cursor: progress;
+}
+
+:is(.rooms-btn, .rb-button)[aria-busy="true"]::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    vertical-align: -3px;
+    animation: turning 0.8s linear infinite;
+}
+
+@keyframes turning {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.rooms-btn, .rb-button)[aria-busy="true"]::before {
+        animation-duration: 4s;
+    }
 }
 
 /* The stay */
@@ -263,7 +290,16 @@
 }
 
 #stayTotalLabel {
-    margin-top: 20px;
+    margin: 20px 0 4px;
+}
+
+#stayRate {
+    margin-top: 6px;
+}
+
+/* Hotel name and address, on paper only */
+.print-head {
+    display: none;
 }
 
 .stay-card__total {
@@ -275,10 +311,6 @@
 }
 
 @media (max-width: 860px) {
-    .rooms-page .rooms-head h1 {
-        font-size: 42px;
-    }
-
     .rooms-head {
         padding: 34px 0 28px;
     }
@@ -317,7 +349,7 @@
     }
 
     .rooms-page main h2 {
-        font-size: 27px;
+        font-size: 26px;
     }
 
     .stay-reference,
@@ -337,6 +369,18 @@
 
 /* Printed confirmation: one clean page */
 @media print {
+    .print-head {
+        display: grid;
+        margin-bottom: 18pt;
+        padding-bottom: 10pt;
+        border-bottom: 1px solid var(--ink);
+        font: 10.5pt/1.5 var(--ui);
+    }
+
+    .print-head strong {
+        font: 400 18pt/1.3 var(--display);
+    }
+
     .site-nav,
     .site-nav-spacer,
     .skip-link,
@@ -357,6 +401,7 @@
     }
 
     .rooms-head {
+        width: 100%;
         padding: 0 0 14pt;
     }
 

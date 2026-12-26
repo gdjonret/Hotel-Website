@@ -7,18 +7,6 @@
   let countriesLoaded = false;
   let isUpdating = false;
   
-  // Add CSS for smooth transitions (non-blocking)
-  const style = document.createElement('style');
-  style.textContent = `
-    html {
-      transition: opacity 0.15s ease-in-out;
-    }
-    html.i18n-updating {
-      opacity: 0.8;
-    }
-  `;
-  document.head.appendChild(style);
-  
   // Public pages have one address per language, which decides. Booking steps use the saved choice.
   function initialLanguage() {
     return window.pageLanguage || localStorage.getItem('language') || 'fr';
@@ -32,7 +20,7 @@
       fallbackLng: 'fr',
       debug: false,
       backend: {
-        loadPath: '/locales/{{lng}}/translation.json?v=20261230'
+        loadPath: '/locales/{{lng}}/translation.json?v=20270103'
       },
       // Performance settings
       load: 'languageOnly',
@@ -64,9 +52,6 @@
   function updateContent() {
     if (isUpdating) return;
     isUpdating = true;
-    
-    // Add subtle updating indicator
-    document.documentElement.classList.add('i18n-updating');
     
     // Use requestAnimationFrame for better performance
     requestAnimationFrame(() => {
@@ -138,8 +123,6 @@
       // Update language selector
       updateLanguageSelector();
       
-      // Remove updating indicator
-      document.documentElement.classList.remove('i18n-updating');
       isUpdating = false;
 
       // Let page scripts refresh the texts, dates and calendars they render themselves
@@ -165,7 +148,7 @@
     
     try {
       const lang = i18next.language;
-      const response = await fetch(`/locales/${lang}/countries.json?v=20261225`);
+      const response = await fetch(`/locales/${lang}/countries.json?v=20270103`);
       const countries = await response.json();
       
       // Add countries to i18next resources

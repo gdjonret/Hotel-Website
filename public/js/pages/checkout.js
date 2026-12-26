@@ -15,6 +15,7 @@
     if (!status) return;
     status.className = `checkout-status ${type ? `checkout-status--${type}` : ''}`;
     status.textContent = message;
+    window.linkPhone(status);
   }
 
   let statusKey = null;
@@ -55,7 +56,9 @@
       reviewSpecialRequests: guest.specialRequests
     };
     Object.entries(answers).forEach(([id, answer]) => {
-      document.getElementById(id).textContent = answer || window.t('bookingSteps.notGiven') || '—';
+      const cell = document.getElementById(id);
+      cell.textContent = answer || '';
+      cell.parentElement.hidden = !answer; // optional questions left empty
     });
   }
 
@@ -144,7 +147,7 @@
         }
 
         sessionStorage.setItem('confirmedBooking', JSON.stringify(result));
-        sessionStorage.setItem('confirmationSnapshot', JSON.stringify({ booking, guest, total }));
+        sessionStorage.setItem('confirmationSnapshot', JSON.stringify({ booking, guest, total, bookedAt: payload.createdAt }));
         sessionStorage.removeItem('bookingAttempt');
         window.location.assign('/confirmation');
       } catch (error) {

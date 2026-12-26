@@ -34,7 +34,8 @@ document.addEventListener('DOMContentLoaded', function () {
   ].find(isStay) || [window.defaultCheckIn, window.defaultCheckOut];
   const clampGuests = (value) => Math.min(maxGuests, Math.max(1, Number(value) || 1));
   let guests = clampGuests(param('adults') ?? stored.adults);
-  if (['checkIn', 'checkOut', 'adults', 'arrivalDate', 'departureDate'].some((name) => params.has(name))) {
+  const wantedRoom = params.get('room') || ''; // chosen on another page: it stays first
+  if (['checkIn', 'checkOut', 'adults', 'arrivalDate', 'departureDate', 'room'].some((name) => params.has(name))) {
     history.replaceState({}, '', location.pathname);
   }
 
@@ -51,7 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function showGuests() {
-    guestsText.textContent = window.t('bookNow.adultCount', { count: guests }) || `${guests} adulte${guests > 1 ? 's' : ''}`;
+    guestsText.setAttribute('data-i18n-count', guests);
+    guestsText.textContent = window.adultCount(guests);
     fewer.disabled = guests <= 1;
     more.disabled = guests >= maxGuests;
   }
@@ -80,27 +82,30 @@ document.addEventListener('DOMContentLoaded', function () {
       button.setAttribute('data-i18n', 'bookNow.checkRoom');
       button.textContent = window.t('bookNow.checkRoom') || 'Vérifier la disponibilité';
     });
+    const message = document.createElement('div');
+    message.className = 'rooms-notice rooms-notice--action';
+    message.innerHTML = `<p data-i18n="bookNow.checkFailed">Nous ne pouvons pas vérifier les disponibilités pour le moment.</p>
+      <div><button type="button" class="rooms-btn" data-retry data-i18n="bookNow.retry">Réessayer</button><a href="tel:+23566425169" class="rooms-btn rooms-btn--outline"><span data-i18n="bookNow.call">Appeler le</span> +235 66 42 51 69</a></div>`;
+    message.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = window.t(element.dataset.i18n) || element.textContent; });
+    intro.replaceChildren(message);
+  }
+
+  function showChecking() {
     const message = document.createElement('p');
-    message.className = 'rooms-notice';
-    message.setAttribute('data-i18n', 'bookNow.checkFailed');
-    message.textContent = window.t('bookNow.checkFailed') || 'Impossible de vérifier les disponibilités pour le moment. Réessayez ou appelez-nous.';
-    const introText = intro.querySelector('.rooms-intro');
-    if (introText) {
-      introText.setAttribute('data-i18n', 'bookNow.introAll');
-      introText.textContent = window.t('bookNow.introAll') || introText.textContent;
-    }
-    intro.querySelector('.rooms-notice')?.remove();
-    intro.prepend(message);
+    message.className = 'rooms-intro';
+    message.textContent = window.t('bookNow.checking') || '…';
+    intro.replaceChildren(message);
   }
 
   async function checkAvailability() {
     const current = ++request;
     results.setAttribute('aria-busy', 'true');
+    showChecking();
     window.saveBookingState({ checkIn, checkOut, adults: guests });
     window.trackEvent?.('Booking', 'Check Availability', `${checkIn} to ${checkOut}, ${guests} guests`);
     let answered = false;
     try {
-      const response = await fetch(`${window.bookingPage()}?${new URLSearchParams({ checkIn, checkOut, adults: guests })}`);
+      const response = await fetch(`${window.bookingPage()}?${new URLSearchParams({ checkIn, checkOut, adults: guests, ...(wantedRoom && { room: wantedRoom }) })}`);
       if (!response.ok) throw new Error(response.status);
       const page = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (current !== request) return; // the guest has changed the stay again
@@ -154,6 +159,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   fewer.addEventListener('click', () => changeGuests(-1, more));
   more.addEventListener('click', () => changeGuests(1, fewer));
+
+  // ----- Buttons in the messages above the rooms -----
+  intro.addEventListener('click', (e) => {
+    if (e.target.closest('[data-retry]')) checkAvailability();
+    if (e.target.closest('[data-change-dates]')) document.getElementById('checkinField').click();
+  });
 
   // ----- Room cards (replaced after each check, so listen on their container) -----
   results.addEventListener('click', (e) => {

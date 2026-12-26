@@ -11,14 +11,15 @@
 
         <% if (!isBooking) { %>
         <ul class="site-nav__links">
+            <li><a href="/BookNow" <%- navPath.startsWith('/chambres/') ? 'aria-current="page"' : '' %> data-i18n="nav.rooms">Chambres</a></li>
             <li><a href="/restaurant-bar" <%- current('/restaurant-bar') %> data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
             <li><a href="/contact" <%- current('/contact') %> data-i18n="nav.contact">Contact</a></li>
         </ul>
         <% } %>
 
-        <a class="site-nav__phone" href="tel:+23566425169" data-i18n="[aria-label]a11y.callHotel" aria-label="Appeler l'hôtel au +235 66 42 51 69">
+        <a class="site-nav__phone" href="tel:+23566425169" data-i18n="[aria-label]a11y.callHotel" aria-label="Appeler l’hôtel au +235 66 42 51 69">
             <i class="fas fa-phone" aria-hidden="true"></i>
-            <% if (isBooking) { %><span class="site-nav__help" data-i18n="nav.help">Besoin d'aide ?</span><% } %>
+            <% if (isBooking) { %><span class="site-nav__help" data-i18n="nav.help">Besoin d’aide ?</span><% } %>
             <span class="site-nav__number">+235 66 42 51 69</span>
         </a>
 
@@ -43,12 +44,13 @@
     <% if (!isBooking) { %>
     <div class="site-nav__menu" id="navMenu" hidden>
         <ul>
+            <li><a href="/BookNow" <%- navPath.startsWith('/chambres/') ? 'aria-current="page"' : '' %> data-i18n="nav.rooms">Chambres</a></li>
             <li><a href="/restaurant-bar" <%- current('/restaurant-bar') %> data-i18n="nav.restaurantBar">Restaurant &amp; Bar</a></li>
             <li><a href="/contact" <%- current('/contact') %> data-i18n="nav.contact">Contact</a></li>
         </ul>
         <div class="site-nav__actions">
             <a href="tel:+23566425169"><i class="fas fa-phone" aria-hidden="true"></i> <span data-i18n="nav.call">Appeler</span></a>
-            <a href="https://www.google.com/maps?cid=6914170669896923757" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-i18n="nav.directions">Itinéraire</span></a>
+            <a href="https://www.google.com/maps?cid=6914170669896923757" target="_blank" rel="noopener"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-i18n="nav.maps">Itinéraire</span></a>
         </div>
         <div class="site-nav__menu-lang">
             <span data-i18n="nav.language">Langue</span>

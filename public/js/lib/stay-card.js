@@ -21,13 +21,13 @@
     // French until the translations arrive
     const plural = (count, word) => `${count} ${word}${count > 1 ? 's' : ''}`;
     const guests = Number(booking.guests);
-    set('stayGuests', window.t('bookNow.adultCount', { count: guests }) || plural(guests, 'adulte'));
-    set('stayTotalLabel', window.t('bookingSteps.total', { count: nights }) || `Total estimé, ${plural(nights, 'nuit')}`);
+    set('stayGuests', window.adultCount(guests));
+    set('stayTotalLabel', window.t('bookingSteps.total', { count: nights }) || `Total, ${plural(nights, 'nuit')}`);
     set('stayTotal', money(total ?? Number(booking.price) * nights));
-    set('stayRate', window.t('bookingSteps.rate', { rate: money(booking.price) }) || `${money(booking.price)} par nuit, hors taxes et frais éventuels`);
+    set('stayRate', window.t('bookingSteps.rate', { rate: money(booking.price) }) || `${money(booking.price)} par nuit. Vous payez à l’arrivée.`);
 
     const photo = document.getElementById('stayPhoto');
-    const usual = /deluxe/i.test(booking.roomType) ? '/images/rooms/Deluxe/room.jpg' : '/images/rooms/Standard/room1.jpg';
+    const usual = /deluxe/i.test(booking.roomType) ? '/images/rooms/Deluxe/room3.jpg' : '/images/rooms/Standard/room3.jpg';
     if (!photo.src) {
       photo.onerror = () => { photo.onerror = null; photo.src = usual; };
       photo.src = /^(\/[^/]|https:\/\/)/.test(booking.photo || '') ? booking.photo : usual;

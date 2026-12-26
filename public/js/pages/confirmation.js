@@ -17,8 +17,9 @@
       return;
     }
 
-    const { booking, guest, total } = snapshot;
+    const { booking, guest, total, bookedAt } = snapshot;
     const render = () => {
+      if (bookedAt) setText('bookedOn', new Intl.DateTimeFormat(document.documentElement.lang || 'fr', { dateStyle: 'long' }).format(new Date(bookedAt)));
       setText('bookingReference', confirmed.bookingReference || confirmed.confirmationNumber || confirmed.id || '—');
       window.showStayCard({
         ...booking,

@@ -1,18 +1,23 @@
+<% seo.titleKey = 'tabs.notFound'; %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <%- include('../partials/head') %>
+  <%- include('../partials/stone-styles') %>
 </head>
-<body>
+<body class="rooms-page">
   <%- include('../partials/navbar') %>
-  <main id="main" class="container py-5 text-center">
-    <h1 data-i18n="notFound.title">Page introuvable</h1>
-    <p data-i18n="notFound.text">La page demandée n’existe pas ou a été déplacée.</p>
-    <p><a href="/" data-i18n="notFound.home">Retour à l’accueil</a> · <a href="/BookNow" data-i18n="nav.bookNow">Réserver</a> · <a href="/contact" data-i18n="nav.contact">Contact</a></p>
+  <main id="main">
+    <header class="rooms-head rooms-head--alone">
+      <h1 data-i18n="notFound.title">Page introuvable</h1>
+      <p data-i18n="notFound.text">Cette page a changé d’adresse ou n’existe plus.</p>
+      <div class="rb-actions">
+        <a href="/" class="rb-button" data-i18n="notFound.home">Aller à l’accueil</a>
+        <a href="/BookNow" class="rb-button rb-button--outline" data-i18n="notFound.rooms">Voir nos chambres</a>
+      </div>
+    </header>
   </main>
   <%- include('../partials/footer') %>
-  <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-  <script src="/js/i18n-client.js?v=20261230"></script>
+  <%- include('../partials/language-scripts') %>
 </body>
 </html>

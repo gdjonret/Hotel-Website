@@ -118,10 +118,10 @@ test('booking page only lets guests book rooms that are free for their dates', a
   assert.equal(page.match(/disabled data-i18n="bookNow.unavailable"/g).length, 1);
   assert.match(page, /data-checked-for="2030-01-04\|2030-01-07\|1"/);
 
-  assert.match(await load(5), /bookNow\.guestLimit/);
+  assert.match(await load(5), /il vous faut 3 chambres/);
 
   free = [];
-  assert.match(await load(1), /bookNow\.introNone/);
+  assert.match(await load(1), /Aucune chambre libre du 4 au 7 janvier/);
 
   free = null; // availability unknown: nothing can be booked
   const unknown = await load(1);
@@ -164,9 +164,9 @@ test('booking steps keep the elements their scripts fill, in both languages', as
 });
 
 test('booking bar gets the lowest price and guest limit, and copes without them', async (t) => {
-  const get = t.mock.method(axios, 'get', async () => ({ data: [{ baseRate: 25000, capacity: 2 }, { baseRate: 20000, capacity: 3 }] }));
+  const get = t.mock.method(axios, 'get', async () => ({ data: [{ name: 'Deluxe Room', baseRate: 25000, capacity: 2 }, { name: 'STANDARD SINGLE ', baseRate: 20000, capacity: 3 }] }));
   const response = await request(app).get('/api/stay-options').expect(200);
-  assert.deepEqual(response.body, { maxGuests: 3, fromRate: 20000 });
+  assert.deepEqual(response.body, { maxGuests: 3, fromRate: 20000, rates: { standard: 20000, deluxe: 25000 } });
   get.mock.mockImplementation(async () => { throw new Error('down'); });
   await request(app).get('/api/stay-options').expect(503);
 });
@@ -283,8 +283,42 @@ test('the hotel shows 4 stars and never offers airport transfers', async (t) => 
       const { text } = await request(app).get(address).expect(200);
       const own = text.replace(/<p data-i18n="testimonials\.[^>]*>[^<]*/g, ''); // guests' own words stay
       for (const [sentence] of own.matchAll(/[^.<>"]*transfer[^.<>"]*/gi)) {
-        assert.match(plain(sentence), /n'organise pas|does not arrange|Proposez-vous|Do you offer/, `${address}: ${sentence}`);
+        assert.match(plain(sentence), /n’organise pas|does not arrange|Proposez-vous|Do you offer/, `${address}: ${sentence}`);
       }
     }
+  }
+});
+
+test('the contact form refuses only spam and keeps what the guest typed', async (t) => {
+  const post = t.mock.method(axios, 'post', async () => ({ data: {} }));
+  const send = async (message, address = '/contact') => (await request(app).post(address).type('form').send({ name: 'Claire <b>', email: 'claire@example.test', subject: 'Réserver une chambre', message })).text;
+  for (const message of ['Bonjour Monsieur, à quelle heure est le petit-déjeuner ?', 'Can I pay in EUR or USD please?']) {
+    assert.match(await send(message), /Message envoyé/);
+  }
+  assert.equal(post.mock.callCount(), 2);
+  assert.match(await send('Hello there, all good', '/en/contact'), /Thank you, Claire &lt;b&gt;\. We’ll reply to claire@example\.test/);
+  const refused = await send('You are a <winner> today');
+  assert.match(refused, /You are a &lt;winner&gt; today<\/textarea>/);
+  assert.match(refused, /value="Claire &lt;b&gt;"/);
+  assert.equal(post.mock.callCount(), 3);
+  // The page keeps its own copy of the rules: it must not refuse more than the server
+  assert.doesNotMatch(refused, /USD\|EUR/);
+});
+
+test('looking at the contact page is never limited, sending many messages is', async () => {
+  for (let i = 0; i < 25; i++) await request(app).get('/contact').set('X-Forwarded-For', '203.0.113.9').expect(200);
+  let last;
+  for (let i = 0; i < 21; i++) last = await request(app).post('/en/contact').set('X-Forwarded-For', '203.0.113.9').type('form').send({});
+  assert.equal(last.status, 429);
+  assert.match(last.text, /One moment, please/);
+});
+
+test('the chosen room comes first and prices never mention taxes', async (t) => {
+  t.mock.method(axios, 'get', async () => ({ data: roomList }));
+  const { text } = await request(app).get('/en/BookNow?room=standard').expect(200);
+  assert.ok(text.indexOf('data-label="Chambre Standard"') < text.indexOf('data-label="Chambre Deluxe"'));
+  assert.match(text, /25,000 FCFA/);
+  for (const page of publicPages) for (const address of [page.fr, page.en]) {
+    assert.doesNotMatch((await request(app).get(address)).text, /\btax(e|es)?\b/i, address);
   }
 });

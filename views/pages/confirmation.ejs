@@ -1,18 +1,24 @@
+<% seo.titleKey = 'tabs.confirmation'; %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <%- include("../partials/head") %>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="/css/rooms.css?v=20261229">
-    <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
+    <link rel="stylesheet" href="/css/rooms.css?v=20270103">
+    <link rel="stylesheet" href="/css/booking-steps.css?v=20270103">
 </head>
 <body class="rooms-page">
     <%- include("../partials/navbar.ejs") %>
 
     <main>
+        <div class="print-head">
+            <strong>Hôtel Le Process</strong>
+            <span data-i18n="confirmation.addressValue">Quartier Dembé, BP 4553, N’Djamena, Tchad</span>
+            <span>+235 66 42 51 69 · +235 68 10 07 96 · hotelleprocess@gmail.com</span>
+            <span><span data-i18n="confirmation.bookedOn">Réservé le</span> <span id="bookedOn"></span></span>
+        </div>
         <header class="rooms-head">
             <h1 data-i18n="confirmation.title">Réservation confirmée</h1>
-            <p data-i18n="confirmation.subtitle">Merci d'avoir choisi l'Hôtel Le Process</p>
+            <p data-i18n="confirmation.subtitle">Merci d’avoir choisi l’Hôtel Le Process</p>
             <%- include("../partials/stay-steps.ejs", { step: 3 }) %>
         </header>
 
@@ -28,20 +34,20 @@
                         <div><dt data-i18n="bookingSteps.name">Nom</dt><dd id="guestName">—</dd></div>
                         <div><dt data-i18n="guestDetails.email">Adresse e-mail</dt><dd id="guestEmail">—</dd></div>
                         <div><dt data-i18n="guestDetails.phone">Numéro de téléphone</dt><dd id="guestPhone">—</dd></div>
-                        <div><dt data-i18n="bookingSteps.payment">Paiement</dt><dd data-i18n="confirmation.payOnArrival">Paiement à l'arrivée</dd></div>
+                        <div><dt data-i18n="bookingSteps.payment">Paiement</dt><dd data-i18n="confirmation.payOnArrival">Paiement à l’arrivée</dd></div>
                     </dl>
                 </section>
                 <section>
                     <h2 data-i18n="bookingSteps.beforeArrival">Avant votre arrivée</h2>
                     <ul class="stay-tips">
                         <li data-i18n="bookingSteps.times">Arrivée à partir de 12h00, départ à 12h00 (midi).</li>
-                        <li data-i18n="bookingSteps.bringId">Apportez une pièce d'identité valide.</li>
-                        <li data-i18n="confirmation.addressValue">Quartier Dembé, BP 4553, N'Djamena, Tchad</li>
+                        <li data-i18n="bookingSteps.bringId">Apportez une pièce d’identité valide.</li>
+                        <li data-i18n="confirmation.addressValue">Quartier Dembé, BP 4553, N’Djamena, Tchad</li>
                         <li><span data-i18n="bookingSteps.question">Une question ?</span> <a href="tel:+23566425169">+235 66 42 51 69</a>, <a href="tel:+23568100796">+235 68 10 07 96</a>, <a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a></li>
                     </ul>
                 </section>
                 <div class="stay-actions">
-                    <a href="/" id="returnHome" data-i18n="confirmation.returnHome">Retour à l'accueil</a>
+                    <a href="/" id="returnHome" data-i18n="confirmation.returnHome">Retour à l’accueil</a>
                     <button type="button" class="rooms-btn" id="printConfirmation" data-i18n="confirmation.print">Imprimer la confirmation</button>
                 </div>
             </div>
@@ -51,13 +57,13 @@
 
     <%- include("../partials/footer.ejs") %>
 
-    <script src="/js/lib/utils.js?v=20261230"></script>
-    <script src="/js/lib/booking.js?v=20261225"></script>
-    <script src="/js/lib/stay-card.js?v=20261230"></script>
-    <script src="/js/pages/confirmation.js?v=20261230"></script>
+    <script src="/js/lib/utils.js?v=20270103"></script>
+    <script src="/js/lib/booking.js?v=20270103"></script>
+    <script src="/js/lib/stay-card.js?v=20270103"></script>
+    <script src="/js/pages/confirmation.js?v=20270103"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20261230"></script>
+    <script src="/js/i18n-client.js?v=20270103"></script>
 </body>
 </html>

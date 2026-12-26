@@ -44,7 +44,7 @@ p {
 /* ===== Button Enhancements ===== */
 button, .btn, a.btn {
     font-family: var(--font-primary);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.02em;
     transition: all var(--transition-base);
     position: relative;

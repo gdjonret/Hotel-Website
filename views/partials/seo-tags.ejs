@@ -1,4 +1,4 @@
-<title><%= seo.title %></title>
+<title<% if (seo.titleKey) { %> data-i18n="<%= seo.titleKey %>"<% } %>><%= seo.titleKey ? tr(seo.titleKey) : seo.title %></title>
 <% if (seo.description) { %><meta name="description" content="<%= seo.description %>">
 <% } %><meta name="robots" content="<%= seo.robots %>">
 <% if (addresses) { %>
@@ -30,4 +30,4 @@
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500&display=swap">

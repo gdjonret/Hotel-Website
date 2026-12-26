@@ -1,9 +1,23 @@
+<%
+  // This page has its own address in each language, so sentences with the guest's own words are written here
+  const typed = locals.values || {};
+  const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const withPhone = (text) => escape(text).replace('+235 66 42 51 69', '<a href="tel:+23566425169">$&</a>');
+  const isTable = typed.subject === 'Réserver une table au restaurant';
+  const subjects = [
+    ['Réserver une chambre', 'subjectRoom'],
+    ['Réserver une table au restaurant', 'subjectTable'],
+    ['Demande de groupe ou d’évènement', 'subjectGroup'],
+    ['Commentaires / suggestions', 'subjectFeedback'],
+    ['Question ou information générale', 'subjectGeneral']
+  ];
+%>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <%- include("../partials/head") %>
   <%- include("../partials/stone-styles") %>
-  <link rel="stylesheet" href="/css/booking-steps.css?v=20261230">
+  <link rel="stylesheet" href="/css/booking-steps.css?v=20270103">
   <script async src="https://www.google.com/recaptcha/api.js?render=<%= process.env.RECAPTCHA_SITE_KEY || '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI' %>"></script>
 </head>
 <body class="rooms-page">
@@ -16,21 +30,22 @@
     </header>
 
     <div class="contact-page">
-      <% if (typeof error !== 'undefined' && error) { %>
-      <p class="contact-message contact-message--error" role="alert"<% if (typeof errorKey !== 'undefined' && errorKey) { %> data-i18n="<%= errorKey %>"<% } %>><%= error %></p>
-      <% } %>
-      <% if (typeof submitted !== 'undefined' && submitted) { %>
-      <p class="contact-message" role="status" data-i18n="contact.successMessage">Merci ! Notre équipe vous répondra très prochainement.</p>
-      <% } %>
-
       <ul class="contact-ways">
         <li><span data-i18n="contact.callLabel">Appeler</span><a href="tel:+23566425169">+235 66 42 51 69</a><a href="tel:+23568100796">+235 68 10 07 96</a></li>
         <li><span data-i18n="contact.writeLabel">Écrire</span><a href="mailto:hotelleprocess@gmail.com">hotelleprocess@gmail.com</a></li>
-        <li><span data-i18n="contact.visitLabel">Nous rendre visite</span>Quartier Dembé · BP 4553, N'Djamena</li>
+        <li><span data-i18n="contact.visitLabel">Nous rendre visite</span><p>Quartier Dembé · BP 4553, N’Djamena</p></li>
       </ul>
 
       <div class="contact-columns">
-        <form action="/contact" method="POST" class="contact-card" id="contactForm">
+        <form action="/contact#contactForm" method="POST" class="contact-card" id="contactForm" novalidate>
+          <% if (locals.errorKey) { %>
+          <p class="contact-message contact-message--error" role="alert"><%- withPhone(tr(errorKey)) %></p>
+          <% } else if (locals.sentTo) { %>
+          <div class="contact-message contact-message--sent" role="status">
+            <strong data-i18n="contact.sentTitle">Message envoyé</strong>
+            <p><%= tr('contact.sentText').replace('{{name}}', () => sentTo.name).replace('{{email}}', () => sentTo.email) %></p>
+          </div>
+          <% } %>
           <h2 data-i18n="contact.formTitle">Envoyez-nous un message</h2>
           <!-- Honeypot field for bot detection (hidden from users) -->
               <input type="text" name="website" id="website" style="position: absolute; left: -9999px; width: 1px; height: 1px;" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -39,31 +54,30 @@
           <div class="stay-fields">
             <div class="stay-field">
               <label for="name" data-i18n="contact.form.nameLabel">Nom complet</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="255" value="<%= typed.name %>" required>
             </div>
             <div class="stay-field">
               <label for="email" data-i18n="contact.form.emailLabel">Adresse e-mail</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
+              <input type="email" id="email" name="email" autocomplete="email" value="<%= typed.email %>" required>
             </div>
             <div class="stay-field stay-field--wide">
               <label for="subject" data-i18n="contact.form.subjectLabel">Objet</label>
               <select id="subject" name="subject" required>
-                  <option value="" disabled selected data-i18n="contact.form.subjectPlaceholder">Choisissez un objet</option>
-                  <option value="Réserver une chambre" data-i18n="contact.form.subjectRoom">Réserver une chambre</option>
-                  <option value="Réserver une table au restaurant" data-i18n="contact.form.subjectTable">Réserver une table au restaurant</option>
-                  <option value="Demande de groupe ou d’évènement" data-i18n="contact.form.subjectGroup">Demande de groupe ou d’évènement</option>
-                  <option value="Commentaires / suggestions" data-i18n="contact.form.subjectFeedback">Commentaires / suggestions</option>
-                  <option value="Question ou information générale" data-i18n="contact.form.subjectGeneral">Question ou information générale</option>
+                  <option value="" disabled<%= typed.subject ? '' : ' selected' %> data-i18n="contact.form.subjectPlaceholder">Choisissez un objet</option>
+                  <% subjects.forEach(([subject, key]) => { %>
+                  <option value="<%= subject %>"<%= typed.subject === subject ? ' selected' : '' %> data-i18n="contact.form.<%= key %>"><%= subject %></option>
+                  <% }) %>
                 </select>
             </div>
             <div class="stay-field stay-field--wide">
               <label for="message" data-i18n="contact.form.messageLabel">Message</label>
-              <textarea id="message" name="message" rows="5" data-i18n="contact.form.messagePlaceholder" placeholder="Votre message..." required minlength="10" maxlength="5000"></textarea>
-              <p class="stay-note" data-i18n="contact.form.messageHelp">Minimum 10 caractères, maximum 5000 caractères</p>
+              <textarea id="message" name="message" rows="5" data-i18n="contact.form.<%= isTable ? 'tableHint' : 'messagePlaceholder' %>" placeholder="<%= isTable ? 'Jour, heure et nombre de personnes' : 'Votre message…' %>" maxlength="5000" required><%= typed.message %></textarea>
             </div>
           </div>
           <p class="stay-note contact-privacy"><span data-i18n="privacy.formNote">Vos informations servent uniquement à traiter votre demande.</span> <a href="/privacy" target="_blank" rel="noopener" data-i18n="footer.privacy">Confidentialité</a></p>
           <button type="submit" class="rb-button" data-i18n="contact.form.submit">Envoyer</button>
+          <%# Google asks for this sentence where its badge is hidden %>
+          <p class="stay-note contact-captcha"><span data-i18n="contact.captcha">Protégé par reCAPTCHA. Google :</span> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" data-i18n="contact.captchaPrivacy">règles de confidentialité</a> <span data-i18n="contact.captchaAnd">et</span> <a href="https://policies.google.com/terms" target="_blank" rel="noopener" data-i18n="contact.captchaTerms">conditions d’utilisation</a><%= lang === 'en' ? ' apply.' : '.' %></p>
         </form>
 
         <div class="contact-map">
@@ -72,7 +86,7 @@
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
-              data-i18n="[title]contact.mapTitle" title="Carte : Hôtel Le Process à N'Djamena"></iframe>
+              data-i18n="[title]contact.mapTitle" title="Carte : Hôtel Le Process à N’Djamena"></iframe>
           <a href="https://www.google.com/maps?ll=12.106375,15.095325&z=17&t=m&hl=en-US&gl=US&mapclient=embed&cid=6914170669896923757" target="_blank" rel="noopener" class="rb-button rb-button--outline" data-i18n="contact.directions">Voir l’itinéraire</a>
         </div>
       </div>
@@ -90,113 +104,89 @@
     // Initialize reCAPTCHA v3
     const recaptchaSiteKey = '<%= process.env.RECAPTCHA_SITE_KEY || "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" %>';
     
-    // Contact form validation with spam protection
-    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    const form = document.getElementById('contactForm');
+    const button = form.querySelector('button[type="submit"]');
+    const fields = ['name', 'email', 'subject', 'message'].map(function (id) { return document.getElementById(id); });
+
+    // "Reserve a table" needs a day, a time and a number of guests
+    form.elements.subject.addEventListener('change', function () {
+      const key = this.selectedIndex === 2 ? 'contact.form.tableHint' : 'contact.form.messagePlaceholder';
+      form.elements.message.setAttribute('data-i18n', key);
+      form.elements.message.placeholder = i18next.t(key);
+    });
+
+    function errorKey(field) {
+      const value = field.value.trim();
+      if (field.id === 'name') return !value ? 'nameRequired' : value.length > 255 ? 'nameLong' : null;
+      if (field.id === 'email') return !value ? 'emailRequired' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? 'emailInvalid' : null;
+      if (field.id === 'subject') return value ? null : 'subjectRequired';
+      return value.length < 10 ? 'messageShort' : value.length > 5000 ? 'messageLong' : null;
+    }
+
+    function showFieldError(field, key) {
+      const id = field.id + 'Error';
+      document.getElementById(id)?.remove();
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      if (!key) return;
+      const text = document.createElement('p');
+      text.id = id;
+      text.className = 'stay-field__error';
+      text.setAttribute('data-i18n', 'contact.errors.' + key);
+      text.textContent = i18next.t('contact.errors.' + key);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+      field.after(text);
+    }
+
+    // Drop a field's error as soon as the guest corrects it
+    form.addEventListener('input', function (e) {
+      if (e.target.hasAttribute('aria-invalid') && !errorKey(e.target)) showFieldError(e.target, null);
+    });
+
+    function setSending(sending) {
+      const key = sending ? 'contact.form.sending' : 'contact.form.submit';
+      button.disabled = sending;
+      button.toggleAttribute('aria-busy', sending);
+      button.setAttribute('data-i18n', key);
+      button.textContent = i18next.t(key);
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) setSending(false); });
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      
-      // Check honeypot field
-      const honeypot = document.getElementById('website').value;
-      if (honeypot) {
-        // Bot detected - silently fail
-        console.log('Spam detected: honeypot filled');
-        showError('contact.errors.generic');
-        return false;
+      form.querySelector('.contact-message')?.remove();
+
+      fields.forEach(function (field) { showFieldError(field, errorKey(field)); });
+      const firstError = form.querySelector('[aria-invalid]');
+      if (firstError) {
+        firstError.focus({ preventScroll: true });
+        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
       }
-      
-      // Check form submission speed (bots submit too fast)
-      const submissionTime = Date.now();
-      const timeDiff = (submissionTime - formLoadTime) / 1000; // in seconds
-      if (timeDiff < 3) {
-        // Submitted too fast (less than 3 seconds)
-        console.log('Spam detected: too fast submission');
-        showError('contact.errors.tooFast');
-        return false;
-      }
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const subject = document.getElementById('subject').value;
-      const message = document.getElementById('message').value.trim();
-      
-      // Clear previous errors
-      const existingError = document.querySelector('.form-error');
-      if (existingError) {
-        existingError.remove();
-      }
-      
-      // Validation
-      if (name.length === 0) {
-        showError('contact.errors.nameRequired');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (name.length > 255) {
-        showError('contact.errors.nameLong');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (email.length === 0) {
-        showError('contact.errors.emailRequired');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (!isValidEmail(email)) {
-        showError('contact.errors.emailInvalid');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (subject === '') {
-        showError('contact.errors.subjectRequired');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (message.length < 10) {
-        showError('contact.errors.messageShort');
-        e.preventDefault();
-        return false;
-      }
-      
-      if (message.length > 5000) {
-        showError('contact.errors.messageLong');
-        return false;
-      }
-      
-      // Check for suspicious patterns in message
-      if (containsSpamPatterns(message)) {
-        showError('contact.errors.suspicious');
-        return false;
-      }
-      
-      // Get reCAPTCHA token
+
+      // Bots fill the hidden field, or send within three seconds
+      if (document.getElementById('website').value) return showError('contact.errors.generic');
+      if (Date.now() - formLoadTime < 3000) return showError('contact.errors.tooFast');
+      if (containsSpamPatterns(form.elements.message.value)) return showError('contact.errors.suspicious');
+
+      setSending(true);
       try {
-        const token = await grecaptcha.execute(recaptchaSiteKey, { action: 'contact' });
-        document.getElementById('recaptchaToken').value = token;
-        
-        // Submit the form
-        this.submit();
+        document.getElementById('recaptchaToken').value = await grecaptcha.execute(recaptchaSiteKey, { action: 'contact' });
+        form.submit();
       } catch (error) {
         console.error('reCAPTCHA error:', error);
+        setSending(false);
         showError('contact.errors.verification');
-        return false;
       }
     });
-    
-    function isValidEmail(email) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return emailRegex.test(email);
-    }
-    
+
+    // Keep these rules the same as in src/routes/pages.js
     function containsSpamPatterns(text) {
       const spamPatterns = [
-        /\b(viagra|cialis|casino|poker|lottery|winner|prize|claim|click here|buy now)\b/i,
-        /https?:\/\/[^\s]+\.[a-z]{2,}/gi, // Multiple URLs
+        /\b(viagra|cialis|casino|poker|lottery|winner|prize)\b/i,
         /(.)\1{10,}/, // Repeated characters
-        /[A-Z]{20,}/, // Too many uppercase letters
-        /\$\d+|\d+\$|USD|EUR|GBP/i // Money spam
+        /[A-Z]{30,}/ // Too many uppercase letters
       ];
       
       // Check for multiple URLs (more than 2 is suspicious)
@@ -210,17 +200,19 @@
     }
     
     function showError(key) {
-      const errorDiv = document.createElement('div');
-      errorDiv.className = 'form-error contact-message contact-message--error';
-      errorDiv.setAttribute('role', 'alert');
-      errorDiv.setAttribute('data-i18n', key);
-      errorDiv.textContent = i18next.t(key);
-      
-      const form = document.getElementById('contactForm');
-      form.insertBefore(errorDiv, form.firstChild);
-      
-      // Scroll to error
-      errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const box = document.createElement('p');
+      box.className = 'contact-message contact-message--error';
+      box.setAttribute('role', 'alert');
+      const [before, after] = i18next.t(key).split('+235 66 42 51 69');
+      box.append(before);
+      if (after !== undefined) {
+        const link = document.createElement('a');
+        link.href = 'tel:+23566425169';
+        link.textContent = '+235 66 42 51 69';
+        box.append(link, after);
+      }
+      form.prepend(box);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   </script>
 </body>
