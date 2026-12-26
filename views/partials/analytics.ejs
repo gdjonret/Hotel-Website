@@ -26,6 +26,8 @@
       });
     });
     
+    if (document.querySelector('.contact-message--sent')) gtag('event', 'contact_sent');
+
     // Track phone number clicks
     const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
     phoneLinks.forEach(link => {

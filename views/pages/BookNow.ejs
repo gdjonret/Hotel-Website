@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <%- include("../partials/head") %>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+    <%
+      // Rooms and today's prices for search engines
+      const pageData = roomTypes.flatMap(type => {
+        const kind = ['standard', 'deluxe'].find(word => String(type.name).toLowerCase().includes(word));
+        if (!kind) return [];
+        const page = siteUrl + (lang === 'en' ? '/en/rooms/' : '/chambres/') + kind;
+        return [structured.room({ site: siteUrl, kind, url: page, name: `${tr(`roomNames.${kind}`)} – Hôtel Le Process`, description: tr(`bookNow.${kind}Description`), photos: [`/images/rooms/${kind === 'deluxe' ? 'Deluxe/room' : 'Standard/room2'}.jpg`], amenities: [], price: Number(type.baseRate) || null, capacity: Number(type.capacity) || 2 })];
+      });
+    %>
+    <%- include("../partials/head", { pageData }) %>
+    <link rel="stylesheet" href="/css/flatpickr-base.css?v=20270105">
     <link rel="stylesheet" href="/css/flatpickr.css?v=20270103">
     <link rel="stylesheet" href="/css/rooms.css?v=20270103">
 </head>
@@ -118,8 +127,8 @@
                     if (!photos.length) photos = fallbackPhotos[kind || 'standard'];
                 %>
                     <article class="stay-room" data-room-id="<%= room.id %>" data-label="<%= label %>" data-price="<%= Number(room.baseRate) %>">
-                        <div class="stay-room__photos" data-images="<%= JSON.stringify(photos) %>">
-                            <img src="<%= photos[0] %>" alt="<%= label %>"<% if (kind) { %> data-i18n="[alt]roomNames.<%= kind %>"<% } %> onerror="this.onerror=null;this.src='/images/rooms/Standard/room2.jpg'">
+                        <div class="stay-room__photos" data-images="<%= JSON.stringify(photos) %>" data-copies="<%= JSON.stringify(photos.map(copies)) %>">
+                            <img <%- picture(photos[0], '(max-width: 860px) 100vw, 540px') %> alt="<%= label %>"<% if (kind) { %> data-i18n="[alt]roomNames.<%= kind %>"<% } %> onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/images/rooms/Standard/room2.jpg'">
                             <% if (photos.length > 1) { %>
                             <div class="stay-room__nav">
                                 <button type="button" data-photo="-1" data-i18n="[aria-label]a11y.previousSlide" aria-label="Photo précédente"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
@@ -172,10 +181,10 @@
         window.defaultCheckIn = '<%= defaultCheckIn %>';
         window.defaultCheckOut = '<%= defaultCheckOut %>';
     </script>
-    <script src="/js/pages/bookNow.js?v=20270103"></script>
+    <script src="/js/pages/bookNow.js?v=20270105"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/i18next@23.11.5/i18next.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/i18next-http-backend@2.5.2/i18nextHttpBackend.min.js"></script>
-    <script src="/js/i18n-client.js?v=20270104"></script>
+    <script src="/js/i18n-client.js?v=20270105"></script>
 </body>
 </html>

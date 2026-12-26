@@ -2,8 +2,8 @@
 // Titles stay under about 60 characters and descriptions under about 155, so Google shows them whole.
 module.exports = [
   { fr: '/', en: '/en', text: {
-    fr: ["Hôtel Le Process | Hôtel 4 étoiles à N'Djamena, Tchad", "Hôtel 4 étoiles à N'Djamena, quartier Dembé : chambres climatisées dès 20 000 FCFA la nuit, Wi-Fi gratuit, restaurant et réception 24h/24. Réservez en direct."],
-    en: ["Hôtel Le Process | 4-star hotel in N'Djamena, Chad", "4-star hotel in N'Djamena, Dembé district: air-conditioned rooms from 20,000 FCFA a night, free Wi-Fi, restaurant and 24-hour reception. Book direct."] } },
+    fr: ["Hôtel 4 étoiles à N'Djamena, Tchad | Hôtel Le Process", "Chambres climatisées à N'Djamena dès 20 000 FCFA la nuit : Wi-Fi gratuit, restaurant, réception 24h/24. Réservez en ligne, payez à l'arrivée."],
+    en: ["4-star hotel in N'Djamena, Chad | Hôtel Le Process", "Air-conditioned rooms in N'Djamena from 20,000 FCFA a night, with free Wi-Fi, a restaurant and 24-hour reception. Book online, pay on arrival."] } },
   { fr: '/BookNow', en: '/en/BookNow', text: {
     fr: ["Réserver une chambre à N'Djamena | Hôtel Le Process", "Choisissez vos dates et réservez votre chambre à l'Hôtel Le Process, à N'Djamena. Prix affichés, paiement à l'arrivée."],
     en: ["Book a room in N'Djamena | Hôtel Le Process", "Choose your dates and book your room at Hôtel Le Process in N'Djamena. Prices shown, pay on arrival."] } },
@@ -23,8 +23,8 @@ module.exports = [
     fr: ["Questions fréquentes | Hôtel Le Process, N'Djamena", "Prix, heure d'arrivée, paiement, Wi-Fi, restaurant, groupes : les réponses avant votre séjour à l'Hôtel Le Process à N'Djamena."],
     en: ["Frequently asked questions | Hôtel Le Process, N'Djamena", "Prices, check-in time, payment, Wi-Fi, restaurant, groups: answers before your stay at Hôtel Le Process in N'Djamena."] } },
   { fr: '/discover-chad', en: '/en/discover-chad', text: {
-    fr: ["Découvrir le Tchad : Ennedi, Zakouma, lac Tchad", "Massif de l'Ennedi, parc de Zakouma, lac Tchad : idées de visites au Tchad au départ de l'Hôtel Le Process, à N'Djamena."],
-    en: ["Discover Chad: Ennedi, Zakouma, Lake Chad", "The Ennedi Massif, Zakouma National Park and Lake Chad: places to visit in Chad from Hôtel Le Process in N'Djamena."] } },
+    fr: ["Que voir au Tchad : Ennedi, Zakouma, lac Tchad", "Massif de l'Ennedi, parc de Zakouma, lac Tchad : idées de visites au Tchad au départ de l'Hôtel Le Process, à N'Djamena."],
+    en: ["What to see in Chad: Ennedi, Zakouma, Lake Chad", "The Ennedi Massif, Zakouma National Park and Lake Chad: places to visit in Chad from Hôtel Le Process in N'Djamena."] } },
   { fr: '/contact', en: '/en/contact', text: {
     fr: ["Contact et adresse | Hôtel Le Process, N'Djamena", "Téléphone, e-mail, plan et formulaire de contact de l'Hôtel Le Process, quartier Dembé à N'Djamena."],
     en: ["Contact and address | Hôtel Le Process, N'Djamena", "Phone, email, map and contact form for Hôtel Le Process in the Dembé district of N'Djamena."] } },

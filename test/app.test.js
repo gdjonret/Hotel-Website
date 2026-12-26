@@ -278,6 +278,8 @@ test('the hotel shows 4 stars and never offers airport transfers', async (t) => 
   t.mock.method(axios, 'get', async () => ({ data: roomList }));
   const home = (await request(app).get('/').expect(200)).text;
   assert.match(home, /"starRating":\{"@type":"Rating","ratingValue":4\}/);
+  assert.match(home, /"@type":"WebSite"/);
+  assert.match(home, /"@type":"ReserveAction"/);
   for (const page of publicPages) {
     for (const address of [page.fr, page.en]) {
       const { text } = await request(app).get(address).expect(200);
@@ -320,5 +322,25 @@ test('the chosen room comes first and prices never mention taxes', async (t) => 
   assert.match(text, /25,000 FCFA/);
   for (const page of publicPages) for (const address of [page.fr, page.en]) {
     assert.doesNotMatch((await request(app).get(address)).text, /\btax(e|es)?\b/i, address);
+  }
+});
+
+test('search engines see the public pages and not the private ones', async () => {
+  for (const page of publicPages) {
+    const { headers } = await request(app).get(page.en).expect(200);
+    assert.equal(headers['x-robots-tag'], undefined);
+    assert.equal(headers['content-language'], 'en');
+  }
+  for (const address of ['/GuestDetails', '/Checkout', '/confirmation', '/nope', '/api/stay-options']) {
+    assert.equal((await request(app).get(address)).headers['x-robots-tag'], 'noindex, nofollow', address);
+  }
+  await request(app).get('/rooms?room=deluxe').expect(301).expect('location', '/en/BookNow?room=deluxe');
+  await request(app).get('/fr/').expect(301).expect('location', '/');
+});
+
+test('every photo copy named in the pages exists', () => {
+  const pictures = require('../src/content/pictures.json');
+  for (const [photo, { name, widths }] of Object.entries(pictures)) {
+    for (const width of widths) assert.ok(require('node:fs').existsSync(`${__dirname}/../public/images/web/${name}-${width}.webp`), `${photo} ${width}`);
   }
 });

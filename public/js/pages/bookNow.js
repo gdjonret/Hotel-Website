@@ -177,7 +177,11 @@ document.addEventListener('DOMContentLoaded', function () {
       const images = JSON.parse(photos.dataset.images);
       const index = (Number(photos.dataset.index || 0) + Number(button.dataset.photo) + images.length) % images.length;
       photos.dataset.index = index;
-      photos.querySelector('img').src = images[index];
+      const image = photos.querySelector('img');
+      const copies = JSON.parse(photos.dataset.copies || '[]')[index];
+      if (copies) image.srcset = copies;
+      else image.removeAttribute('srcset');
+      image.src = images[index];
       photos.querySelector('.stay-room__nav span').textContent = `${index + 1} / ${images.length}`;
     } else if (results.hasAttribute('aria-busy')) {
       // Wait for the answer for the dates on screen

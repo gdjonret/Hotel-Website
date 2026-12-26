@@ -10,11 +10,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hôtel Le Process">
 <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'fr_FR' %>">
+<meta property="og:locale:alternate" content="<%= lang === 'en' ? 'fr_FR' : 'en_US' %>">
 <meta property="og:url" content="<%= seo.canonical %>">
 <meta property="og:title" content="<%= seo.title %>">
 <meta property="og:description" content="<%= seo.description %>">
 <meta property="og:image" content="<%= siteUrl %><%= locals.shareImage || '/images/hotel-share.jpg' %>">
-<meta name="twitter:card" content="summary_large_image">
+<% if (locals.shareImage) { %><meta property="og:image:alt" content="<%= seo.title %>">
+<% } else { %><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<%= tr('alt.welcome') %>">
+<% } %><meta name="twitter:card" content="summary_large_image">
 <script>
   // The address decides the language. A visitor who chose English before is taken to the English page.
   window.pageAddresses = <%- JSON.stringify(addresses) %>;
@@ -29,5 +34,9 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:opsz,wght@6..96,400&family=EB+Garamond:ital@0;1&family=Jost:wght@400;500&display=swap">
+<%# Proof of ownership for Google Search Console and Bing Webmaster Tools, when their codes are set %>
+<% if (process.env.GOOGLE_SITE_VERIFICATION) { %><meta name="google-site-verification" content="<%= process.env.GOOGLE_SITE_VERIFICATION %>">
+<% } if (process.env.BING_SITE_VERIFICATION) { %><meta name="msvalidate.01" content="<%= process.env.BING_SITE_VERIFICATION %>">
+<% } %><link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20270105">

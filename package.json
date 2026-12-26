@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node app.js",
     "test": "node --test",
-    "optimize-images": "node optimize-images.js"
+    "optimize-images": "node optimize-images.js",
+    "web-images": "node make-web-images.js"
   },
   "engines": {
     "node": "24.x"

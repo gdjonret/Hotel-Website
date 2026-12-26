@@ -30,6 +30,9 @@ module.exports = {
       sections: [
         { title: "Combien d’étoiles a l’hôtel ?", text: ["L’Hôtel Le Process est un hôtel 4 étoiles."] },
         { title: 'Quel est le prix d’une chambre ?', text: ['La Chambre Standard est à 20 000 FCFA la nuit et la Chambre Deluxe à 25 000 FCFA la nuit. Le prix de votre séjour est affiché avant la confirmation.'] },
+        { title: "Où se trouve l’hôtel ?", text: ["L’hôtel est au quartier Dembé, à N’Djamena, la capitale du Tchad."], link: ["Voir l’adresse et l’itinéraire", '/acces'] },
+        { title: 'Comment réserver directement ?', text: ["Choisissez vos dates et votre chambre, puis indiquez vos coordonnées. Vous ne payez rien en ligne. Vous pouvez aussi appeler le +235 66 42 51 69."], link: ['Choisir mes dates', '/BookNow'] },
+        { title: "Qu’y a-t-il dans les chambres ?", text: ["Toutes les chambres ont la climatisation, le Wi-Fi gratuit, une télévision, un bureau et l’eau chaude. Les serviettes, les draps et le savon sont fournis."] },
         { title: "À quelle heure se font l’arrivée et le départ ?", text: ["L’arrivée se fait à partir de 12h00 et le départ avant 12h00. La réception est ouverte 24h/24."] },
         { title: 'Comment payer ?', text: ["Vous payez à l’arrivée, en espèces ou par carte. Le site ne demande jamais de numéro de carte bancaire."] },
         { title: 'Le Wi-Fi est-il gratuit ?', text: ["Oui, le Wi-Fi est gratuit pour les clients de l’hôtel."] },
@@ -44,6 +47,9 @@ module.exports = {
       sections: [
         { title: 'How many stars does the hotel have?', text: ['Hôtel Le Process is a 4-star hotel.'] },
         { title: 'How much is a room?', text: ['The Standard Room is 20,000 FCFA a night and the Deluxe Room is 25,000 FCFA a night. The price of your stay is shown before you confirm.'] },
+        { title: 'Where is the hotel?', text: ['The hotel is in the Dembé district of N’Djamena, the capital of Chad.'], link: ['See the address and directions', '/acces'] },
+        { title: 'How do I book directly?', text: ['Choose your dates and your room, then enter your details. You pay nothing online. You can also call +235 66 42 51 69.'], link: ['Choose my dates', '/BookNow'] },
+        { title: 'What is in the rooms?', text: ['Every room has air conditioning, free Wi-Fi, a television, a work desk and hot water. Towels, bed linen and soap are provided.'] },
         { title: 'What time are check-in and check-out?', text: ['Check-in is from 12:00 noon and check-out is by 12:00 noon. Reception is open 24 hours a day.'] },
         { title: 'How do I pay?', text: ['You pay on arrival, in cash or by card. The website never asks for a card number.'] },
         { title: 'Is Wi-Fi free?', text: ['Yes, Wi-Fi is free for hotel guests.'] },

@@ -1,0 +1,240 @@
+{
+  "/images/Homepage15.webp": {
+    "name": "reception-hotel-le-process-ndjamena",
+    "width": 1920,
+    "height": 640,
+    "widths": [
+      480,
+      800,
+      1200,
+      1920
+    ]
+  },
+  "/images/reception.webp": {
+    "name": "salon-accueil-hotel-le-process-ndjamena",
+    "width": 1200,
+    "height": 799,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/images/services-banquet.webp": {
+    "name": "table-dressee-restaurant-hotel-le-process",
+    "width": 893,
+    "height": 1152,
+    "widths": [
+      480,
+      800,
+      893
+    ]
+  },
+  "/images/dining-room.webp": {
+    "name": "salle-a-manger-hotel-le-process",
+    "width": 1000,
+    "height": 667,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "/images/Hotel.webp": {
+    "name": "salon-hotel-le-process-ndjamena",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/images/barr.webp": {
+    "name": "bar-hotel-le-process-ndjamena",
+    "width": 1000,
+    "height": 667,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "/images/Dessert.webp": {
+    "name": "dessert-restaurant-hotel-le-process",
+    "width": 1000,
+    "height": 1000,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "/images/chad/Ennedi.jpg": {
+    "name": "massif-ennedi-tchad",
+    "width": 737,
+    "height": 528,
+    "widths": [
+      480,
+      737
+    ]
+  },
+  "/images/chad/Zakouma.jpg": {
+    "name": "elephants-parc-zakouma-tchad",
+    "width": 600,
+    "height": 450,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "/images/chad/Lake-Chad.jpg": {
+    "name": "pirogue-lac-tchad",
+    "width": 900,
+    "height": 529,
+    "widths": [
+      480,
+      800,
+      900
+    ]
+  },
+  "/images/chad/Traditional-Dance.jpg": {
+    "name": "danse-traditionnelle-tchad",
+    "width": 500,
+    "height": 334,
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/chad/Gum-arabic.jpg": {
+    "name": "gomme-arabique-tchad",
+    "width": 890,
+    "height": 594,
+    "widths": [
+      480,
+      800,
+      890
+    ]
+  },
+  "/images/chebe.jpg": {
+    "name": "poudre-chebe-tchad",
+    "width": 1200,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/images/rooms/Deluxe/room.jpg": {
+    "name": "chambre-deluxe-ndjamena-0",
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "/images/rooms/Deluxe/room1.jpg": {
+    "name": "chambre-deluxe-ndjamena-1",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Deluxe/room2.jpg": {
+    "name": "chambre-deluxe-ndjamena-2",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Deluxe/room3.jpg": {
+    "name": "chambre-deluxe-ndjamena-3",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Deluxe/room4.jpg": {
+    "name": "chambre-deluxe-ndjamena-4",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Deluxe/room5.jpg": {
+    "name": "chambre-deluxe-ndjamena-5",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Deluxe/room6.jpg": {
+    "name": "chambre-deluxe-ndjamena-6",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Standard/room1.jpg": {
+    "name": "chambre-standard-ndjamena-1",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Standard/room2.jpg": {
+    "name": "chambre-standard-ndjamena-2",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Standard/room3.jpg": {
+    "name": "chambre-standard-ndjamena-3",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  },
+  "/images/rooms/Standard/room4.jpg": {
+    "name": "chambre-standard-ndjamena-4",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ]
+  }
+}

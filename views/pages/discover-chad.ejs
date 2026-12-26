@@ -17,7 +17,7 @@
         <section class="home-wrap">
             <div class="chad-grid">
                 <article class="stay-room chad-card">
-                    <div class="stay-room__photos"><img src="/images/chad/Ennedi.jpg" data-i18n="[alt]alt.ennedi" alt="Massif de l’Ennedi, au Tchad"></div>
+                    <div class="stay-room__photos"><img <%- picture('/images/chad/Ennedi.jpg', '(max-width: 860px) 100vw, 420px') %> fetchpriority="high" data-i18n="[alt]alt.ennedi" alt="Massif de l’Ennedi, au Tchad"></div>
                     <div class="stay-room__body">
                         <h2 data-i18n="discoverChad.ennedi.title">Massif de l’Ennedi</h2>
                         <p data-i18n="discoverChad.ennedi.description">Explorez les superbes formations rocheuses naturelles et l’art rupestre ancien dans ce site du patrimoine mondial de l’UNESCO.</p>
@@ -25,7 +25,7 @@
                     </div>
                 </article>
                 <article class="stay-room chad-card">
-                    <div class="stay-room__photos"><img src="/images/chad/Zakouma.jpg" data-i18n="[alt]alt.zakouma" alt="Parc national de Zakouma, au Tchad"></div>
+                    <div class="stay-room__photos"><img <%- picture('/images/chad/Zakouma.jpg', '(max-width: 860px) 100vw, 420px') %> data-i18n="[alt]alt.zakouma" alt="Parc national de Zakouma, au Tchad"></div>
                     <div class="stay-room__body">
                         <h2 data-i18n="discoverChad.zakouma.title">Parc national de Zakouma</h2>
                         <p data-i18n="discoverChad.zakouma.description">Observez une faune diversifiée comprenant des éléphants, des lions et des centaines d’espèces d’oiseaux dans leur habitat naturel.</p>
@@ -33,7 +33,7 @@
                     </div>
                 </article>
                 <article class="stay-room chad-card">
-                    <div class="stay-room__photos"><img src="/images/chad/Lake-Chad.jpg" data-i18n="[alt]alt.lakeChad" alt="Le lac Tchad"></div>
+                    <div class="stay-room__photos"><img <%- picture('/images/chad/Lake-Chad.jpg', '(max-width: 860px) 100vw, 420px') %> data-i18n="[alt]alt.lakeChad" alt="Le lac Tchad"></div>
                     <div class="stay-room__body">
                         <h2 data-i18n="discoverChad.lakeChad.title">Lac Tchad</h2>
                         <p data-i18n="discoverChad.lakeChad.description">Découvrez l’écosystème unique de l’une des plus grandes étendues d’eau douce d’Afrique et de ses villages environnants.</p>
@@ -51,9 +51,9 @@
 
         <section class="home-wrap chad-gallery">
             <div class="home-gallery" tabindex="0" role="group" data-i18n="[aria-label]discoverChad.culture.title" aria-label="Riche patrimoine culturel">
-                <figure><a href="https://kumakonda.com/nomads-wodaabe-of-chad/" target="_blank" rel="noopener noreferrer"><img src="/images/chad/Traditional-Dance.jpg" data-i18n="[alt]alt.dance" alt="Danse traditionnelle au Tchad" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.dance">Spectacle de danse traditionnelle</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
-                <figure><a href="https://youtu.be/QfGaX7aNdVU?si=NcPCMdBgROE7v1X1" target="_blank" rel="noopener noreferrer"><img src="/images/chebe.jpg" data-i18n="[alt]alt.chebe" alt="Poudre de chebe, soin traditionnel des cheveux" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.market">Poudre de chebe pour les cheveux</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
-                <figure><a href="https://agri4africa.com/unlocking-the-secrets-of-gum-arabic-a-journey-from-the-african-savannah-to-the-global-market/" target="_blank" rel="noopener noreferrer"><img src="/images/chad/Gum-arabic.jpg" data-i18n="[alt]alt.gumArabic" alt="Production de gomme arabique au Tchad" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.gumArabic">Production traditionnelle de gomme arabique</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
+                <figure><a href="https://kumakonda.com/nomads-wodaabe-of-chad/" target="_blank" rel="noopener noreferrer"><img <%- picture('/images/chad/Traditional-Dance.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.dance" alt="Danse traditionnelle au Tchad" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.dance">Spectacle de danse traditionnelle</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
+                <figure><a href="https://youtu.be/QfGaX7aNdVU?si=NcPCMdBgROE7v1X1" target="_blank" rel="noopener noreferrer"><img <%- picture('/images/chebe.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.chebe" alt="Poudre de chebe, soin traditionnel des cheveux" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.market">Poudre de chebe pour les cheveux</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
+                <figure><a href="https://agri4africa.com/unlocking-the-secrets-of-gum-arabic-a-journey-from-the-african-savannah-to-the-global-market/" target="_blank" rel="noopener noreferrer"><img <%- picture('/images/chad/Gum-arabic.jpg', '(max-width: 860px) 82vw, 360px') %> data-i18n="[alt]alt.gumArabic" alt="Production de gomme arabique au Tchad" loading="lazy"><figcaption class="outside"><span data-i18n="discoverChad.gallery.gumArabic">Production traditionnelle de gomme arabique</span> <span class="visually-hidden" data-i18n="discoverChad.newTab">(nouvel onglet)</span></figcaption></a></figure>
             </div>
         </section>
     </main>

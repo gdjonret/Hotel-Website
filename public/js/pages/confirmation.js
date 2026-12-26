@@ -34,6 +34,12 @@
     render();
     window.onLanguage(render);
 
+    // Count each booking once in Google Analytics, without any personal detail
+    if (window.gtag && !snapshot.counted) {
+      window.gtag('event', 'booking_confirmed', { value: Number(confirmed.totalPrice ?? total) || 0, currency: 'XAF', room_type: confirmed.roomType || booking.roomType });
+      sessionStorage.setItem('confirmationSnapshot', JSON.stringify({ ...snapshot, counted: true }));
+    }
+
     sessionStorage.removeItem('bookingDetails');
     sessionStorage.removeItem('bookingDates');
     sessionStorage.removeItem('adults');

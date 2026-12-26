@@ -10,6 +10,7 @@ const { rateLimit } = require('express-rate-limit');
 const env = require('./src/utils/env');
 const { findPage, toEnglish, translate } = require('./src/utils/localize');
 const structured = require('./src/utils/structuredData');
+const pictures = require('./src/utils/pictures');
 
 // Import middleware
 const { requestLogger, errorLogger, morganLogger } = require('./src/middleware/requestLogger');
@@ -33,12 +34,12 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://www.googletagmanager.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://va.vercel-scripts.com'],
+      scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://www.googletagmanager.com', 'https://www.google.com', 'https://www.gstatic.com', 'https://va.vercel-scripts.com'],
       scriptSrcAttr: ["'unsafe-inline'"],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://fonts.googleapis.com'],
-      fontSrc: ["'self'", 'data:', 'https://cdnjs.cloudflare.com', 'https://fonts.gstatic.com'],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+      fontSrc: ["'self'"],
       imgSrc: ["'self'", 'data:', 'https:'],
-      connectSrc: ["'self'", env.BACKEND_URL, 'https://www.google-analytics.com', 'https://region1.google-analytics.com', 'https://va.vercel-scripts.com', 'https://vitals.vercel-insights.com'],
+      connectSrc: ["'self'", env.BACKEND_URL, 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://va.vercel-scripts.com', 'https://vitals.vercel-insights.com'],
       frameSrc: ["'self'", 'https://www.google.com'],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: env.isProduction() ? [] : null
@@ -56,6 +57,7 @@ app.use(morganLogger);
 app.use(requestLogger);
 
 app.set("view engine", "ejs");
+Object.assign(app.locals, pictures);
 app.use(express.static(path.join(__dirname, 'public'), {
   maxAge: env.isProduction() ? '7d' : 0,
   etag: true,
@@ -63,6 +65,18 @@ app.use(express.static(path.join(__dirname, 'public'), {
 }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(express.json({ limit: '100kb' }));
+
+// Addresses people and other websites may try, sent to the page they mean
+const otherAddresses = {
+  '/fr': '/', '/index.html': '/', '/home': '/', '/accueil': '/',
+  '/chambres': '/BookNow', '/reservation': '/BookNow', '/rooms': '/en/BookNow', '/en/rooms': '/en/BookNow',
+  '/restaurant': '/restaurant-bar', '/en/restaurant': '/en/restaurant-bar', '/faq': '/questions-frequentes'
+};
+app.use((req, res, next) => {
+  const wanted = otherAddresses[req.path.toLowerCase().replace(/\/+$/, '')];
+  if (wanted && ['GET', 'HEAD'].includes(req.method)) return res.redirect(301, wanted + req.url.slice(req.path.length));
+  next();
+});
 
 // Each public page has a French address and an English one under /en. Requests for the English
 // address use the same route as the French page; toEnglish() then fills in the English texts.
@@ -84,6 +98,9 @@ app.use((req, res, next) => {
   const { page } = found || {};
   if (page) req.url = page.fr + query;
   const site = env.SITE_URL;
+  res.set('Content-Language', lang);
+  // Booking steps, data addresses and unknown pages stay out of search results
+  if (!page && !['/sitemap.xml', '/robots.txt'].includes(req.path)) res.set('X-Robots-Tag', 'noindex, nofollow');
   const [title, description] = page ? page.text[lang] : ['Hôtel Le Process', ''];
   Object.assign(res.locals, {
     siteUrl: site,
@@ -96,6 +113,7 @@ app.use((req, res, next) => {
     seo: { title, description, canonical: page ? site + page[lang] : '', robots: page ? 'index,follow,max-image-preview:large' : 'noindex,nofollow' },
     structuredData: page ? [
       structured.hotel(site, lang),
+      ...(page.fr === '/' ? [structured.website(site)] : []),
       ...(page.fr === '/' ? [] : [structured.breadcrumb(site + (lang === 'en' ? '/en' : '/'), title.split(' | ')[0], site + page[lang])])
     ] : []
   });

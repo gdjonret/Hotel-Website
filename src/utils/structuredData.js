@@ -14,10 +14,12 @@ function hotel(site, lang) {
       : "Hôtel 4 étoiles du quartier Dembé à N'Djamena, au Tchad : chambres climatisées, Wi-Fi gratuit, restaurant et réception 24h/24.",
     image: ['/images/hotel-share.jpg', '/images/rooms/Deluxe/room.jpg', '/images/rooms/Standard/room2.jpg'].map(path => site + path),
     telephone: PHONE,
+    contactPoint: [PHONE, '+23568100796'].map(telephone => ({ '@type': 'ContactPoint', telephone, contactType: 'reservations' })),
     email: 'hotelleprocess@gmail.com',
     priceRange: '20 000 – 25 000 FCFA',
     currenciesAccepted: 'XAF',
     starRating: { '@type': 'Rating', ratingValue: 4 },
+    paymentAccepted: lang === 'en' ? 'Cash, card' : 'Espèces, carte bancaire',
     checkinTime: '12:00',
     checkoutTime: '12:00',
     address: { '@type': 'PostalAddress', streetAddress: 'Quartier Dembé', postOfficeBoxNumber: '4553', addressLocality: "N'Djamena", addressCountry: 'TD' },
@@ -26,11 +28,24 @@ function hotel(site, lang) {
     hasMap: MAP,
     sameAs: ['https://www.airbnb.com/rooms/23313019', 'https://www.tripadvisor.com/Hotel_Review-g293779-d9867535-Reviews-Hotel_Le_Process-N_Djamena.html'],
     amenityFeature: (lang === 'en'
-      ? ['Free Wi-Fi', 'Air conditioning', '24-hour reception', 'Restaurant']
-      : ['Wi-Fi gratuit', 'Climatisation', 'Réception 24h/24', 'Restaurant']
-    ).map(name => ({ '@type': 'LocationFeatureSpecification', name, value: true }))
+      ? ['Free Wi-Fi', 'Air conditioning', '24-hour reception', 'Restaurant', 'Bar', 'Television', 'Hot water']
+      : ['Wi-Fi gratuit', 'Climatisation', 'Réception 24h/24', 'Restaurant', 'Bar', 'Télévision', 'Eau chaude']
+    ).map(name => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    containsPlace: [['standard', 'Chambre Standard', 'Standard Room'], ['deluxe', 'Chambre Deluxe', 'Deluxe Room']].map(([kind, fr, en]) => ({
+      '@type': 'HotelRoom', '@id': `${site}/#${kind}`, name: lang === 'en' ? en : fr, url: `${site}${lang === 'en' ? '/en/rooms/' : '/chambres/'}${kind}`
+    })),
+    potentialAction: {
+      '@type': 'ReserveAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${site}${lang === 'en' ? '/en' : ''}/BookNow`, inLanguage: lang },
+      result: { '@type': 'LodgingReservation', name: lang === 'en' ? 'Book a room' : 'Réserver une chambre' }
+    }
   };
 }
+
+const website = site => ({
+  '@type': 'WebSite', '@id': `${site}/#website`, name: 'Hôtel Le Process', alternateName: 'Hotel Le Process',
+  url: `${site}/`, inLanguage: ['fr', 'en'], publisher: { '@id': `${site}/#hotel` }
+});
 
 function breadcrumb(home, name, url) {
   return { '@type': 'BreadcrumbList', itemListElement: [
@@ -39,12 +54,12 @@ function breadcrumb(home, name, url) {
   ] };
 }
 
-function room({ site, url, name, description, photos, amenities, price, capacity }) {
+function room({ site, kind, url, name, description, photos, amenities, price, capacity }) {
   return {
-    '@type': ['HotelRoom', 'Product'], name, description, url,
+    '@type': ['HotelRoom', 'Product'], '@id': `${site}/#${kind}`, name, description, url,
     image: photos.map(path => site + path),
     occupancy: { '@type': 'QuantitativeValue', maxValue: capacity },
-    amenityFeature: amenities.map(item => ({ '@type': 'LocationFeatureSpecification', name: item, value: true })),
+    ...(amenities.length && { amenityFeature: amenities.map(item => ({ '@type': 'LocationFeatureSpecification', name: item, value: true })) }),
     containedInPlace: { '@id': `${site}/#hotel` },
     ...(price && { offers: {
       '@type': 'Offer', url, price, priceCurrency: 'XAF', availability: 'https://schema.org/InStock',
@@ -81,4 +96,4 @@ const faq = sections => ({ '@type': 'FAQPage', mainEntity: sections.map(({ title
 // Safe inside a <script> element
 const toJson = items => JSON.stringify({ '@context': 'https://schema.org', '@graph': items }).replace(/</g, '\\u003c');
 
-module.exports = { hotel, breadcrumb, room, restaurant, faq, toJson };
+module.exports = { hotel, website, breadcrumb, room, restaurant, faq, toJson };

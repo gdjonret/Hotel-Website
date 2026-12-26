@@ -6,7 +6,7 @@
     .map((key) => tr(`amenityNames.${key}`)).filter(Boolean);
   const amount = (value) => value.toLocaleString(en ? 'en-US' : 'fr-FR');
   const pageData = [structured.room({
-    site: siteUrl, url: seo.canonical, name: `${name} – Hôtel Le Process`, description: seo.description, photos, amenities, price, capacity
+    site: siteUrl, kind, url: seo.canonical, name: `${name} – Hôtel Le Process`, description: seo.description, photos, amenities, price, capacity
   })];
 %>
 <!DOCTYPE html>
@@ -31,7 +31,7 @@
 
         <div class="page-photos<%= photos.length === 4 ? ' page-photos--four' : '' %>" id="roomPhotos" tabindex="0" role="group" aria-label="<%= en ? 'Photos of the room' : 'Photos de la chambre' %>">
             <% photos.forEach((photo, i) => { %>
-            <img src="<%= photo %>" alt="<%= name %>, <%= en ? "Hôtel Le Process, N’Djamena, photo" : "Hôtel Le Process, N’Djamena, photo" %> <%= i + 1 %>"<%- i > 1 ? ' loading="lazy"' : '' %>>
+            <img <%- picture(photo, '(max-width: 860px) 88vw, 560px') %> alt="<%= name %>, <%= en ? "Hôtel Le Process, N’Djamena, photo" : "Hôtel Le Process, N’Djamena, photo" %> <%= i + 1 %>"<%- i > 1 ? ' loading="lazy"' : i === 0 ? ' fetchpriority="high"' : '' %>>
             <% }) %>
         </div>
         <p class="page-photos__count" id="photoCount" data-of="<%= en ? 'of' : 'sur' %>">1 <%= en ? 'of' : 'sur' %> <%= photos.length %></p>
