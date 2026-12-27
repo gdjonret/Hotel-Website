@@ -122,15 +122,121 @@
     text-decoration: underline;
 }
 
+/* Shown on phones only */
+.site-footer svg,
+.site-footer .is-small {
+    display: none;
+}
+
+/* Phones: how to reach the hotel comes first, then the links */
 @media (max-width: 860px) {
     .site-footer__columns {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
-        padding: 40px 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 40px 16px 0;
+    }
+
+    .site-footer h2 {
+        margin-bottom: 22px;
+        font-size: 32px;
+    }
+
+    .site-footer h3 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .site-footer .site-footer__about,
+    .site-footer .site-footer__airbnb,
+    .site-footer .is-wide {
+        display: none;
+    }
+
+    .site-footer__columns > :nth-child(2) {
+        order: 1;
+    }
+
+    .site-footer__contact ul {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .site-footer__contact li {
+        position: relative;
+        max-width: none;
+        padding: 10px 0 10px 38px;
+        border-top: 1px solid #4a453d;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .site-footer__contact .site-footer__phones {
+        display: block;
+        order: -1;
+    }
+
+    .site-footer__contact li a {
+        display: block;
+        width: fit-content;
+        padding: 9px 0;
+    }
+
+    .site-footer__address > span {
+        display: block;
+        max-width: 14em;
+        padding-top: 9px;
+        line-height: 1.45;
+    }
+
+    .site-footer .site-footer__address a {
+        display: block;
+        padding: 10px 0;
+        font-size: 16px;
+        text-decoration: underline;
+    }
+
+    .site-footer svg {
+        display: block;
+        position: absolute;
+        top: 20px;
+        left: 0;
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: #cdbf9f;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .site-footer ul.site-footer__links {
+        padding: 16px 0 18px;
+        border-top: 1px solid #4a453d;
     }
 
     .site-footer .site-footer__legal {
+        display: block;
         width: calc(100% - 32px);
+        padding: 16px 0 20px;
+        line-height: 1.6;
+    }
+
+    .site-footer__legal > span {
+        display: block;
+    }
+
+    .site-footer .site-footer__legal .is-small {
+        display: inline-block;
+        white-space: pre;
+    }
+
+    .site-footer__legal a {
+        padding: 10px 0;
     }
 }
 
